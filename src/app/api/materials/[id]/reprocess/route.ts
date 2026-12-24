@@ -3,6 +3,7 @@ import fs from 'fs/promises'
 import { db } from '@/lib/db'
 import { getAuthUser, unauthorized } from '@/lib/auth'
 import { enqueueMaterialPipeline, isMaterialProcessing } from '@/app/api/lib/pipeline'
+import { resolveMaterialPath } from '@/lib/file-extract'
 
 export const dynamic = 'force-dynamic'
 
@@ -70,7 +71,7 @@ export async function POST(
 
 async function fileExists(p: string): Promise<boolean> {
   try {
-    await fs.access(p)
+    await fs.access(resolveMaterialPath(p))
     return true
   } catch {
     return false

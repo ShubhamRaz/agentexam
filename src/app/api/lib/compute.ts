@@ -4,6 +4,7 @@
    ============================================================ */
 import { db } from '@/lib/db'
 import { generateStudyPlanTasks } from '@/lib/ai'
+import { isSameSubject } from '@/lib/subject-detection'
 import type {
   Material,
   StudyPlanData,
@@ -24,23 +25,35 @@ import type {
 export async function getVisibleSubjects(userId: string) {
   const user = await db.user.findUnique({ where: { id: userId }, select: { role: true } })
   if (!user) return []
+  let raw: Awaited<ReturnType<typeof db.subject.findMany>>
   if (user.role === 'FACULTY') {
-    return db.subject.findMany({ where: { ownerId: userId }, orderBy: { name: 'asc' } })
+    raw = await db.subject.findMany({ where: { ownerId: userId }, orderBy: { name: 'asc' } })
+  } else {
+    const enrollments = await db.classroomStudent.findMany({
+      where: { studentId: userId },
+      select: { classroomId: true },
+    })
+    const classroomIds = enrollments.map(e => e.classroomId)
+    raw = await db.subject.findMany({
+      where: {
+        OR: [
+          { ownerId: userId },
+          ...(classroomIds.length ? [{ classroomId: { in: classroomIds } }] : []),
+        ],
+      },
+      orderBy: { name: 'asc' },
+    })
   }
-  const enrollments = await db.classroomStudent.findMany({
-    where: { studentId: userId },
-    select: { classroomId: true },
-  })
-  const classroomIds = enrollments.map(e => e.classroomId)
-  return db.subject.findMany({
-    where: {
-      OR: [
-        { ownerId: userId },
-        ...(classroomIds.length ? [{ classroomId: { in: classroomIds } }] : []),
-      ],
-    },
-    orderBy: { name: 'asc' },
-  })
+
+  // Deduplicate any subjects that represent the same course
+  const unique: typeof raw = []
+  for (const s of raw) {
+    const existing = unique.find(u => isSameSubject(u, s))
+    if (!existing) {
+      unique.push(s)
+    }
+  }
+  return unique
 }
 
 export async function getVisibleSubjectIds(userId: string): Promise<string[]> {

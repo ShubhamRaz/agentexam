@@ -2,6 +2,7 @@ import { NextRequest } from 'next/server'
 import { db } from '@/lib/db'
 import { getAuthUser, unauthorized } from '@/lib/auth'
 import { getVisibleSubjects } from '@/app/api/lib/compute'
+import { cleanSubjectName, cleanSubjectCode, isSameSubject } from '@/lib/subject-detection'
 import type { Subject } from '@/lib/types'
 
 export const dynamic = 'force-dynamic'
@@ -91,23 +92,25 @@ export async function POST(req: NextRequest) {
     return Response.json({ error: 'Subject name is too long' }, { status: 400 })
   }
 
-  const owned = await db.subject.findMany({ where: { ownerId: user.id }, select: { name: true } })
-  if (owned.some(s => s.name.toLowerCase() === name.toLowerCase())) {
+  const cleanedName = cleanSubjectName(name)
+  const cleanedCode = cleanSubjectCode(body.code)
+  const owned = await db.subject.findMany({ where: { ownerId: user.id }, select: { name: true, code: true } })
+  if (owned.some(s => isSameSubject(s, { name: cleanedName, code: cleanedCode }))) {
     return Response.json(
-      { error: 'You already have a subject with this name' },
+      { error: 'You already have a matching subject' },
       { status: 409 }
     )
   }
 
   // code defaults to first 3 uppercase letters of name + 2 random digits
   const defaultCode =
-    name.replace(/\s+/g, '').slice(0, 3).toUpperCase().padEnd(3, 'X') +
+    cleanedName.replace(/\s+/g, '').slice(0, 3).toUpperCase().padEnd(3, 'X') +
     String(Math.floor(10 + Math.random() * 90))
 
   const subject = await db.subject.create({
     data: {
-      name,
-      code: (body.code || '').trim() || defaultCode,
+      name: cleanedName,
+      code: cleanedCode || defaultCode,
       description: (body.description || '').trim() || 'Added by user',
       ownerId: user.id,
       classroomId: null,
