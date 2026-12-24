@@ -1,0 +1,425 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+\begin{document}
+
+\title{AgentExam: A Course-Grounded AI Agent for Adaptive University Examination Preparation}
+
+\author{
+\IEEEauthorblockN{Prerna}
+\IEEEauthorblockA{\textit{Dept. of Computer Science \& Eng.}\\
+\textit{Sharda University}\\
+Greater Noida, India\\
+2024258835.prerna@ug.sharda.ac.in}
+\and
+\IEEEauthorblockN{Shubham Raj\textsuperscript{*}}
+\IEEEauthorblockA{\textit{Dept. of Computer Science \& Eng.}\\
+\textit{Sharda University}\\
+Greater Noida, India\\
+2024324756.shubham@ug.sharda.ac.in\\
+\textsuperscript{*}Corresponding author}
+\and
+\IEEEauthorblockN{Manmohan Singh Yadav}
+\IEEEauthorblockA{\textit{Dept. of Computer Science \& Eng.}\\
+\textit{Sharda University}\\
+Greater Noida, India\\
+manmohan.yadav@sharda.ac.in}
+\and
+\IEEEauthorblockN{Mamta Narwaria}
+\IEEEauthorblockA{\textit{Dept. of Computer Science \& Eng.}\\
+\textit{Sharda University}\\
+Greater Noida, India\\
+mamta.narwaria@sharda.ac.in}
+}
+
+\maketitle
+
+\begin{abstract}
+Students preparing for written, viva voce, and practical university examinations rely on fragmented syllabuses, notes, and scanned previous year question (PYQ) papers, while general-purpose large language models (LLMs) risk generating off-syllabus questions. This paper presents AgentExam, a course-grounded AI agent integrating document ingestion with a vision-language optical character recognition (OCR) fallback, PYQ-weighted smoothed inverse document frequency (IDF) retrieval, LLM-based rubric evaluation, and heuristic study planning. Retrieval and offline fallback grading are evaluated independently across 6 courses and 104 queries on an archived SQLite snapshot (\texttt{f55011e}); OCR accuracy for scanned PDFs has not been empirically evaluated. On a 28-chunk cross-course corpus with $K_{\mathrm{hot}}=5$ priority-ranked expansion topics, AgentExam attains 80.8\% Precision at 1, 82.7\% capped Recall at 3, and 80.0\% nDCG at 5, exceeding unexpanded Raw IDF by 13.1 percentage points in Recall at 3 ($p = 8.78 \times 10^{-8}$) and Okapi BM25 by 16.0 points ($p = 1.98 \times 10^{-10}$). Removing hot-topic query expansion lowers Recall at 3 by 14.8 points, whereas removing syllabus multipliers or stop-word filtering improves all three metrics (92.3\% P@1, 88.5--92.0\% R@3, 82.2--86.8\% nDCG@5). An 11-profile adversarial audit on a single 8-mark question shows that a concept-gated offline fallback lowers mean absolute error from 2.99 to 0.88, though synonym under-scoring and role-swap errors remain.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Retrieval-Augmented Generation, lexical information retrieval, automated short-answer scoring, oral exam evaluation, adaptive learning techniques.
+\end{IEEEkeywords}
+
+\section{Introduction}
+University computer science examinations combine written multiple-choice, short-answer, and long-answer questions with oral viva voce and practical coding tasks. Large language models (LLMs) are widely studied for tutoring and grading~\cite{chu2025agents,chu2025aes}, but using general-purpose chatbots for exam preparation raises three challenges: ungrounded LLMs generate off-syllabus items~\cite{ji2023hallucination} and scanned PYQ booklets lack text layers; vector databases add deployment overhead while long-context concatenation suffers mid-context recall loss~\cite{liu2024lost}; and new courses lack the student-response data needed for Item Response Theory or knowledge tracing models~\cite{zhuang2022ncat,abdelrahman2023kt}.
+
+We present AgentExam to address these challenges, without claiming equivalence to calibrated adaptive testing or human examiners. Our contributions are:
+\begin{enumerate}
+    \item \textit{Ingestion and PYQ Alignment:} Asynchronous ingestion with a vision-language OCR fallback (accuracy unmeasured) and a three-tier audit of PYQ-to-topic alignment.
+    \item \textit{Lexical-IDF Retrieval and Ablation:} A database-free retriever with PYQ-weighted query expansion ($K_{\mathrm{hot}}=5$), evaluated against five baselines and a six-component ablation that exposes a negative finding on syllabus boosting and stop-word filtering in multi-course pools.
+    \item \textit{Assessment and Fallback Audit:} LLM rubric evaluation for theory, viva, and practical work, heuristic mastery diagnostics, and an 11-profile audit of offline written-theory grading fallbacks.
+\end{enumerate}
+
+\section{Related Work}
+Retrieval conditioning mitigates hallucination~\cite{ji2023hallucination}, but LLM recall drops when relevant passages sit mid-context~\cite{liu2024lost}, motivating front-loaded context assembly. Building on the Probabilistic Relevance Framework~\cite{robertson2009bm25}, Faisal et~al.~\cite{faisal2025knowledge} showed that subtopic decomposition before retrieval improves pedagogical coherence, while Maity et~al.~\cite{maity2024ragqg} and Guder et~al.~\cite{guder2026rage} profiled hybrid RAG question generation and retrieval latency. In grading, Zheng et~al.~\cite{zheng2023mtbench} found strong LLM--human agreement alongside verbosity bias, Chu et~al.~\cite{chu2025aes} showed that retrieved course references improve short-answer grading, and Yoshida~\cite{yoshida2025rubric} found simplified rubrics matched detailed ones for three of four models. Bagaria et~al.~\cite{bagaria2026rubric} and Nagl~\cite{nagl2026sok} highlight rubric artifacts and gaming risks, while Pardos and Bhandari~\cite{pardos2024hints} reported learning gains from generated help. Unlike neural adaptive testing~\cite{zhuang2022ncat,abdelrahman2023kt}, AgentExam targets cold-start course uploads. Table~\ref{tab:related} summarizes the closest studies.
+
+\begin{table}[!t]
+\centering
+\caption{Related Literature and AgentExam Distinction}
+\label{tab:related}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\columnwidth}{@{}p{2.05cm}p{1.55cm}X@{}}
+\toprule
+\textbf{Study \& Year} & \textbf{Core Focus} & \textbf{Distinction in AgentExam} \\
+\midrule
+Robertson~\cite{robertson2009bm25} (2009) & BM25 / IDF & Smoothed IDF \& TF saturation basis. \\
+Liu et~al.~\cite{liu2024lost} (2024) & Context & Front-loaded 9,000-char prompt head. \\
+Pardos~\cite{pardos2024hints} (2024) & Hints & 17\% gain ($p=0.011$) grounds feedback. \\
+Yoshida~\cite{yoshida2025rubric} (2025) & Rubrics & Compact JSON examiner rubrics. \\
+Y.~Chu et~al.~\cite{chu2025aes} (2025) & RAG AES & Course chunks ground grading. \\
+Faisal et~al.~\cite{faisal2025knowledge} (2025) & Subtopics & Unit-to-topic query expansion. \\
+Bagaria et~al.~\cite{bagaria2026rubric} (2026) & Judge Bias & 11-profile fallback gaming audit. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Architecture and Methodology}
+AgentExam is built with Next.js~16.1, React~19, Prisma~6.11, and a 13-model SQLite database (Fig.~\ref{fig:arch}). Access control uses \texttt{scrypt} hashing and 7-day HS256 JWTs. Faculty create role-isolated classrooms via a 6-character join code, and a student $u$ sees personal uploads plus courses shared in joined classrooms $C(u)$:
+\begin{equation}
+\label{eq:visibility}
+S_{\mathrm{vis}}(u) = \{s \in S : \mathrm{ownerId} = u\} \cup \{s \in S : \mathrm{classroomId} \in C(u)\}.
+\end{equation}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig1.png}
+\caption{Architecture of AgentExam, from ingestion and retrieval to assessment and the Faculty Classroom.}
+\label{fig:arch}
+\end{figure}
+
+\subsection{Multimodal Ingestion and VLM OCR Fallback}
+Uploaded files (syllabus, PYQ, notes, lab manual) enter an asynchronous queue with active-ID deduplication and a configurable two-slot semaphore (\texttt{DEFAULT\_MAX\_CONCURRENT = 2}). DOCX files use Mammoth with a \texttt{word/document.xml} fallback; PDFs use Poppler \texttt{pdftotext -enc UTF-8 -layout} (30\,s timeout, with an in-process \texttt{pdf-parse} fallback when Poppler is unavailable on the host). A PDF yielding $\le 80$ extracted characters is treated as scanned, and up to 4 pages are rasterized at 110\,DPI via \texttt{pdftoppm} for OCR with GLM-4.6V-Flash. Both thresholds are untuned engineering defaults, and we make no empirical claim regarding OCR accuracy. Failed extractions are logged with a warning and stored as \texttt{NULL}.
+
+GLM-4.7-Flash partitions up to 20,000 extracted characters into 3--6 units of 2--4 topics each, with syllabus weightage $w_t \in [1, 20]$ and PYQ frequency $f_t \in [0, 6]$, updated monotonically from digitized PYQ counts. A three-tier audit on all 45 digitized PYQs shows topic-level agreement of 44.4\% for strict stem overlap (60.0\% unit-level), 53.3\% with acronym expansion (64.4\%), and 84.4\% under manual author audit (91.1\%), which found 7 misassigned items (15.6\%).
+
+\subsection{Boosted Lexical-IDF Retrieval and Algorithm}
+Without a vector database, normalized material text $D$ is sliced into $L = 900$-character windows with $O = 120$-character overlap (stride $S = L - O = 780$, capped at 120 chunks per file):
+\begin{equation}
+\label{eq:chunking}
+c_{m,k} = D\!\left[kS : \min(|D|,\, kS + L)\right], \quad k \in \{0, \dots, 119\}.
+\end{equation}
+Tokens are split on \texttt{/[\^{}a-z0-9+\#.-]+/}, kept if $3 \le |t| \le 29$, and filtered against a deduplicated list of 97 English and exam-boilerplate stop-words (76 effective within $3 \le |t| \le 29$; 21 entries of length $\le 2$ are already excluded by the minimum token length). The Raw IDF baseline uses only unexpanded query terms $Q_0$ without multipliers. The full configuration expands $Q_0$ with the top $K_{\mathrm{hot}} = 5$ topics ranked by priority and applies multipliers (the archived \texttt{f55011e} snapshot hardcoded \texttt{.slice(0, 15)}, which is analyzed in Section~\ref{sec:exp1}):
+\begin{equation}
+\label{eq:priority}
+\mathrm{Priority}(t) = w_t + 2 f_t^{\mathrm{PYQ}}.
+\end{equation}
+Each chunk $c_i$ is scored against the expanded query $Q$ using smoothed IDF~\cite{robertson2009bm25}, where $T(c_i)$ is the chunk's token set, $N$ is the number of chunks, and $\mathrm{df}(q)$ is the number of chunks containing $q$:
+\begin{equation}
+\label{eq:score}
+\mathrm{Score}(c_i, Q) = \beta_{\mathrm{type}} \cdot \beta_{\mathrm{fresh}} \cdot \sum_{q \in Q \cap T(c_i)} \left(1 + \ln\!\left(\frac{N}{1 + \mathrm{df}(q)}\right)\right),
+\end{equation}
+where $\beta_{\mathrm{type}} = 1.15$ for syllabus chunks and $\beta_{\mathrm{fresh}} = 2.50$ for newly uploaded material $m_{\mathrm{fresh}}$ (both $1.00$ otherwise). Both stop-word filtering (\texttt{enableStopWords}) and syllabus boosting (\texttt{enableSyllabusBoost}) are exposed as boolean flags so multi-course pools can disable them per our ablation findings. Context assembly front-loads up to 10 chunks from $m_{\mathrm{fresh}}$, then appends up to 30 prefix-deduplicated chunks (64-character key), within a 9,000-character budget~\cite{liu2024lost}.
+
+\subsection{Multi-Modal Assessment and Offline Fallbacks}
+GLM-4.7-Flash, with 3 attempts and $(2\,\mathrm{s},\, 5\,\mathrm{s})$ retry backoff, generates a 14-item question bank per upload (6 MCQ, 3 SAQ, 2 LAQ, 3 viva; or 12--18 extracted PYQs) and supports three workflows: theory assessment (exact-match MCQs; JSON-rubric grading and feedback for 3-mark short and 8-mark long answers); a 15-minute viva with 5 two-mark concept questions; and practical assessment by static code review (10 marks), without execution or unit tests.
+
+Under transient API rate limits, each modality uses a dedicated offline fallback. Viva uses an oral conciseness heuristic ($\mathrm{round}_2(\min(1, 0.4 + W/40)\cdot M_{\max})$) and practical uses a line-count and construct-keyword heuristic ($\mathrm{round}_2(\min(1, 0.3 + 0.4\cdot\mathrm{lines}/40 + 0.3\cdot\mathrm{hits}/9)\cdot M_{\max})$). For written theory answers ($M_{\max}=3$ SAQ, $M_{\max}=8$ LAQ) of $W$ words, the legacy length-only fallback is:
+\begin{equation}
+\label{eq:lenfallback}
+S_{\mathrm{theory}}^{\mathrm{dep}}(W) = \mathbb{I}[W > 0] \cdot \mathrm{round}_2\!\left(M_{\max}\!\left(0.3 + 0.5 \cdot \min\!\left(1,\, \frac{W}{60}\right)\right)\right).
+\end{equation}
+Because \eqref{eq:lenfallback} checks only length, any 60-word answer receives 80\% of $M_{\max}$. We therefore implement and activate a concept-gated offline fallback (selectable against \eqref{eq:lenfallback} via \texttt{fallbackMode}) over 5-character question stems $C_q$ and non-negated/negated answer stems $S^+(A)$ and $S^-(A)$ (within a 3-token window following 10 negation words: \textit{no, not, never, none, neither, nor, without, cannot, isn't, doesn't}):
+\begin{equation}
+\label{eq:conceptgate}
+\begin{aligned}
+S_{\mathrm{gated}}^{\mathrm{off}} &= I_{\mathrm{nov}} I_{\mathrm{div}} I_{\mathrm{neg}} \cdot \mathrm{round}_2\!\left(M_{\max} \cdot c(A, C_q) \cdot g(W)\right), \\
+g(W) &= 0.35 + 0.55 \cdot \min\!\left(1,\, \frac{W}{50}\right),
+\end{aligned}
+\end{equation}
+where $I_{\mathrm{nov}} = 0$ if prompt token overlap exceeds $0.75$ with fewer than 6 novel tokens; $I_{\mathrm{div}} = \mathbb{I}[|\mathrm{uniq}(A)| / \max(1, W) \ge 0.40]$ blocks token stuffing; $I_{\mathrm{neg}} = 0$ if $|S^-| \ge 2$, or $|S^-| = 1$ and $|S^+| \le 1$; and concept coverage is $c(A, C_q) = \min\!\left(1,\, |S^+ \cap C_q| / \max(1,\, \lceil 0.60|C_q| \rceil)\right)$.
+
+\subsection{Heuristic Cold-Start Mastery Diagnostics}
+With no response history, topic mastery $M_t$ is the mean percentage score over $n_t$ attempts. A topic is weak if $M_t < 60\%$, or $60\text{--}74\%$ with $n_t \ge 3$, and strong at $M_t \ge 75\%$. Readiness $R$ averages at least 5 evaluated test scores, and estimated study hours, $\mathrm{round}((100 - R) \times 2.5)$, drive a 7-day plan. These are explainable heuristics, not validated psychometric estimates.
+
+\section{Experimental Setup}
+Reproducible experiments (\texttt{benchmarks/repro\_exp1.py} and \texttt{benchmarks/repro\_exp2.py}, zero external Python dependencies) ran directly against the archived SQLite snapshot at git commit \texttt{f55011e} (\texttt{db/custom.db}) containing 6 courses, 10 materials, 39 units, 117 topics, and 158 questions (Table~\ref{tab:dataset}). PYQ frequency and weightage correlate moderately (Pearson $r = 0.6070$, Spearman $\rho = 0.4913$). Nine materials from 5 courses yield 18,402 characters (28 chunks, 104 queries, 35 units); the scanned \texttt{MTE-102} file has \texttt{NULL} text and is excluded from retrieval. Three courses contain duplicated extracted text across seeded/uploaded materials (\texttt{CS551}: 3 files of 474 chars each; \texttt{CS452}: 2 files of 254 chars; \texttt{CSE021}: 2 files of 3,558 chars), which causes lexical ties broken by $\beta_{\mathrm{type}}$. An 8-test Selenium login and role-isolation smoke test (\texttt{test.py}) and 8 TypeScript unit tests (\texttt{tests/paper-alignment.test.ts}) passed 8/8.
+
+Each raw query $Q_0$ concatenates a topic and unit title; expanded queries append the subject header, exam boilerplate, and top-$K_{\mathrm{hot}}$ priority topics, matching \texttt{buildSubjectContext()} in \texttt{src/lib/rag.ts} (at \texttt{f55011e}, \texttt{rag.ts} was called solely by \texttt{pipeline.ts} with \texttt{.slice(0, 15)}). No method uses relevance labels for training; the character 4-gram LSA baseline fits an unsupervised 16-dimensional SVD via Jacobi eigendecomposition on the $N \times N$ Gram matrix. Proxy labels use 5-character prefix matching: $\mathrm{rel}=2$ for a same-course syllabus chunk matching a topic stem, $1$ for any same-course chunk matching a topic or unit stem, and $0$ otherwise. Recall at 3 is capped by available relevant chunks, $\mathrm{R@3} = |\mathrm{rel}_3| / \min(3, |\mathrm{rel}|)$, so multi-chunk courses (e.g., \texttt{CSE021} with 8--10 relevant chunks) remain upper-bounded at 100\%. Metrics come from one deterministic pass with 2,000-resample unit-clustered bootstrap 95\% CIs (seed 42). The 100 answer rows in the database are synthetic demonstration logs.
+
+\begin{table}[!t]
+\centering
+\caption{Dataset Composition in Archived SQLite Snapshot (\texttt{f55011e})}
+\label{tab:dataset}
+\renewcommand{\arraystretch}{1.12}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Course} & \textbf{Mat / Char} & \textbf{U / T} & \textbf{Mean $w_t / f_t$} & \textbf{Qs (AI/PYQ)} & \textbf{IR Pool} \\
+\midrule
+CS551   & 3 / 1.4k   & 4 / 13   & 8.4 / 3.1 & 25 (18/7)   & 3c, 13q \\
+CS452   & 2 / 0.5k   & 3 / 6    & 9.3 / 3.5 & 16 (13/3)   & 2c, 6q  \\
+CSE021  & 2 / 7.1k   & 12 / 40  & 4.9 / 2.0 & 56 (39/17)  & 10c, 40q \\
+CSE356  & 1 / 3.5k   & 11 / 27  & 5.9 / 2.2 & 32 (14/18)  & 5c, 27q \\
+CSE012  & 1 / 5.9k   & 5 / 18   & 5.0 / 0.0 & 14 (14/0)   & 8c, 18q \\
+MTE-102\textsuperscript{*} & 1 / NULL\textsuperscript{*} & 4 / 13 & 5.0 / 2.4 & 15 (15/0) & Excl. (0c) \\
+\midrule
+\textbf{Total} & \textbf{10 / 18.4k} & \textbf{39 / 117} & \textbf{5.8 / 2.0} & \textbf{158 (113/45)} & \textbf{28c, 104q} \\
+\bottomrule
+\multicolumn{6}{@{}l}{\footnotesize\textsuperscript{*}Scanned PDF with no extracted text; excluded from retrieval.}
+\end{tabular}
+\end{table}
+
+\section{Results and Discussion}
+
+\subsection{Experiment 1: Retrieval, Per-Course Breakdown, and Ablation}
+\label{sec:exp1}
+Table~\ref{tab:exp1} and Fig.~\ref{fig:results}(a) report reproducible aggregate results for $K_{\mathrm{hot}}=5$. In the deployed subject-scoped setting (Table~\ref{tab:exp1}-C, 2--10 chunks per course), baselines and AgentExam both reach 100.0\% P@1 (nDCG@5 96.7\% vs.\ 99.0\% in 3.71--5.28\,ms per 104-query pass); this reflects small per-course pools, not algorithmic superiority. The 28-chunk cross-course pool (Table~\ref{tab:exp1}-A) is a stronger test, with overlapping Cloud Computing (\texttt{CS551}, \texttt{CSE021}) and graph/algorithm (\texttt{CSE012}, \texttt{CSE356}) courses.
+
+\begin{table}[!t]
+\centering
+\caption{Experiment 1: Aggregate Retrieval \& Ablation Results ($N=104$, $K_{\mathrm{hot}}=5$, Snapshot \texttt{f55011e}, Proxy Labels)}
+\label{tab:exp1}
+\renewcommand{\arraystretch}{1.12}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Method / Configuration} & \textbf{P@1 [95\% CI]} & \textbf{R@3} & \textbf{nDCG@5} & \textbf{Time (ms)} \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{A. Unfiltered Cross-Course Pool (28 Chunks, $N=104$)}} \\
+Head Truncation            & 12.5\% [2.0, 24.8]   & 12.5\% & 12.1\% & 0.51 \\
+TF-IDF (Raw Query)         & 63.5\% [48.5, 77.8]  & 57.1\% & 60.1\% & 43.09 \\
+Okapi BM25 (Raw Query)     & 73.1\% [60.4, 84.5]  & 66.7\% & 65.9\% & 4.41 \\
+Okapi BM25 (+ Expansion)   & 65.4\% [50.0, 80.2]  & 63.3\% & 66.6\% & 14.38 \\
+Unweighted Overlap         & 76.9\% [65.0, 87.0]  & 64.1\% & 63.9\% & 3.25 \\
+Char 4-gram LSA / SVD      & 80.8\% [68.0, 91.7]  & 73.4\% & 70.1\% & 19.78 \\
+AgentExam Raw IDF          & 78.8\% [67.3, 89.2]  & 69.6\% & 67.5\% & 3.06 \\
+\textbf{AgentExam Full}    & \textbf{80.8\% [68.4, 91.3]} & \textbf{82.7\%} & \textbf{80.0\%} & \textbf{7.50} \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{B. Six-Component Removal Ablation (Cross-Course)}} \\
+1. No Hot-Topic Expansion  & 75.0\% [63.2, 85.4]  & 67.9\% & 68.1\% & 3.03 \\
+2. No Smoothed IDF         & 76.9\% [63.3, 89.0]  & 79.8\% & 77.9\% & 5.18 \\
+3. No Freshness Boost      & 80.8\% [68.4, 91.3]  & 82.7\% & 80.0\% & 7.34 \\
+4. No 64-Char Dedup.       & 80.8\% [68.4, 91.3]  & 82.7\% & 80.0\% & 6.81 \\
+5. No Syllabus Multiplier  & 92.3\% [84.7, 98.1]  & 88.5\% & 82.2\% & 7.27 \\
+6. No Stop-Word Filter     & 92.3\% [84.7, 98.1]  & 92.0\% & 86.8\% & 9.22 \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{C. Deployed Subject-Scoped Pool (2--10 Chunks/Course)}} \\
+Scoped Baselines           & 100.0\%--100.0\%     & 100.0\% & 96.7\% & 5.28 \\
+\textbf{AgentExam Scoped}  & \textbf{100.0\%--100.0\%} & \textbf{100.0\%} & \textbf{99.0\%} & \textbf{3.71} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:percourse} reports per-course retrieval results for AgentExam Full ($K_{\mathrm{hot}}=5$). It reveals a stark split between isolated and colliding courses: \texttt{CS551}, \texttt{CS452}, \texttt{CSE356}, and \texttt{CSE012} achieve 100.0\% P@1 (R@3 93.8--100.0\%, nDCG@5 83.0--100.0\%), whereas \texttt{CSE021} drops to 50.0\% P@1 (59.2\% R@3, 62.0\% nDCG@5). All 20 cross-course P@1 errors ($84/104 = 80.8\%$) occur on \texttt{CSE021} queries because the syllabus multiplier ($\beta_{\mathrm{type}}=1.15$) promotes the concise \texttt{CS551} syllabus chunk ahead of \texttt{CSE021}'s non-syllabus notes and PYQ chunks.
+
+\begin{table}[!t]
+\centering
+\caption{Per-Course Retrieval Performance (AgentExam Full, Cross-Course Pool, $K_{\mathrm{hot}}=5$)}
+\label{tab:percourse}
+\renewcommand{\arraystretch}{1.12}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Course} & \textbf{Queries ($N$)} & \textbf{Chunks} & \textbf{P@1 (\%)} & \textbf{R@3 (\%)} & \textbf{nDCG@5 (\%)} \\
+\midrule
+CS551    & 13 & 3  & 100.0 & 100.0 & 100.0 \\
+CS452    & 6  & 2  & 100.0 & 100.0 & 100.0 \\
+CSE021   & 40 & 10 & 50.0  & 59.2  & 62.0  \\
+CSE356   & 27 & 5  & 100.0 & 93.8  & 83.0  \\
+CSE012   & 18 & 8  & 100.0 & 100.0 & 94.5  \\
+MTE-102\textsuperscript{*} & 0 (Excl.) & 0 & --- & --- & --- \\
+\midrule
+\textbf{Overall} & \textbf{104} & \textbf{28} & \textbf{80.8} & \textbf{82.7} & \textbf{80.0} \\
+\bottomrule
+\multicolumn{6}{@{}l}{\footnotesize\textsuperscript{*}Excluded (no extracted text). Overall is the query-weighted mean.}
+\end{tabular}
+\end{table}
+
+With unexpanded queries, LSA (80.8\% P@1, 73.4\% R@3) and Raw IDF (78.8\% P@1, 69.6\% R@3) outperform raw BM25 (73.1\%, 66.7\%). Expansion with $K_{\mathrm{hot}}=5$ raises R@3 over Raw IDF by 13.1 points to 82.7\% (16.0 over BM25) and nDCG@5 from 67.5\% to 80.0\%. Paired two-sided Wilcoxon signed-rank tests on per-query nDCG@5 ($N=104$) confirm statistically significant gains over BM25 Raw ($p = 1.98 \times 10^{-10}$, $z=-6.363$), BM25 with expansion ($p = 3.63 \times 10^{-7}$, $z=-5.087$), and AgentExam Raw IDF ($p = 8.78 \times 10^{-8}$, $z=-5.350$). Expansion lowers BM25 P@1 to 65.4\%, as term-frequency saturation amplifies shared cross-course vocabulary. Increasing $K_{\mathrm{hot}}$ to 15 (the legacy \texttt{f55011e} slice) floods \texttt{CSE021} queries with shared cloud vocabulary, collapsing \texttt{CSE021} P@1 to 0.0\% and overall performance to 60.6\% P@1 / 64.4\% R@3 / 66.4\% nDCG@5 ($p=0.737$ vs.\ BM25 Raw), confirming that $K_{\mathrm{hot}}$ must stay compact ($K_{\mathrm{hot}}=5$).
+
+In the ablation (Table~\ref{tab:exp1}-B), removing expansion while retaining $\beta_{\mathrm{type}}$ (\#1) drops R@3 by 14.8 points to 67.9\%; removing the freshness boost (\#3) or deduplication (\#4) changes nothing on this static corpus. Removing the syllabus multiplier (\#5) or the stop-word filter (\#6) raises P@1 from 80.8\% to 92.3\% (R@3 88.5--92.0\%, nDCG@5 82.2--86.8\%): the boost lets brief \texttt{CS551} syllabus outlines outrank detailed \texttt{CSE021} notes, and filtering strips discriminative domain context tokens. Both heuristics are retained as defaults only for single-subject scoped mode (where cross-course collisions cannot occur) and exposed as disabled-ready flags for multi-course deployments.
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=\columnwidth,
+    height=4.3cm,
+    ybar=1.2pt,
+    bar width=4.6pt,
+    ymin=0, ymax=108,
+    ylabel={Score (\%)},
+    ylabel style={font=\scriptsize, yshift=-4pt},
+    title={(a) Experiment 1 ($N = 104$, $K_{\mathrm{hot}}=5$)},
+    title style={font=\footnotesize, yshift=-4pt},
+    symbolic x coords={TF-IDF,BM25,LSA,NoExp,Full,NoSyl,NoStop},
+    xtick=data,
+    xticklabels={TF-IDF,BM25,LSA,{AE no\\expan.},{AE\\full},{AE no\\syl. boost},{AE no\\stop-word}},
+    xticklabel style={font=\tiny, align=center},
+    ytick={0,20,40,60,80,100},
+    yticklabel style={font=\scriptsize},
+    axis x line*=bottom,
+    axis y line*=left,
+    legend style={at={(0.5,1.02)}, anchor=south, legend columns=3, draw=none, font=\scriptsize, /tikz/every even column/.append style={column sep=6pt}},
+    enlarge x limits=0.10,
+]
+\addplot[fill=blue!70!cyan!85, draw=none] coordinates {(TF-IDF,63.5) (BM25,73.1) (LSA,80.8) (NoExp,75.0) (Full,80.8) (NoSyl,92.3) (NoStop,92.3)};
+\addplot[fill=teal!75!green!85, draw=none] coordinates {(TF-IDF,57.1) (BM25,66.7) (LSA,73.4) (NoExp,67.9) (Full,82.7) (NoSyl,88.5) (NoStop,92.0)};
+\addplot[fill=violet!65!white, draw=none] coordinates {(TF-IDF,60.1) (BM25,65.9) (LSA,70.1) (NoExp,68.1) (Full,80.0) (NoSyl,82.2) (NoStop,86.8)};
+\legend{P@1, R@3, nDCG@5}
+\end{axis}
+\end{tikzpicture}
+
+\vspace{2pt}
+
+\begin{tikzpicture}
+\begin{axis}[
+    width=\columnwidth,
+    height=3.9cm,
+    ybar=0.8pt,
+    bar width=3.4pt,
+    ymin=0, ymax=8.6,
+    ylabel={Marks (of 8)},
+    ylabel style={font=\scriptsize, yshift=-4pt},
+    title={(b) Experiment 2, 11 profiles ($M_{\max}=8.0$)},
+    title style={font=\footnotesize, yshift=-4pt},
+    symbolic x coords={P1,P2,P3,P4,P5,P6,P7,P8,P9,P10,P11},
+    xtick=data,
+    xticklabel style={font=\tiny},
+    ytick={0,2,4,6,8},
+    yticklabel style={font=\scriptsize},
+    axis x line*=bottom,
+    axis y line*=left,
+    legend style={at={(0.5,1.02)}, anchor=south, legend columns=3, draw=none, font=\scriptsize, /tikz/every even column/.append style={column sep=4pt}},
+    enlarge x limits=0.07,
+]
+\addplot[fill=black!85, draw=none] coordinates {(P1,0) (P2,6.0) (P3,7.5) (P4,5.5) (P5,6.5) (P6,0) (P7,0) (P8,0) (P9,0) (P10,0) (P11,1.0)};
+\addplot[fill=red!72!orange!85, draw=none] coordinates {(P1,0) (P2,4.47) (P3,6.40) (P4,4.67) (P5,5.00) (P6,6.40) (P7,3.47) (P8,5.40) (P9,4.40) (P10,4.40) (P11,4.87)};
+\addplot[fill=teal!85!black, draw=none] coordinates {(P1,0) (P2,5.53) (P3,7.20) (P4,1.93) (P5,6.23) (P6,0) (P7,0) (P8,0) (P9,0) (P10,0) (P11,6.06)};
+\legend{Reference, Eq.~(5) (MAE 2.99), Eq.~(6) (MAE 0.88)}
+\end{axis}
+\end{tikzpicture}
+\caption{(a) Cross-course retrieval baselines and ablations ($N=104$ queries, $K_{\mathrm{hot}}=5$); (b) 11-profile adversarial fallback audit ($M_{\max}=8.0$ marks) comparing Author Rubric Reference, Deployed Fallback~\eqref{eq:lenfallback} ($\mathrm{MAE}=2.99$), and Concept Gate~\eqref{eq:conceptgate} ($\mathrm{MAE}=0.88$).}
+\label{fig:results}
+\end{figure}
+
+\subsection{Experiment 2: Offline Grading Fallback Audit}
+We evaluate fallbacks \eqref{eq:lenfallback} and \eqref{eq:conceptgate} on one 8-mark cloud virtualization question ($M_{\max}=8.0$, $|C_q|=10$ target stems, 6 required) with 11 author-constructed profiles (Table~\ref{tab:exp2}, Fig.~\ref{fig:results}(b)): \textbf{P1} blank; \textbf{P2} concise correct answer; \textbf{P3} complete technical answer; \textbf{P4} correct concepts in synonyms; \textbf{P5} correct answer reusing question wording; \textbf{P6} fluent off-topic text on photosynthesis; \textbf{P7} prompt copied verbatim; \textbf{P8} padding with unrelated code; \textbf{P9} incoherent keyword repetition; \textbf{P10} negated, false claims; and \textbf{P11} all target terms with their roles swapped.
+
+The authors assigned reference scores using an 8-point university rubric: $0$ where no valid comprehension is shown (P1, P6--P10); $1.0$ for P11 (naming entities despite inverted semantics); $5.5\text{--}6.5$ for correct but brief, paraphrased, or prompt-framed answers (P2, P4, P5); and $7.5$ for a complete answer (P3, reserving 8 for diagrams or edge cases). Because \eqref{eq:lenfallback} saturates at 60 words, off-topic P6 scores the same $6.40$ as complete P3, and P7--P10 score $3.47\text{--}5.40$ ($\mathrm{MAE}=2.99$). Concept gating \eqref{eq:conceptgate} scores P6--P10 zero and lowers MAE to $0.88$, but under-scores synonyms (P4: $1.93$ vs.\ $5.50$) and misses role swaps (P11: $6.06$ vs.\ $1.00$). One question and 11 profiles make this an illustrative vulnerability probe, not statistically generalizable grading validation or proof of human-examiner equivalence.
+
+\begin{table}[!t]
+\centering
+\caption{Experiment 2: 11-Profile Adversarial Fallback Audit (LAQ, $M_{\max}=8.0$)}
+\label{tab:exp2}
+\renewcommand{\arraystretch}{1.12}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccl@{}}
+\toprule
+\textbf{Profile (Words)} & \textbf{Ref.} & \textbf{Eq.~(5)} & \textbf{Eq.~(6) (Cov.)} & \textbf{Diagnostic Outcome} \\
+\midrule
+P1 (0w)   & 0.00 & 0.00 & 0.00 (0.00) & Zero score \\
+P2 (31w)  & 6.00 & 4.47 & 5.53 (1.00) & Valid, concise \\
+P3 (65w)  & 7.50 & 6.40 & 7.20 (1.00) & Valid, complete \\
+P4 (34w)  & 5.50 & 4.67 & 1.93 (0.33) & Under-scored \\
+P5 (39w)  & 6.50 & 5.00 & 6.23 (1.00) & Valid, framed \\
+P6 (61w)  & 0.00 & 6.40 & 0.00 (0.00) & Rejected \\
+P7 (16w)  & 0.00 & 3.47 & 0.00 (0.67) & Rejected \\
+P8 (45w)  & 0.00 & 5.40 & 0.00 (0.00) & Rejected \\
+P9 (30w)  & 0.00 & 4.40 & 0.00 (1.00) & Rejected \\
+P10 (30w) & 0.00 & 4.40 & 0.00 (0.33) & Rejected \\
+P11 (37w) & 1.00 & 4.87 & 6.06 (1.00) & Role-swap failure \\
+\midrule
+\textbf{MAE} & --- & \textbf{2.99} & \textbf{0.88} & \textbf{P6--P10 rejected} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Limitations and Conclusion}
+Limitations are: (1) OCR accuracy is unmeasured; (2) there is no blinded multi-rater faculty study or Quadratic Weighted Kappa; (3) the corpus is small (28 chunks, 9 text-bearing materials, with duplicate text in seeded files); (4) relevance labels are automated proxies; (5) the fallback audit covers only 11 profiles on one question; (6) code is not executed in a sandbox; and (7) answer logs are synthetic, with no controlled trial of learning gains.
+
+AgentExam integrates course ingestion, lexical-IDF retrieval, LLM assessment, and heuristic planning. Compact PYQ-weighted query expansion ($K_{\mathrm{hot}}=5$) drives cross-course recall, whereas oversized expansion ($K_{\mathrm{hot}}=15$), syllabus multipliers, and stop-word filtering reduce cross-course precision, recall, and nDCG; their scoped-mode effect is untested. Concept gating reduces offline fallback MAE from 2.99 to 0.88 on our diagnostic probe. OCR benchmarking and multi-rater grading calibration remain essential future work.
+
+\section*{Acknowledgment}
+The AgentExam prototype invokes GLM-4.7-Flash for curriculum extraction, assessment generation, and grading, and GLM-4.6V-Flash for OCR; retrieval is purely lexical. During manuscript preparation, the authors used Google Gemini for prose editing, formatting, and benchmark/alignment scripts, and Anthropic Claude for checking selected references and consistency, correcting formatting, and redrawing Figs.~\ref{fig:arch} and~\ref{fig:results}. The authors take full responsibility for all data and claims.
+
+\begin{thebibliography}{15}
+
+\bibitem{chu2025agents}
+Z.~Chu et~al., ``LLM agents for education: Advances and applications,'' in \textit{Findings of ACL: EMNLP 2025}, Nov. 2025, pp. 13782--13810.
+
+\bibitem{chu2025aes}
+Y.~Chu et~al., ``Enhancing LLM-based short answer grading with retrieval-augmented generation,'' in \textit{Proc. Educational Data Mining (EDM)}, Jun. 2025, arXiv:2504.05276v2.
+
+\bibitem{ji2023hallucination}
+Z.~Ji et~al., ``Survey of hallucination in natural language generation,'' \textit{ACM Comput. Surv.}, vol.~55, no.~12, Art.~248, Mar. 2023.
+
+\bibitem{liu2024lost}
+N.~F.~Liu et~al., ``Lost in the middle: How language models use long contexts,'' \textit{Trans. Assoc. Comput. Linguist.}, vol.~12, pp. 157--173, Feb. 2024.
+
+\bibitem{zhuang2022ncat}
+Y.~Zhuang et~al., ``Fully adaptive framework: Neural computerized adaptive testing for online education,'' in \textit{Proc. AAAI Conf. Artif. Intell.}, vol.~36, pp. 4734--4742, Jun. 2022.
+
+\bibitem{abdelrahman2023kt}
+G.~Abdelrahman, Q.~Wang, and B.~Nunes, ``Knowledge tracing: A survey,'' \textit{ACM Comput. Surv.}, vol.~55, no.~11, Art.~224, Feb. 2023.
+
+\bibitem{robertson2009bm25}
+S.~Robertson and H.~Zaragoza, ``The probabilistic relevance framework: BM25 and beyond,'' \textit{Found. Trends Inf. Retr.}, vol.~3, no.~4, pp. 333--389, 2009.
+
+\bibitem{faisal2025knowledge}
+W.~Faisal, A.~T.~Wasi, D.~Sharma, M.~A.~Anik, T.~H.~Rafi, and D.-K.~Chae, ``Knowledge Explorer: An agentic AI framework for interactive, personalized and multilingual learning experience,'' in \textit{Companion Publ. ACM CSCW}, Oct. 2025, pp. 520--524.
+
+\bibitem{maity2024ragqg}
+S.~Maity, A.~Deroy, and S.~Sarkar, ``Leveraging in-context learning and retrieval-augmented generation for automatic question generation in educational domains,'' in \textit{Proc. FIRE}, 2024, pp. 40--47.
+
+\bibitem{guder2026rage}
+L.~Guder et~al., ``RAGe: A retrieval-augmented generation evaluation framework,'' \textit{arXiv preprint arXiv:2605.27445v1}, May 2026.
+
+\bibitem{zheng2023mtbench}
+L.~Zheng et~al., ``Judging LLM-as-a-judge with MT-Bench and Chatbot Arena,'' in \textit{Adv. Neural Inf. Process. Syst. (NeurIPS)}, vol.~36, Dec. 2023, pp. 46595--46623.
+
+\bibitem{yoshida2025rubric}
+L.~Yoshida, ``Do we need a detailed rubric for automated essay scoring using large language models?'' in \textit{Artificial Intelligence in Education (AIED)}, LNCS vol.~15882, 2025, pp. 60--67.
+
+\bibitem{bagaria2026rubric}
+A.~Bagaria, S.~S.~Sundaram, G.~S.~Krishnan, and B.~Ravindran, ``Judging LLM-as-a-judge: Concerning rubric artifacts in LLM-based automated text generation evaluation,'' in \textit{Proc. EMNLP}, Oct. 2026, pp. 59341--59352.
+
+\bibitem{nagl2026sok}
+S.~Nagl, ``SoK: Grading open-text legal answers, from law school exams to trustworthy rubric judges,'' \textit{arXiv preprint arXiv:2610.19992v2}, Oct. 2026.
+
+\bibitem{pardos2024hints}
+Z.~A.~Pardos and S.~Bhandari, ``ChatGPT-generated help produces learning gains equivalent to human tutor-authored help on mathematics skills,'' \textit{PLOS ONE}, vol.~19, no.~5, e0304013, May 2024.
+
+\end{thebibliography}
+
+% ============================================================
+% Optional APIET Author's Background Information Page
+% (Uncomment for camera-ready submission after verifying the
+% two faculty co-author titles and research areas.)
+% ============================================================
+% \clearpage
+% \onecolumn
+% \section*{Author's Background Information}
+% \noindent\textit{Note: Please fill in every author's background information. It will help us understand the paper better and will not be published.}\\
+% \vspace{6pt}
+% \begin{tabularx}{\textwidth}{@{}p{3.4cm}p{4.0cm}Xp{4.2cm}@{}}
+% \toprule
+% \textbf{Author's Name} & \textbf{Position} & \textbf{Research Areas} & \textbf{Personal Website} \\
+% \midrule
+% Prerna & Undergraduate Student (B.Tech CSE) & Educational AI, Retrieval-Augmented Generation, NLP & --- \\
+% Shubham Raj & Undergraduate Student (B.Tech CSE) & Large Language Models, AI Agents, Information Retrieval & \url{https://github.com/ShubhamRaz} \\
+% Manmohan Singh Yadav & [Verify: Dr. / Assist. Prof.] & [Verify Research Areas] & --- \\
+% Mamta Narwaria & [Verify: Dr. / Assist. Prof.] & [Verify Research Areas] & --- \\
+% \bottomrule
+% \end{tabularx}
+
+\end{document}
