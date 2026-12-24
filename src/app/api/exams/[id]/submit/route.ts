@@ -111,6 +111,7 @@ export async function POST(req: NextRequest, ctx: { params: Promise<{ id: string
         const ev = await evaluateSubjectiveAnswer(q.questionText, answerText, q.marks, {
           subject: subjectName,
           difficulty,
+          referenceText: [q.topicName, q.explanation].filter(Boolean).join(' '),
         })
         return {
           q,

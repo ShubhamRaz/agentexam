@@ -8,11 +8,41 @@
    ============================================================ */
 import ZAI from 'z-ai-web-dev-sdk'
 import fs from 'fs/promises'
+import {
+  detectSubjectFromDocument,
+  cleanSubjectName,
+  cleanSubjectCode,
+} from '@/lib/subject-detection'
+import { resolveMaterialPath } from '@/lib/file-extract'
+import { STOP_WORDS } from '@/lib/rag'
 
 type ChatRole = 'user' | 'assistant'
 
+/* ---------- Paper-aligned LLM & curriculum parser constants ---------- */
+
+export const PRIMARY_LLM_MODEL = 'GLM-4.7-Flash'
+export const VLM_OCR_MODEL = 'GLM-4.6V-Flash'
+
+/** 3 attempts total with (2 s, 5 s) retry backoff (Section III-C, Fig. 1). */
+export const LLM_MAX_ATTEMPTS = 3
+export const LLM_RETRY_BACKOFF_MS = [2000, 5000] as const
+
+/** Section III-A: GLM-4.7-Flash partitions up to 20,000 extracted characters into 3–6 units of 2–4 topics each. */
+export const STRUCTURE_MAX_CHARS = 20_000
+export const STRUCTURE_MIN_UNITS = 3
+export const STRUCTURE_MAX_UNITS = 6
+export const STRUCTURE_MIN_TOPICS_PER_UNIT = 2
+export const STRUCTURE_MAX_TOPICS_PER_UNIT = 4
+
+/** Section III-B: 9,000-character RAG context budget for question generation. */
+export const QUESTION_BANK_CONTEXT_CHARS = 9_000
+
 function sleep(ms: number): Promise<void> {
   return new Promise(resolve => setTimeout(resolve, ms))
+}
+
+function round2(n: number): number {
+  return Math.round(n * 100) / 100
 }
 
 async function getZAI(): Promise<ZAI> {
@@ -25,16 +55,16 @@ async function getZAI(): Promise<ZAI> {
   return await ZAI.create()
 }
 
-/** Chat with retry + backoff — the SDK rate-limits (429) when several
- *  pipeline stages run close together, so transient failures retry twice. */
+/**
+ * Chat with 3x retry + (2 s, 5 s) backoff — matches Section III-C & Fig. 1.
+ */
 async function chat(systemPrompt: string, userPrompt: string, maxTokens = 1024): Promise<string> {
-  const attempts = 3
   let lastError: unknown = null
-  for (let i = 0; i < attempts; i++) {
+  for (let i = 0; i < LLM_MAX_ATTEMPTS; i++) {
     try {
       const zai = await getZAI()
       const completion = await zai.chat.completions.create({
-        model: 'GLM-4.7-Flash',
+        model: PRIMARY_LLM_MODEL,
         messages: [
           { role: 'assistant' as ChatRole, content: systemPrompt },
           { role: 'user' as ChatRole, content: userPrompt },
@@ -47,7 +77,9 @@ async function chat(systemPrompt: string, userPrompt: string, maxTokens = 1024):
       return content
     } catch (e) {
       lastError = e
-      if (i < attempts - 1) await sleep(i === 0 ? 2000 : 5000)
+      if (i < LLM_MAX_ATTEMPTS - 1) {
+        await sleep(LLM_RETRY_BACKOFF_MS[i] ?? 5000)
+      }
     }
   }
   throw lastError instanceof Error ? lastError : new Error('AI request failed')
@@ -64,8 +96,43 @@ function extractJson<T>(raw: string): T {
 }
 
 /* ============================================================
-   1. Subjective answer evaluation (theory exam)
+   1. Subjective answer evaluation (written theory exam: SAQ=3, LAQ=8)
+      Includes both Eq. (5) Length Fallback and Eq. (6) Concept-Gated
+      Offline Fallback with selectable A/B mode.
    ============================================================ */
+
+export type TheoryFallbackMode = 'concept-gated' | 'length'
+
+export const DEFAULT_THEORY_FALLBACK_MODE: TheoryFallbackMode =
+  process.env.THEORY_FALLBACK_MODE === 'length' ? 'length' : 'concept-gated'
+
+/** 10 canonical negation words for the 3-token negation window in Eq. (6). */
+export const NEGATION_WORDS_LIST = [
+  'no',
+  'not',
+  'never',
+  'none',
+  'neither',
+  'nor',
+  'without',
+  'cannot',
+  "isn't",
+  "doesn't",
+] as const
+
+export const NEGATION_WORDS: ReadonlySet<string> = new Set(NEGATION_WORDS_LIST)
+export const NEGATION_WINDOW_TOKENS = 3
+export const CONCEPT_STEM_PREFIX_LEN = 5
+
+const QUESTION_COMMAND_WORDS = new Set([
+  'explain', 'discuss', 'compare', 'contrast', 'define', 'describe',
+  'illustrate', 'differentiate', 'distinguish', 'analyse', 'analyze',
+  'evaluate', 'justify', 'detail', 'example', 'examples', 'respect',
+  'briefly', 'suitable', 'diagram', 'diagrams', 'list', 'state',
+])
+
+const BOILERPLATE_EXPLANATION_RE =
+  /^(?:model answer in notes\.?|previous year question.*|extracted directly from.*|refer to the uploaded.*)$/i
 
 export interface SubjectiveEvaluation {
   score: number
@@ -75,11 +142,101 @@ export interface SubjectiveEvaluation {
   weaknesses: string
 }
 
+export interface ConceptGatedOptions {
+  /** Explicit 5-char target concept stems C_q (e.g., for deterministic benchmark audits). */
+  targetStems?: readonly string[]
+  /** Optional topic/model-answer reference text to enrich C_q when targetStems are not supplied. */
+  referenceText?: string
+}
+
+export interface ConceptGatedDiagnostics {
+  score: number
+  max_score: number
+  wordCount: number
+  coverage: number
+  requiredStems: number
+  matchedStems: number
+  targetStemCount: number
+  promptOverlap: number
+  novelTokenCount: number
+  lexicalDiversity: number
+  positiveStemCount: number
+  negatedStemCount: number
+  iNov: 0 | 1
+  iDiv: 0 | 1
+  iNeg: 0 | 1
+  gLength: number
+}
+
+function stem5(token: string): string {
+  return token.slice(0, CONCEPT_STEM_PREFIX_LEN)
+}
+
+function normalizeWordTokens(text: string): string[] {
+  return (text || '')
+    .toLowerCase()
+    .replace(/[\u2018\u2019]/g, "'")
+    .split(/[^a-z0-9'-]+/)
+    .map(t => t.replace(/^['-]+|['-]+$/g, ''))
+    .filter(Boolean)
+}
+
+function isNegationToken(tok: string): boolean {
+  if (NEGATION_WORDS.has(tok)) return true
+  // Map common apostrophe-stripped or contracted variants to the 10 negation words
+  if (tok === 'isnt' || tok === 'doesnt' || tok === 'dont' || tok === "don't" || tok === 'cant' || tok === "can't") {
+    return true
+  }
+  return false
+}
+
+function isContentConceptToken(tok: string): boolean {
+  const clean = tok.replace(/'/g, '')
+  return (
+    clean.length >= 3 &&
+    !STOP_WORDS.has(clean) &&
+    !isNegationToken(tok) &&
+    !QUESTION_COMMAND_WORDS.has(clean)
+  )
+}
+
+/**
+ * Extract 5-character target stems C_q from a question prompt (and optional
+ * non-boilerplate reference text).
+ */
+export function extractQuestionConceptStems(
+  questionText: string,
+  referenceText?: string
+): string[] {
+  const ref =
+    referenceText && !BOILERPLATE_EXPLANATION_RE.test(referenceText.trim())
+      ? referenceText
+      : ''
+  const combined = `${questionText || ''} ${ref}`.trim()
+  const stems: string[] = []
+  const seen = new Set<string>()
+  for (const tok of normalizeWordTokens(combined)) {
+    if (!isContentConceptToken(tok)) continue
+    const s = stem5(tok.replace(/'/g, ''))
+    if (!seen.has(s)) {
+      seen.add(s)
+      stems.push(s)
+    }
+  }
+  return stems
+}
+
 export async function evaluateSubjectiveAnswer(
   questionText: string,
   studentAnswer: string,
   maxMarks: number,
-  context: { subject?: string; difficulty?: string } = {}
+  context: {
+    subject?: string
+    difficulty?: string
+    fallbackMode?: TheoryFallbackMode
+    targetStems?: readonly string[]
+    referenceText?: string
+  } = {}
 ): Promise<SubjectiveEvaluation> {
   const system = `You are a strict but fair university examiner evaluating a written answer. Score out of the given maximum marks. Be constructive and specific in feedback. You MUST reply with ONLY valid JSON of the shape: {"score": number, "max_score": number, "feedback": string, "strengths": string, "weaknesses": string}. feedback must be 2-3 sentences addressed to the student. strengths/weaknesses must each be one short phrase.`
 
@@ -103,33 +260,255 @@ Evaluate as a university examiner. If the answer is blank or totally irrelevant,
       weaknesses: parsed.weaknesses || '',
     }
   } catch {
-    return fallbackEvaluate(studentAnswer, maxMarks)
+    const mode = context.fallbackMode ?? DEFAULT_THEORY_FALLBACK_MODE
+    if (mode === 'length') {
+      return fallbackEvaluate(studentAnswer, maxMarks)
+    }
+    return fallbackEvaluateConceptGated(questionText, studentAnswer, maxMarks, {
+      targetStems: context.targetStems,
+      referenceText: context.referenceText,
+    })
   }
 }
 
-/** Deterministic fallback: keyword-length heuristic. */
-function fallbackEvaluate(answer: string, maxMarks: number): SubjectiveEvaluation {
+/**
+ * Eq. (5) Deployed Length-Only Offline Fallback (written theory answers ONLY:
+ * M_max = 3 marks SAQ, M_max = 8 marks LAQ):
+ *   S_theory^dep(W) = I[W > 0] * round2(M_max * (0.3 + 0.5 * min(1, W / 60)))
+ */
+export function fallbackEvaluate(answer: string, maxMarks: number): SubjectiveEvaluation {
   const text = (answer || '').trim()
   if (!text) {
     return {
-      score: 0, max_score: maxMarks,
+      score: 0,
+      max_score: maxMarks,
       feedback: 'No answer was provided. Attempt every question — even partial answers earn marks.',
-      strengths: '—', weaknesses: 'Unattempted',
+      strengths: '—',
+      weaknesses: 'Unattempted',
     }
   }
   const words = text.split(/\s+/).length
   const lengthScore = Math.min(1, words / 60)
-  const score = Math.round(maxMarks * (0.3 + 0.5 * lengthScore) * 100) / 100
+  const score = round2(maxMarks * (0.3 + 0.5 * lengthScore))
   return {
-    score, max_score: maxMarks,
-    feedback: `Evaluated on structure and coverage (offline mode): ${words} words written. A complete answer defines the concept, gives a method/diagram, and closes with an example.`,
-    strengths: 'Answer attempted', weaknesses: 'Needs more depth',
+    score,
+    max_score: maxMarks,
+    feedback: `Evaluated on structure and coverage (offline length mode): ${words} words written. A complete answer defines the concept, gives a method/diagram, and closes with an example.`,
+    strengths: 'Answer attempted',
+    weaknesses: 'Needs more depth',
+  }
+}
+
+/**
+ * Eq. (6) Concept-Gated Offline Fallback for written theory answers (SAQ/LAQ):
+ *   S_gated^off = I_nov * I_div * I_neg * round2(M_max * c(A, C_q) * g(W))
+ *   g(W) = 0.35 + 0.55 * min(1, W / 50)
+ * where:
+ *   • I_nov = 0 if prompt overlap > 0.75 with < 6 novel tokens (1 otherwise)
+ *   • I_div = I[|uniq(A)| / max(1, W) >= 0.40]
+ *   • I_neg = 0 if |S^-| >= 2, or (|S^-| == 1 and |S^+| <= 1), within 3 tokens of 10 negation words
+ *   • c(A, C_q) = min(1, |S^+ ∩ C_q| / max(1, ceil(0.60 * |C_q|)))
+ */
+export function computeConceptGatedScore(
+  questionText: string,
+  answer: string,
+  maxMarks: number,
+  opts: ConceptGatedOptions = {}
+): ConceptGatedDiagnostics {
+  const text = (answer || '').trim()
+  const targetStemsList =
+    opts.targetStems && opts.targetStems.length > 0
+      ? opts.targetStems.map(s => stem5(s.toLowerCase()))
+      : extractQuestionConceptStems(questionText, opts.referenceText)
+  const targetStems = new Set(targetStemsList)
+  const requiredStems = Math.max(1, Math.ceil(0.6 * targetStems.size))
+
+  if (!text) {
+    return {
+      score: 0,
+      max_score: maxMarks,
+      wordCount: 0,
+      coverage: 0,
+      requiredStems,
+      matchedStems: 0,
+      targetStemCount: targetStems.size,
+      promptOverlap: 0,
+      novelTokenCount: 0,
+      lexicalDiversity: 0,
+      positiveStemCount: 0,
+      negatedStemCount: 0,
+      iNov: 1,
+      iDiv: 0,
+      iNeg: 1,
+      gLength: 0.35,
+    }
+  }
+
+  const rawWords = text.split(/\s+/).filter(Boolean)
+  const W = rawWords.length
+  const answerTokens = normalizeWordTokens(text)
+  const promptTokenSet = new Set(normalizeWordTokens(questionText))
+
+  // 1. Novelty gate I_nov: 0 if prompt overlap > 0.75 with < 6 novel tokens
+  const denomTokens = Math.max(1, answerTokens.length)
+  const overlapTokens = answerTokens.filter(t => promptTokenSet.has(t)).length
+  const promptOverlap = overlapTokens / denomTokens
+  const novelTokenCount = new Set(answerTokens.filter(t => !promptTokenSet.has(t))).size
+  const iNov: 0 | 1 = promptOverlap > 0.75 && novelTokenCount < 6 ? 0 : 1
+
+  // 2. Lexical diversity gate I_div: I[|uniq(A)| / max(1, W) >= 0.40]
+  const uniqNormalizedWords = new Set(
+    rawWords.map(w => w.toLowerCase().replace(/^[^a-z0-9]+|[^a-z0-9]+$/g, '')).filter(Boolean)
+  )
+  const lexicalDiversity = uniqNormalizedWords.size / Math.max(1, W)
+  const iDiv: 0 | 1 = lexicalDiversity >= 0.4 ? 1 : 0
+
+  // 3. Negation-window partitioning (3-token window after 10 negation words) -> S^+(A), S^-(A)
+  const positiveStems = new Set<string>()
+  const negatedStems = new Set<string>()
+  let negWindowRemaining = 0
+
+  for (const tok of answerTokens) {
+    if (isNegationToken(tok)) {
+      negWindowRemaining = NEGATION_WINDOW_TOKENS
+      continue
+    }
+    const inNegWindow = negWindowRemaining > 0
+    if (negWindowRemaining > 0) {
+      negWindowRemaining--
+    }
+    if (!isContentConceptToken(tok)) continue
+    const s = stem5(tok.replace(/'/g, ''))
+    if (inNegWindow) {
+      negatedStems.add(s)
+    } else {
+      positiveStems.add(s)
+    }
+  }
+
+  const negCount = negatedStems.size
+  const posCount = positiveStems.size
+  const iNeg: 0 | 1 = negCount >= 2 || (negCount === 1 && posCount <= 1) ? 0 : 1
+
+  // 4. Concept coverage c(A, C_q) = min(1, |S^+ ∩ C_q| / max(1, ceil(0.60 * |C_q|)))
+  let matchedStems = 0
+  for (const s of positiveStems) {
+    if (targetStems.has(s)) matchedStems++
+  }
+  const coverage = targetStems.size > 0 ? Math.min(1, matchedStems / requiredStems) : 0
+
+  // 5. Length factor g(W) = 0.35 + 0.55 * min(1, W / 50)
+  const gLength = 0.35 + 0.55 * Math.min(1, W / 50)
+  const rawRounded = round2(maxMarks * coverage * gLength)
+  const score = iNov && iDiv && iNeg ? rawRounded : 0
+
+  return {
+    score,
+    max_score: maxMarks,
+    wordCount: W,
+    coverage,
+    requiredStems,
+    matchedStems,
+    targetStemCount: targetStems.size,
+    promptOverlap,
+    novelTokenCount,
+    lexicalDiversity,
+    positiveStemCount: posCount,
+    negatedStemCount: negCount,
+    iNov,
+    iDiv,
+    iNeg,
+    gLength,
+  }
+}
+
+/**
+ * SubjectiveEvaluation wrapper around Eq. (6) Concept-Gated Offline Fallback.
+ */
+export function fallbackEvaluateConceptGated(
+  questionText: string,
+  answer: string,
+  maxMarks: number,
+  opts: ConceptGatedOptions = {}
+): SubjectiveEvaluation {
+  const text = (answer || '').trim()
+  if (!text) {
+    return {
+      score: 0,
+      max_score: maxMarks,
+      feedback: 'No answer was provided. Attempt every question — even partial answers earn marks.',
+      strengths: '—',
+      weaknesses: 'Unattempted',
+    }
+  }
+  const diag = computeConceptGatedScore(questionText, text, maxMarks, opts)
+  const covPct = Math.round(diag.coverage * 100)
+
+  if (diag.iNov === 0) {
+    return {
+      score: 0,
+      max_score: maxMarks,
+      feedback: 'Provisional offline check: the response repeats the question prompt without sufficient original explanation.',
+      strengths: 'Prompt terms identified',
+      weaknesses: 'No original explanation beyond prompt wording',
+    }
+  }
+  if (diag.iDiv === 0) {
+    return {
+      score: 0,
+      max_score: maxMarks,
+      feedback: 'Provisional offline check: excessive keyword repetition detected without coherent sentence variety.',
+      strengths: 'Keywords mentioned',
+      weaknesses: 'Repetitive token stuffing',
+    }
+  }
+  if (diag.iNeg === 0) {
+    return {
+      score: 0,
+      max_score: maxMarks,
+      feedback: 'Provisional offline check: core concepts appear negated or contradicted. Review the underlying definitions.',
+      strengths: 'Attempted response',
+      weaknesses: 'Negated or contradictory claims',
+    }
+  }
+  if (diag.score === 0) {
+    return {
+      score: 0,
+      max_score: maxMarks,
+      feedback: 'Provisional offline check: no expected topic concepts from the question were detected in the response.',
+      strengths: 'Answer attempted',
+      weaknesses: 'Off-topic or missing key terminology',
+    }
+  }
+
+  return {
+    score: diag.score,
+    max_score: maxMarks,
+    feedback: `Evaluated via concept-gated offline mode (${diag.wordCount} words, ${covPct}% concept coverage). Expand technical definitions and include concrete examples for full credit.`,
+    strengths: covPct >= 75 ? 'Strong key-concept coverage' : 'Partial concept coverage',
+    weaknesses: diag.wordCount < 50 ? 'Needs fuller explanation and examples' : 'Review completeness and edge cases',
   }
 }
 
 /* ============================================================
-   2. Viva answer evaluation
+   2. Viva answer evaluation (15-min oral session, 5 x 2-mark questions)
+      Uses its own oral-conciseness offline fallback (distinct from Eq. 5/6).
    ============================================================ */
+
+export function fallbackEvaluateViva(
+  studentAnswer: string,
+  maxMarks: number
+): { marks_obtained: number; feedback: string } {
+  const text = (studentAnswer || '').trim()
+  const words = text ? text.split(/\s+/).length : 0
+  const marks = text ? round2(Math.min(1, 0.4 + words / 40) * maxMarks) : 0
+  return {
+    marks_obtained: marks,
+    feedback: text
+      ? `Reasonable attempt — ${words} words. In a viva, answer directly: define the concept first, then give one crisp example.`
+      : 'No answer given. In a viva, always attempt — examiners reward confident partial answers.',
+  }
+}
 
 export async function evaluateVivaAnswer(
   questionText: string,
@@ -153,21 +532,31 @@ Grade the answer. If the answer shows partial understanding, award partial marks
       feedback: parsed.feedback || 'Answer recorded.',
     }
   } catch {
-    const text = (studentAnswer || '').trim()
-    const words = text.split(/\s+/).length
-    const marks = text ? Math.round(Math.min(1, 0.4 + words / 40) * maxMarks * 100) / 100 : 0
-    return {
-      marks_obtained: marks,
-      feedback: text
-        ? `Reasonable attempt — ${words} words. In a viva, answer directly: define the concept first, then give one crisp example.`
-        : 'No answer given. In a viva, always attempt — examiners reward confident partial answers.',
-    }
+    return fallbackEvaluateViva(studentAnswer, maxMarks)
   }
 }
 
 /* ============================================================
-   3. Practical / code submission evaluation
+   3. Practical / code submission evaluation (static code review, M_max = 10)
+      Uses its own structural code-construct fallback (distinct from Eq. 5/6).
    ============================================================ */
+
+export function fallbackEvaluatePractical(
+  code: string,
+  maxMarks: number
+): { score: number; percentage: number; feedback: string; suggestions: string } {
+  const lines = (code || '').split('\n').filter(l => l.trim()).length
+  const keywords = ['queue', 'visited', 'function', 'def', 'class', 'return', 'for', 'while', 'if']
+  const hits = keywords.filter(k => (code || '').toLowerCase().includes(k)).length
+  const score = round2(Math.min(1, 0.3 + (lines / 40) * 0.4 + (hits / keywords.length) * 0.3) * maxMarks)
+  return {
+    score,
+    percentage: Math.round((score / maxMarks) * 100),
+    feedback: `Offline evaluation: ${lines} lines of code detected with ${hits} core constructs present. The approach appears structurally sound; manual re-check recommended.`,
+    suggestions:
+      '• Add inline comments for each logical step\n• Handle edge cases (empty input, disconnected graphs)\n• Print the final result clearly to match the expected output.',
+  }
+}
 
 export async function evaluatePracticalSubmission(
   title: string,
@@ -199,16 +588,7 @@ Evaluate correctness, completeness and code quality. Award partial credit genero
       suggestions: parsed.suggestions || 'Add comments and test edge cases.',
     }
   } catch {
-    const lines = code.split('\n').filter(l => l.trim()).length
-    const keywords = ['queue', 'visited', 'function', 'def', 'class', 'return', 'for', 'while', 'if']
-    const hits = keywords.filter(k => code.toLowerCase().includes(k)).length
-    const score = Math.round(Math.min(1, 0.3 + lines / 40 * 0.4 + hits / keywords.length * 0.3) * maxMarks * 100) / 100
-    return {
-      score,
-      percentage: Math.round((score / maxMarks) * 100),
-      feedback: `Offline evaluation: ${lines} lines of code detected with ${hits} core constructs present. The approach appears structurally sound; manual re-check recommended.`,
-      suggestions: '• Add inline comments for each logical step\n• Handle edge cases (empty input, disconnected graphs)\n• Print the final result clearly to match the expected output.',
-    }
+    return fallbackEvaluatePractical(code, maxMarks)
   }
 }
 
@@ -241,18 +621,18 @@ Write targeted improvement advice for this student.`
    5. Material-analysis pipeline (upload → study structure)
    ============================================================ */
 
-/** Read an uploaded image (syllabus photo / scanned PYQ) via the VLM. */
+/** Read an uploaded image (syllabus photo / scanned PYQ) via GLM-4.6V-Flash VLM OCR. */
 export async function readImageText(
   imagePath: string,
   mimeType: string,
   materialType: string
 ): Promise<string> {
   try {
-    const buf = await fs.readFile(imagePath)
+    const buf = await fs.readFile(resolveMaterialPath(imagePath))
     const dataUrl = `data:${mimeType || 'image/png'};base64,${buf.toString('base64')}`
     const zai = await getZAI()
     const completion = await zai.chat.completions.create({
-      model: 'GLM-4.6V-Flash',
+      model: VLM_OCR_MODEL,
       messages: [
         {
           role: 'user',
@@ -271,7 +651,8 @@ export async function readImageText(
     const content = completion.choices[0]?.message?.content
     if (!content || !content.trim()) throw new Error('Empty VLM response')
     return content.trim()
-  } catch {
+  } catch (err) {
+    console.warn(`[AgentExam OCR] Failed VLM transcription for ${imagePath}:`, err)
     return ''
   }
 }
@@ -282,7 +663,7 @@ export interface AnalyzedTopic {
   name: string
   importance: 'high' | 'medium' | 'low'
   pyqFrequency: number
-  weightage: number // 0-20
+  weightage: number // 1-20
 }
 
 export interface AnalyzedUnit {
@@ -298,23 +679,23 @@ export interface AnalyzedStructure {
 
 const STRUCTURE_PROMPT = `You are an academic syllabus analyst. From the given document text, extract the subject and its unit/topic breakdown. You MUST reply with ONLY valid JSON (no markdown fences) of this exact shape:
 {"subject":{"name":"...","code":"...","description":"one-line summary"},"units":[{"title":"Unit name","chapterNo":1,"topics":[{"name":"topic","importance":"high|medium|low","pyqFrequency":0,"weightage":5}]}]}
-Rules: 3-6 units; 2-4 topics per unit; weightage 1-20 estimating exam weight (sum across a unit ~15-20); pyqFrequency 0-6 based on evidence in the text; importance derives from weightage/frequency; subject.name is the real academic subject (e.g. "Cloud Computing"); code like "CS501" or "CC300".`
+Rules:
+1. subject.name MUST be the canonical academic subject title (e.g. "Software Engineering and Testing Methodologies", "Design and Analysis of Algorithms", "Cloud Computing"). Do NOT copy file artifacts, years (2024-25, 25), "(2)", "New", "Contd", or paper IDs.
+2. subject.code is the official course code from the document (e.g. "CSE356", "CSE357", "CSE021", "CS501").
+3. ${STRUCTURE_MIN_UNITS}-${STRUCTURE_MAX_UNITS} units; ${STRUCTURE_MIN_TOPICS_PER_UNIT}-${STRUCTURE_MAX_TOPICS_PER_UNIT} topics per unit; weightage 1-20 estimating exam weight; pyqFrequency 0-6 based on evidence in the text; importance derives from weightage/frequency.`
 
 /** Deterministic fallback structure from raw text heuristics. */
 function fallbackStructure(text: string, materialType: string, fileName: string): AnalyzedStructure {
-  const prettyName = fileName
-    .replace(/\.[a-z0-9]+$/i, '')
-    .replace(/[_-]+/g, ' ')
-    .replace(/\b(syllabus|pyq|notes|previous year|questions?|paper|lab|manual|sem|20\d\d)\b/gi, '')
-    .replace(/\s+/g, ' ')
-    .trim()
-  const name = prettyName.length > 2 ? titleCase(prettyName) : `${titleCase(materialType)} Subject`
-  const lines = text.split('\n').map(l => l.trim()).filter(Boolean).slice(0, 24)
+  const detected = detectSubjectFromDocument(text, fileName)
+  const name = detected?.name || cleanSubjectName(fileName) || `${titleCase(materialType)} Subject`
+  const code = detected?.code || cleanSubjectCode(name.replace(/\s+/g, '').slice(0, 3) + '300') || 'GEN300'
+
+  const lines = text.split('\n').map(l => l.trim()).filter(Boolean).slice(0, 30)
   const units: AnalyzedUnit[] = []
   let current: AnalyzedUnit | null = null
   for (const line of lines) {
     const unitMatch = line.match(/^(?:unit|module|chapter)\s*[-:.\s]?\s*(\d+)?\s*[-:.\s]?\s*(.{3,60})$/i)
-    if (unitMatch && units.length < 6) {
+    if (unitMatch && units.length < STRUCTURE_MAX_UNITS) {
       current = {
         title: titleCase(unitMatch[2] || `Unit ${units.length + 1}`),
         chapterNo: units.length + 1,
@@ -324,7 +705,7 @@ function fallbackStructure(text: string, materialType: string, fileName: string)
       continue
     }
     const words = line.split(/\s+/).slice(0, 8).join(' ')
-    if (current && words.length > 3 && current.topics.length < 4) {
+    if (current && words.length > 3 && current.topics.length < STRUCTURE_MAX_TOPICS_PER_UNIT) {
       current.topics.push({
         name: titleCase(words.replace(/[.:;]+$/, '')),
         importance: current.topics.length === 0 ? 'high' : 'medium',
@@ -348,7 +729,7 @@ function fallbackStructure(text: string, materialType: string, fileName: string)
   return {
     subject: {
       name,
-      code: name.replace(/\s+/g, '').slice(0, 3).toUpperCase().padEnd(3, 'X') + '300',
+      code,
       description: `Auto-generated from uploaded ${materialType.toLowerCase()}.`,
     },
     units,
@@ -359,17 +740,27 @@ function titleCase(s: string): string {
   return s.replace(/\w\S*/g, w => w.charAt(0).toUpperCase() + w.slice(1))
 }
 
+/**
+ * Section III-A: GLM-4.7-Flash partitions up to STRUCTURE_MAX_CHARS (20,000)
+ * extracted characters into 3–6 units of 2–4 topics each, with w_t in [1, 20]
+ * and f_t in [0, 6].
+ */
 export async function analyzeMaterialStructure(
   extractedText: string,
   materialType: string,
   fileName: string
 ): Promise<AnalyzedStructure> {
-  const text = extractedText.slice(0, 9000)
+  const text = extractedText.slice(0, STRUCTURE_MAX_CHARS)
+  const detected = detectSubjectFromDocument(text, fileName)
+
   try {
+    const hint = detected
+      ? `\nDetected subject hint from document: "${detected.name}" (Course Code: "${detected.code}")`
+      : ''
     const raw = await chat(
       STRUCTURE_PROMPT,
       `Material type: ${materialType}
-File name: ${fileName}
+File name: ${fileName}${hint}
 Document text:
 """
 ${text || '(no extractable text — infer a sensible subject from the file name)'}
@@ -380,22 +771,40 @@ ${text || '(no extractable text — infer a sensible subject from the file name)
     if (!parsed?.subject?.name || !Array.isArray(parsed.units) || parsed.units.length === 0) {
       throw new Error('Incomplete structure')
     }
-    // sanitise
-    const units: AnalyzedUnit[] = parsed.units.slice(0, 6).map((u, i) => ({
-      title: String(u.title || `Unit ${i + 1}`).slice(0, 120),
-      chapterNo: Number(u.chapterNo) || i + 1,
-      topics: (Array.isArray(u.topics) ? u.topics : []).slice(0, 5).map(t => ({
-        name: String(t.name || 'Topic').slice(0, 120),
-        importance: (['high', 'medium', 'low'].includes(t.importance) ? t.importance : 'medium') as AnalyzedTopic['importance'],
-        pyqFrequency: Math.max(0, Math.min(6, Number(t.pyqFrequency) || 0)),
-        weightage: Math.max(1, Math.min(20, Number(t.weightage) || 5)),
-      })),
-    })).filter(u => u.topics.length > 0)
+    const units: AnalyzedUnit[] = parsed.units
+      .slice(0, STRUCTURE_MAX_UNITS)
+      .map((u, i) => ({
+        title: String(u.title || `Unit ${i + 1}`).slice(0, 120),
+        chapterNo: Number(u.chapterNo) || i + 1,
+        topics: (Array.isArray(u.topics) ? u.topics : [])
+          .slice(0, STRUCTURE_MAX_TOPICS_PER_UNIT)
+          .map(t => ({
+            name: String(t.name || 'Topic').slice(0, 120),
+            importance: (['high', 'medium', 'low'].includes(t.importance)
+              ? t.importance
+              : 'medium') as AnalyzedTopic['importance'],
+            pyqFrequency: Math.max(0, Math.min(6, Number(t.pyqFrequency) || 0)),
+            weightage: Math.max(1, Math.min(20, Number(t.weightage) || 5)),
+          })),
+      }))
+      .filter(u => u.topics.length > 0)
     if (units.length === 0) throw new Error('No topics')
+
+    const finalName =
+      (detected?.confidence === 'high' ? detected.name : null) ||
+      cleanSubjectName(String(parsed.subject.name)) ||
+      detected?.name ||
+      'General Studies'
+    const finalCode =
+      (detected?.confidence === 'high' && detected.code ? detected.code : null) ||
+      cleanSubjectCode(String(parsed.subject.code)) ||
+      detected?.code ||
+      'GEN300'
+
     return {
       subject: {
-        name: String(parsed.subject.name).slice(0, 80),
-        code: String(parsed.subject.code || 'GEN300').slice(0, 12),
+        name: finalName.slice(0, 80),
+        code: finalCode.slice(0, 12),
         description: String(parsed.subject.description || '').slice(0, 200),
       },
       units,
@@ -544,7 +953,7 @@ export async function generateQuestionBank(
   topicNames: string[]
 ): Promise<GeneratedQuestion[]> {
   const isPyq = materialType === 'PYQ'
-  const text = extractedText.slice(0, 9000)
+  const text = extractedText.slice(0, QUESTION_BANK_CONTEXT_CHARS)
   const prompt = isPyq ? PYQ_EXTRACTION_PROMPT : QUESTION_PROMPT
   const minQuestions = isPyq ? 4 : 6
   try {
@@ -587,8 +996,6 @@ ${text || '(no extractable text — write standard exam questions for the subjec
     }).filter(q => q.type !== 'MCQ' || (q.options.length >= 2 && q.options.some(o => o.is_correct)))
     if (valid.length < minQuestions) throw new Error('Too few questions')
     if (isPyq) {
-      // a PYQ paper must yield PYQ-tagged questions — otherwise the whole
-      // PYQ-analysis feature stays empty; treat it as a failure and retry/fallback
       if (!valid.some(q => q.source === 'PYQ')) throw new Error('No PYQ-tagged questions')
     }
     return valid

@@ -1282,30 +1282,32 @@ export function MaterialsView() {
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>Delete this material?</AlertDialogTitle>
-            <AlertDialogDescription className="space-y-3 text-xs">
-              <span className="block text-slate-600">
-                &quot;{deleteTarget?.name}&quot; and its stored file will be permanently removed.
-              </span>
-              {isOnlyMaterial && (
-                <div className="rounded-lg border border-amber-200 bg-amber-50/80 p-3 text-xs text-amber-900 space-y-2">
-                  <p className="font-semibold text-amber-800">
-                    ⚠️ This is the only material for &quot;{deleteTargetSubject?.name ?? deleteTarget?.subject}&quot;.
-                  </p>
-                  <label className="flex items-start gap-2.5 cursor-pointer text-slate-800 pt-1">
-                    <Checkbox
-                      checked={alsoDeleteSubject}
-                      onCheckedChange={checked => setAlsoDeleteSubject(!!checked)}
-                      className="mt-0.5 border-amber-400 data-[state=checked]:bg-amber-600 data-[state=checked]:border-amber-600"
-                    />
-                    <div className="space-y-0.5 leading-snug">
-                      <span className="font-semibold text-xs">Also delete subject and all questions from exams</span>
-                      <p className="text-[11px] text-slate-500 font-normal">
-                        Removes this subject from Theory Exam, Practical Exam, PYQ Analysis, and Syllabus Analysis.
-                      </p>
-                    </div>
-                  </label>
-                </div>
-              )}
+            <AlertDialogDescription asChild>
+              <div className="space-y-3 text-xs text-muted-foreground">
+                <span className="block text-slate-600">
+                  &quot;{deleteTarget?.name}&quot; and its stored file will be permanently removed.
+                </span>
+                {isOnlyMaterial && (
+                  <div className="rounded-lg border border-amber-200 bg-amber-50/80 p-3 text-xs text-amber-900 space-y-2">
+                    <p className="font-semibold text-amber-800">
+                      ⚠️ This is the only material for &quot;{deleteTargetSubject?.name ?? deleteTarget?.subject}&quot;.
+                    </p>
+                    <label className="flex items-start gap-2.5 cursor-pointer text-slate-800 pt-1">
+                      <Checkbox
+                        checked={alsoDeleteSubject}
+                        onCheckedChange={checked => setAlsoDeleteSubject(!!checked)}
+                        className="mt-0.5 border-amber-400 data-[state=checked]:bg-amber-600 data-[state=checked]:border-amber-600"
+                      />
+                      <div className="space-y-0.5 leading-snug">
+                        <span className="font-semibold text-xs">Also delete subject and all questions from exams</span>
+                        <p className="text-[11px] text-slate-500 font-normal">
+                          Removes this subject from Theory Exam, Practical Exam, PYQ Analysis, and Syllabus Analysis.
+                        </p>
+                      </div>
+                    </label>
+                  </div>
+                )}
+              </div>
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
@@ -1339,15 +1341,17 @@ export function MaterialsView() {
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>Delete subject &quot;{deleteSubjectTarget?.name}&quot;?</AlertDialogTitle>
-            <AlertDialogDescription className="space-y-2 text-xs">
-              <span className="block text-slate-600">
-                This will permanently delete <strong>{deleteSubjectTarget?.name}</strong> along with all
-                its uploaded materials ({deleteSubjectTarget?.materials.length || 0} files), generated
-                units, topics, question bank, and exam records.
-              </span>
-              <span className="block font-medium text-red-600">
-                This subject will be completely removed everywhere: Exams, PYQ Analysis, and Syllabus Analysis.
-              </span>
+            <AlertDialogDescription asChild>
+              <div className="space-y-2 text-xs text-muted-foreground">
+                <span className="block text-slate-600">
+                  This will permanently delete <strong>{deleteSubjectTarget?.name}</strong> along with all
+                  its uploaded materials ({deleteSubjectTarget?.materials.length || 0} files), generated
+                  units, topics, question bank, and exam records.
+                </span>
+                <span className="block font-medium text-red-600">
+                  This subject will be completely removed everywhere: Exams, PYQ Analysis, and Syllabus Analysis.
+                </span>
+              </div>
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

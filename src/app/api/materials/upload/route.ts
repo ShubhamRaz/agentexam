@@ -18,8 +18,11 @@ const MATERIAL_TYPES = ['SYLLABUS', 'PYQ', 'NOTES', 'LAB_MANUAL']
  * into the project directory triggered dev-server rebuilds that
  * killed in-flight requests (the intermittent 502s).
  */
+const rawMaterialDir = process.env.MATERIAL_STORAGE_DIR || '/home/z/agentexam-materials'
 const MATERIAL_DIR =
-  process.env.MATERIAL_STORAGE_DIR || '/home/z/agentexam-materials'
+  process.platform === 'win32' && (rawMaterialDir.startsWith('/home') || rawMaterialDir.startsWith('\\home'))
+    ? path.normalize(`${process.cwd().slice(0, 2)}${rawMaterialDir}`)
+    : rawMaterialDir
 
 /**
  * POST /api/materials/upload — accepts the file and returns IMMEDIATELY.

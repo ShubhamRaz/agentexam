@@ -27,15 +27,35 @@ import {
   generateQuestionBank,
   generateLabExperiments,
   readImageText,
+  STRUCTURE_MAX_CHARS,
   type AnalyzedStructure,
   type GeneratedQuestion,
 } from '@/lib/ai'
-import { buildSubjectContext, updateTopicPyqFrequency } from '@/lib/rag'
+import {
+  buildSubjectContext,
+  updateTopicPyqFrequency,
+  DEFAULT_CONTEXT_BUDGET,
+} from '@/lib/rag'
 import { generateStudyPlan } from '@/app/api/lib/compute'
+import {
+  findMatchingSubject,
+  isSameSubject,
+  cleanSubjectCode,
+  cleanSubjectName,
+} from '@/lib/subject-detection'
 
-/* ---------- concurrency-limited queue (max 2 parallel pipelines) ---------- */
+/* ---------- concurrency-limited queue (two-slot semaphore, Section III-A) ---------- */
 
-const MAX_CONCURRENT = 2
+/**
+ * Paper-aligned two-slot semaphore default (`DEFAULT_MAX_CONCURRENT = 2`, Section III-A).
+ * May be overridden via `PIPELINE_MAX_CONCURRENT=1` under strict single-slot API rate limits.
+ */
+export const DEFAULT_MAX_CONCURRENT = 2
+export const MAX_CONCURRENT = Math.max(
+  1,
+  Number(process.env.PIPELINE_MAX_CONCURRENT) || DEFAULT_MAX_CONCURRENT
+)
+export const MAX_EXTRACTED_TEXT_CHARS = STRUCTURE_MAX_CHARS // 20,000 chars
 let running = 0
 const waiters: Array<() => void> = []
 
@@ -145,10 +165,18 @@ export async function runMaterialPipeline(
         await Promise.allSettled(extraction.vlmFiles.map(f => fs.unlink(f)))
       }
     }
-    // persist as soon as we have it (input for future RAG runs)
+    const normalizedText = extractedText.trim()
+      ? extractedText.slice(0, MAX_EXTRACTED_TEXT_CHARS)
+      : null
+    if (!normalizedText) {
+      console.warn(
+        `[AgentExam Pipeline] Extraction yielded empty text for material ${material.id} (${material.fileName}); storing extractedText = NULL.`
+      )
+    }
+    // persist as soon as we have it (input for future RAG runs; failed extractions stored as NULL)
     await db.material.update({
       where: { id: material.id },
-      data: { extractedText: extractedText.slice(0, 20000) || null },
+      data: { extractedText: normalizedText },
     })
   }
 
@@ -159,25 +187,54 @@ export async function runMaterialPipeline(
 
   if (!subject) {
     analysis = await analyzeMaterialStructure(extractedText, material.materialType, material.fileName)
-    const owned = await db.subject.findMany({ where: { ownerId: material.uploadedBy } })
-    const wanted = analysis.subject.name.toLowerCase()
-    let match = owned.find(s => s.name.toLowerCase() === wanted)
+    const candidates = await db.subject.findMany({
+      where: {
+        OR: [
+          { ownerId: material.uploadedBy },
+          ...(opts.classroomId ? [{ classroomId: opts.classroomId }] : []),
+        ],
+      },
+    })
+    let match = findMatchingSubject(candidates, {
+      name: analysis.subject.name,
+      code: analysis.subject.code,
+    })
     if (match && opts.classroomId) {
-      // prefer a subject attached to this classroom when one exists
-      match =
-        owned.find(s => s.name.toLowerCase() === wanted && s.classroomId === opts.classroomId) ??
-        match
+      const classroomMatch = candidates.find(
+        s => s.classroomId === opts.classroomId && isSameSubject(s, analysis!.subject)
+      )
+      if (classroomMatch) match = classroomMatch
     }
     if (match) {
       subject = match
+      // If the matched subject had a generic/temporary code or noisy name, upgrade it
+      const currentCode = cleanSubjectCode(subject.code)
+      const newCode = cleanSubjectCode(analysis.subject.code)
+      const currentName = subject.name
+      const newName = cleanSubjectName(analysis.subject.name)
+
+      const shouldUpgradeCode =
+        (!currentCode || /^GEN|^CSE300/i.test(currentCode)) && !!newCode && !/^GEN|^CSE300/i.test(newCode)
+      const shouldUpgradeName =
+        /^[A-Z0-9\s()_-]{15,}$/.test(currentName) || /\b(25|\(2\)|new)\b/i.test(currentName)
+
+      if (shouldUpgradeCode || shouldUpgradeName) {
+        subject = await db.subject.update({
+          where: { id: subject.id },
+          data: {
+            code: shouldUpgradeCode ? newCode : subject.code,
+            name: shouldUpgradeName ? newName : subject.name,
+          },
+        })
+      }
     } else {
-      let code = (analysis.subject.code || 'GEN300').slice(0, 12)
+      let code = (cleanSubjectCode(analysis.subject.code) || analysis.subject.code || 'GEN300').slice(0, 12)
       while (await db.subject.findFirst({ where: { ownerId: material.uploadedBy, code } })) {
         code = `${code.slice(0, 8)}${Math.floor(100 + Math.random() * 900)}`
       }
       const created = await db.subject.create({
         data: {
-          name: analysis.subject.name,
+          name: cleanSubjectName(analysis.subject.name),
           code,
           description:
             analysis.subject.description ||
@@ -241,7 +298,7 @@ export async function runMaterialPipeline(
     const ragContext = await buildSubjectContext(subject.id, {
       prioritizeMaterialId: material.id,
       subjectName: subject.name,
-      budget: 9000,
+      budget: DEFAULT_CONTEXT_BUDGET,
     })
     // fall back to this material's own text when nothing else is available
     const bankContext = ragContext || extractedText
@@ -318,7 +375,8 @@ export async function runMaterialPipeline(
     await updateTopicPyqFrequency(subject.id)
 
     // ---------- 8. regenerate the STUDENT's study plan ----------
-    if (uploader?.role === 'STUDENT') {
+    if (uploader?.role === 'STUDENT' && activeMaterialIds.size <= 1) {
+      await sleep(1000)
       await generateStudyPlan(uploader.id).catch(() => undefined)
     }
 
