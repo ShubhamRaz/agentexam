@@ -20,7 +20,13 @@ type ChatRole = 'user' | 'assistant'
 
 /* ---------- Paper-aligned LLM & curriculum parser constants ---------- */
 
-export const PRIMARY_LLM_MODEL = 'GLM-4.7-Flash'
+export const BHARATCODE_BASE_URL =
+  process.env.BHARATCODE_BASE_URL || 'https://bharatcode.ai/api/model/v1'
+export const BHARATCODE_MODEL = process.env.BHARATCODE_MODEL || 'qwen4-35b-a3b'
+export const ZAI_FALLBACK_MODEL = 'GLM-4.7-Flash'
+export const PRIMARY_LLM_MODEL = process.env.BHARATCODE_AI_API
+  ? BHARATCODE_MODEL
+  : ZAI_FALLBACK_MODEL
 export const VLM_OCR_MODEL = 'GLM-4.6V-Flash'
 
 /** 3 attempts total with (2 s, 5 s) retry backoff (Section III-C, Fig. 1). */
@@ -55,16 +61,60 @@ async function getZAI(): Promise<ZAI> {
   return await ZAI.create()
 }
 
+async function callBharatCodeChat(
+  systemPrompt: string,
+  userPrompt: string,
+  maxTokens: number
+): Promise<string> {
+  const apiKey = process.env.BHARATCODE_AI_API
+  if (!apiKey) throw new Error('BHARATCODE_AI_API not configured')
+  const effectiveMaxTokens = Math.max(maxTokens, 2048)
+  const resp = await fetch(`${BHARATCODE_BASE_URL}/chat/completions`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${apiKey}`,
+    },
+    body: JSON.stringify({
+      model: BHARATCODE_MODEL,
+      messages: [
+        { role: 'system', content: systemPrompt },
+        { role: 'user', content: userPrompt },
+      ],
+      temperature: 0.2,
+      max_tokens: effectiveMaxTokens,
+      chat_template_kwargs: { enable_thinking: false },
+    }),
+  })
+  if (!resp.ok) {
+    const body = await resp.text().catch(() => '')
+    throw new Error(`BharatCode API failed (${resp.status}): ${body.slice(0, 200)}`)
+  }
+  const data = (await resp.json()) as {
+    choices?: Array<{ message?: { content?: string | null } }>
+  }
+  const content = data.choices?.[0]?.message?.content
+  if (!content || !content.trim()) throw new Error('Empty BharatCode AI response')
+  return content
+}
+
 /**
  * Chat with 3x retry + (2 s, 5 s) backoff — matches Section III-C & Fig. 1.
+ * Prefers BharatCode (`qwen4-35b-a3b`) when `BHARATCODE_AI_API` is configured,
+ * with automatic fallback to Z.AI (`GLM-4.7-Flash`).
  */
 async function chat(systemPrompt: string, userPrompt: string, maxTokens = 1024): Promise<string> {
   let lastError: unknown = null
+  const useBharatCode = Boolean(process.env.BHARATCODE_AI_API)
+
   for (let i = 0; i < LLM_MAX_ATTEMPTS; i++) {
     try {
+      if (useBharatCode) {
+        return await callBharatCodeChat(systemPrompt, userPrompt, maxTokens)
+      }
       const zai = await getZAI()
       const completion = await zai.chat.completions.create({
-        model: PRIMARY_LLM_MODEL,
+        model: ZAI_FALLBACK_MODEL,
         messages: [
           { role: 'assistant' as ChatRole, content: systemPrompt },
           { role: 'user' as ChatRole, content: userPrompt },
@@ -82,6 +132,27 @@ async function chat(systemPrompt: string, userPrompt: string, maxTokens = 1024):
       }
     }
   }
+
+  // Secondary provider fallback if BharatCode failed and Z.AI key is present
+  if (useBharatCode && (process.env.Z_AI_API || process.env.ZHIPUAI_API_KEY)) {
+    try {
+      const zai = await getZAI()
+      const completion = await zai.chat.completions.create({
+        model: ZAI_FALLBACK_MODEL,
+        messages: [
+          { role: 'assistant' as ChatRole, content: systemPrompt },
+          { role: 'user' as ChatRole, content: userPrompt },
+        ],
+        thinking: { type: 'disabled' },
+        max_tokens: maxTokens,
+      })
+      const content = completion.choices[0]?.message?.content
+      if (content && content.trim()) return content
+    } catch {
+      /* fall through to deterministic offline fallback */
+    }
+  }
+
   throw lastError instanceof Error ? lastError : new Error('AI request failed')
 }
 

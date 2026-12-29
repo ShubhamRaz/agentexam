@@ -1,0 +1,216 @@
+{
+  "model": "qwen4-35b-a3b",
+  "provider": "BharatCode",
+  "results": [
+    {
+      "key": "PartA_P1",
+      "qwen_score": 0.0,
+      "latency_s": 0.0,
+      "feedback": "Unattempted."
+    },
+    {
+      "key": "PartA_P2",
+      "qwen_score": 3.0,
+      "latency_s": 8.553,
+      "feedback": "You correctly identify the fundamental architectural difference between Type-1 and Type-2 hypervisors, but the answer is far too brief for an 8-mark question. You have not addressed enterprise workloa"
+    },
+    {
+      "key": "PartA_P3",
+      "qwen_score": 5.0,
+      "latency_s": 15.52,
+      "feedback": "You demonstrate a solid understanding of the fundamental architectural difference between Type-1 and Type-2 hypervisors and correctly identify relevant examples. However, the question asks for a compa"
+    },
+    {
+      "key": "PartA_P4",
+      "qwen_score": 3.0,
+      "latency_s": 13.854,
+      "feedback": "You demonstrate awareness of the fundamental distinction between Type-1 (bare-metal) and Type-2 (hosted) hypervisors, and you correctly note that Type-1 runs directly on hardware while Type-2 sits ato"
+    },
+    {
+      "key": "PartA_P5",
+      "qwen_score": 3.0,
+      "latency_s": 13.372,
+      "feedback": "You correctly identify the fundamental architectural distinction between Type-1 and Type-2 hypervisors, but the answer is far too brief for an 8-mark question. You have not addressed enterprise worklo"
+    },
+    {
+      "key": "PartA_P6",
+      "qwen_score": 0.0,
+      "latency_s": 14.97,
+      "feedback": "Your response is entirely unrelated to the question asked. The answer discusses photosynthesis and plant biology rather than comparing Type-1 and Type-2 hypervisors in cloud virtualization. You must a"
+    },
+    {
+      "key": "PartA_P7",
+      "qwen_score": 0.0,
+      "latency_s": 12.331,
+      "feedback": "You have simply restated the question without providing any substantive answer. A proper response would discuss the architectural differences between Type-1 (bare-metal) and Type-2 (hosted) hypervisor"
+    },
+    {
+      "key": "PartA_P8",
+      "qwen_score": 0.0,
+      "latency_s": 13.752,
+      "feedback": "Your submitted answer contains a Python bubble sort implementation, which is entirely unrelated to the question about Type-1 versus Type-2 hypervisors in cloud virtualization. No marks can be awarded "
+    },
+    {
+      "key": "PartA_P9",
+      "qwen_score": 0.0,
+      "latency_s": 18.006,
+      "feedback": "Your response consists of repeated keyword lists rather than a coherent comparison of Type-1 and Type-2 hypervisors. You have not addressed the question at all \u2014 there is no explanation, no differenti"
+    },
+    {
+      "key": "PartA_P10",
+      "qwen_score": 0.0,
+      "latency_s": 63.108,
+      "feedback": "Your answer does not address the question asked. You have not compared or differentiated Type-1 and Type-2 hypervisors at all, and the statements made are factually incorrect \u2014 Type-1 hypervisors do r"
+    },
+    {
+      "key": "PartA_P11",
+      "qwen_score": 0.0,
+      "latency_s": 62.69,
+      "feedback": "Your answer has the definitions of Type-1 and Type-2 hypervisors completely swapped \u2014 Type-1 hypervisors run on bare metal, while Type-2 require a host OS. There is no meaningful comparison or differe"
+    },
+    {
+      "key": "PartB_Q_CSE021_A1_Blank",
+      "qwen_score": 0.0,
+      "latency_s": 0.0,
+      "feedback": "Unattempted."
+    },
+    {
+      "key": "PartB_Q_CSE021_A2_OffTopic",
+      "qwen_score": 0.0,
+      "latency_s": 60.844,
+      "feedback": "Your response is entirely unrelated to the question asked. You were required to describe Service-Oriented Architecture and compare IaaS, PaaS, and SaaS cloud service models, but instead submitted cont"
+    },
+    {
+      "key": "PartB_Q_CSE021_A3_PromptCopy",
+      "qwen_score": 0.0,
+      "latency_s": 56.469,
+      "feedback": "The answer simply restates the question without providing any actual content. There is no description of SOA, no comparison of IaaS, PaaS, and SaaS, and no examples given. You need to write a substant"
+    },
+    {
+      "key": "PartB_Q_CSE021_A4_PartialSynonym",
+      "qwen_score": 2.0,
+      "latency_s": 43.909,
+      "feedback": "Your answer touches on the key concepts but lacks the depth and structure expected for an 8-mark question. You need to provide a proper definition of SOA with its core principles (loose coupling, serv"
+    },
+    {
+      "key": "PartB_Q_CSE021_A5_ConciseCorrect",
+      "qwen_score": 3.0,
+      "latency_s": 42.736,
+      "feedback": "You have correctly identified the core concepts and provided relevant examples for each service model, which demonstrates foundational understanding. However, for an 8-mark question, this answer is fa"
+    },
+    {
+      "key": "PartB_Q_CSE021_A6_CompleteTechnical",
+      "qwen_score": 5.0,
+      "latency_s": 44.437,
+      "feedback": "Your answer correctly identifies the key concepts and provides appropriate examples, but it is quite brief for an 8-mark question. You would benefit from expanding on SOA's core principles (e.g., serv"
+    },
+    {
+      "key": "PartB_Q_CSE356_A1_Blank",
+      "qwen_score": 0.0,
+      "latency_s": 0.0,
+      "feedback": "Unattempted."
+    },
+    {
+      "key": "PartB_Q_CSE356_A2_OffTopic",
+      "qwen_score": 0.0,
+      "latency_s": 44.612,
+      "feedback": "Your response is entirely off-topic, discussing volcanic eruptions rather than comparing dynamic programming and greedy algorithm paradigms. No algorithmic concepts such as optimal substructure, overl"
+    },
+    {
+      "key": "PartB_Q_CSE356_A3_PromptCopy",
+      "qwen_score": 0.0,
+      "latency_s": 24.124,
+      "feedback": "Your answer simply restates the question without providing any actual content. You need to define and compare both paradigms, explain optimal substructure and overlapping subproblems with examples, an"
+    },
+    {
+      "key": "PartB_Q_CSE356_A4_PartialSynonym",
+      "qwen_score": 3.0,
+      "latency_s": 25.582,
+      "feedback": "You correctly identify the core distinction between DP's caching of sub-solutions and greedy's myopic selection, and you give a valid example of greedy failure. However, you do not explicitly define o"
+    },
+    {
+      "key": "PartB_Q_CSE356_A5_ConciseCorrect",
+      "qwen_score": 4.0,
+      "latency_s": 25.907,
+      "feedback": "You correctly identify the shared requirement of optimal substructure and the key distinction between DP's exhaustive subproblem solving and greedy's single-pass commitment. However, the answer is qui"
+    },
+    {
+      "key": "PartB_Q_CSE356_A6_CompleteTechnical",
+      "qwen_score": 5.0,
+      "latency_s": 26.634,
+      "feedback": "You correctly identify optimal substructure as a shared property and accurately describe the core mechanisms of both paradigms, including the greedy-choice property and appropriate failure examples. H"
+    },
+    {
+      "key": "PartB_Q_CSE357_A1_Blank",
+      "qwen_score": 0.0,
+      "latency_s": 0.0,
+      "feedback": "Unattempted."
+    },
+    {
+      "key": "PartB_Q_CSE357_A2_OffTopic",
+      "qwen_score": 0.0,
+      "latency_s": 31.528,
+      "feedback": "Your response addresses Keynesian macroeconomics, which is entirely unrelated to the question on software engineering lifecycle models and testing terminology. You have not discussed the Waterfall mod"
+    },
+    {
+      "key": "PartB_Q_CSE357_A3_PromptCopy",
+      "qwen_score": 0.0,
+      "latency_s": 30.08,
+      "feedback": "The answer provided is simply a restatement of the question itself with no attempt to address any part of it. There is no comparison of the Waterfall model with iterative models, nor any differentiati"
+    },
+    {
+      "key": "PartB_Q_CSE357_A4_PartialSynonym",
+      "qwen_score": 4.0,
+      "latency_s": 29.795,
+      "feedback": "You demonstrate a solid conceptual understanding of both parts of the question, correctly identifying the sequential nature of Waterfall versus the iterative refinement in cyclic models, and accuratel"
+    },
+    {
+      "key": "PartB_Q_CSE357_A5_ConciseCorrect",
+      "qwen_score": 4.0,
+      "latency_s": 27.959,
+      "feedback": "Your answer provides accurate but extremely brief definitions that would not earn full marks at university level. The question asks you to 'compare' and 'differentiate,' which requires more depth \u2014 yo"
+    },
+    {
+      "key": "PartB_Q_CSE357_A6_CompleteTechnical",
+      "qwen_score": 6.0,
+      "latency_s": 19.588,
+      "feedback": "You demonstrate solid understanding of both parts of the question, correctly contrasting the sequential nature of Waterfall with iterative models and clearly distinguishing verification, validation/te"
+    },
+    {
+      "key": "PartB_Q_CSE012_A1_Blank",
+      "qwen_score": 0.0,
+      "latency_s": 0.0,
+      "feedback": "Unattempted."
+    },
+    {
+      "key": "PartB_Q_CSE012_A2_OffTopic",
+      "qwen_score": 0.0,
+      "latency_s": 20.66,
+      "feedback": "Your response is entirely unrelated to the question asked. The answer discusses Renaissance oil painting techniques rather than Eulerian/Hamiltonian graphs or Kruskal's algorithm. You must address the"
+    },
+    {
+      "key": "PartB_Q_CSE012_A3_PromptCopy",
+      "qwen_score": 0.0,
+      "latency_s": 19.122,
+      "feedback": "You have simply restated the question without providing any answer. No explanation of Eulerian or Hamiltonian graphs, no discussion of vertex-degree properties, and no description of Kruskal's algorit"
+    },
+    {
+      "key": "PartB_Q_CSE012_A4_PartialSynonym",
+      "qwen_score": 4.0,
+      "latency_s": 20.023,
+      "feedback": "You correctly identify the core idea of Eulerian circuits (every edge once, even degree) and Hamiltonian paths (each vertex once), and you capture the essence of Kruskal's algorithm. However, the answ"
+    },
+    {
+      "key": "PartB_Q_CSE012_A5_ConciseCorrect",
+      "qwen_score": 3.0,
+      "latency_s": 4.305,
+      "feedback": "You have identified the core concepts correctly but the answer is far too brief for an 8-mark question. You need to provide more detail on Hamiltonian graph properties (e.g., Dirac's or Ore's sufficie"
+    },
+    {
+      "key": "PartB_Q_CSE012_A6_CompleteTechnical",
+      "qwen_score": 5.0,
+      "latency_s": 3.526,
+      "feedback": "You demonstrate solid understanding of the core concepts, correctly identifying the Eulerian conditions and giving a concise description of Kruskal's algorithm. However, the answer is quite terse for "
+    }
+  ]
+}
