@@ -1,0 +1,4751 @@
+{
+  "model": "qwen4-35b-a3b",
+  "provider": "BharatCode",
+  "generatedAt": "2026-12-29T03:37:25Z",
+  "courses": [
+    {
+      "code": "CSE021",
+      "name": "Introduction to Cloud Computing",
+      "units": [
+        {
+          "chapterNo": 1,
+          "title": "Fundamentals of Cloud Computing and Service-Oriented Architecture",
+          "topics": [
+            {
+              "name": "Service-Oriented Architecture",
+              "weightage": 10,
+              "importance": "high",
+              "pyqQuestionCount": 3,
+              "pyqPaperCount": 3,
+              "pyqSessions": [
+                "2021-22",
+                "2022-23",
+                "2024-25"
+              ],
+              "pyqFrequency": 3
+            },
+            {
+              "name": "CORBA",
+              "weightage": 8,
+              "importance": "medium",
+              "pyqQuestionCount": 2,
+              "pyqPaperCount": 2,
+              "pyqSessions": [
+                "2021-22",
+                "2022-23"
+              ],
+              "pyqFrequency": 2
+            },
+            {
+              "name": "Remote Procedure Call",
+              "weightage": 7,
+              "importance": "medium",
+              "pyqQuestionCount": 1,
+              "pyqPaperCount": 1,
+              "pyqSessions": [
+                "2023-24"
+              ],
+              "pyqFrequency": 1
+            },
+            {
+              "name": "Web Sockets",
+              "weightage": 5,
+              "importance": "low",
+              "pyqQuestionCount": 1,
+              "pyqPaperCount": 1,
+              "pyqSessions": [
+                "2023-24"
+              ],
+              "pyqFrequency": 1
+            }
+          ]
+        },
+        {
+          "chapterNo": 2,
+          "title": "Virtualization and Distributed Computing Architecture",
+          "topics": [
+            {
+              "name": "Virtualization",
+              "weightage": 10,
+              "importance": "high",
+              "pyqQuestionCount": 4,
+              "pyqPaperCount": 3,
+              "pyqSessions": [
+                "2022-23",
+                "2023-24",
+                "2024-25"
+              ],
+              "pyqFrequency": 3
+            },
+            {
+              "name": "Types of Hypervisor",
+              "weightage": 9,
+              "importance": "high",
+              "pyqQuestionCount": 2,
+              "pyqPaperCount": 2,
+              "pyqSessions": [
+                "2021-22",
+                "2022-23"
+              ],
+              "pyqFrequency": 2
+            },
+            {
+              "name": "Multitenancy",
+              "weightage": 8,
+              "importance": "medium",
+              "pyqQuestionCount": 2,
+              "pyqPaperCount": 2,
+              "pyqSessions": [
+                "2021-22",
+                "2022-23"
+              ],
+              "pyqFrequency": 2
+            },
+            {
+              "name": "Cloud Federation",
+              "weightage": 6,
+              "importance": "medium",
+              "pyqQuestionCount": 1,
+              "pyqPaperCount": 1,
+              "pyqSessions": [
+                "2024-25"
+              ],
+              "pyqFrequency": 1
+            }
+          ]
+        },
+        {
+          "chapterNo": 3,
+          "title": "PaaS, SaaS and Scientific Applications on Cloud",
+          "topics": [
+            {
+              "name": "RVWS Design",
+              "weightage": 10,
+              "importance": "high",
+              "pyqQuestionCount": 5,
+              "pyqPaperCount": 3,
+              "pyqSessions": [
+                "2022-23",
+                "2023-24",
+                "2024-25"
+              ],
+              "pyqFrequency": 3
+            },
+            {
+              "name": "Aneka Architecture",
+              "weightage": 10,
+              "importance": "high",
+              "pyqQuestionCount": 5,
+              "pyqPaperCount": 4,
+              "pyqSessions": [
+                "2021-22",
+                "2022-23",
+                "2023-24"
+              ],
+              "pyqFrequency": 4
+            },
+            {
+              "name": "MapReduce Programming Model",
+              "weightage": 9,
+              "importance": "high",
+              "pyqQuestionCount": 3,
+              "pyqPaperCount": 3,
+              "pyqSessions": [
+                "2021-22",
+                "2022-23"
+              ],
+              "pyqFrequency": 3
+            },
+            {
+              "name": "SAGA Based Scientific Applications",
+              "weightage": 8,
+              "importance": "medium",
+              "pyqQuestionCount": 2,
+              "pyqPaperCount": 2,
+              "pyqSessions": [
+                "2022-23",
+                "2023-24"
+              ],
+              "pyqFrequency": 2
+            }
+          ]
+        },
+        {
+          "chapterNo": 4,
+          "title": "Infrastructure Services, Deployment Models and Governance",
+          "topics": [
+            {
+              "name": "Service Level Agreement Life Cycle",
+              "weightage": 10,
+              "importance": "high",
+              "pyqQuestionCount": 6,
+              "pyqPaperCount": 5,
+              "pyqSessions": [
+                "2021-22",
+                "2022-23",
+                "2023-24",
+                "2024-25"
+              ],
+              "pyqFrequency": 5
+            },
+            {
+              "name": "Automated Policy-Based Management",
+              "weightage": 8,
+              "importance": "medium",
+              "pyqQuestionCount": 2,
+              "pyqPaperCount": 2,
+              "pyqSessions": [
+                "2022-23",
+                "2023-24"
+              ],
+              "pyqFrequency": 2
+            },
+            {
+              "name": "Cloud Mashups",
+              "weightage": 7,
+              "importance": "medium",
+              "pyqQuestionCount": 3,
+              "pyqPaperCount": 3,
+              "pyqSessions": [
+                "2021-22",
+                "2022-23"
+              ],
+              "pyqFrequency": 3
+            },
+            {
+              "name": "Data Privacy and Security Issues",
+              "weightage": 10,
+              "importance": "high",
+              "pyqQuestionCount": 8,
+              "pyqPaperCount": 5,
+              "pyqSessions": [
+                "2021-22",
+                "2022-23",
+                "2023-24",
+                "2024-25"
+              ],
+              "pyqFrequency": 5
+            }
+          ]
+        },
+        {
+          "chapterNo": 5,
+          "title": "Cloud Service Providers and Monitoring Services",
+          "topics": [
+            {
+              "name": "Amazon EC2",
+              "weightage": 10,
+              "importance": "high",
+              "pyqQuestionCount": 8,
+              "pyqPaperCount": 5,
+              "pyqSessions": [
+                "2021-22",
+                "2022-23",
+                "2023-24",
+                "2024-25"
+              ],
+              "pyqFrequency": 5
+            },
+            {
+              "name": "AWS CloudWatch",
+              "weightage": 9,
+              "importance": "high",
+              "pyqQuestionCount": 2,
+              "pyqPaperCount": 2,
+              "pyqSessions": [
+                "2022-23",
+                "2024-25"
+              ],
+              "pyqFrequency": 2
+            },
+            {
+              "name": "Azure Active Directory",
+              "weightage": 9,
+              "importance": "high",
+              "pyqQuestionCount": 4,
+              "pyqPaperCount": 4,
+              "pyqSessions": [
+                "2021-22",
+                "2022-23",
+                "2023-24"
+              ],
+              "pyqFrequency": 4
+            },
+            {
+              "name": "Azure SQL Database",
+              "weightage": 8,
+              "importance": "medium",
+              "pyqQuestionCount": 3,
+              "pyqPaperCount": 3,
+              "pyqSessions": [
+                "2022-23",
+                "2024-25"
+              ],
+              "pyqFrequency": 3
+            }
+          ]
+        }
+      ],
+      "latency_s": 21.193,
+      "usage": {
+        "prompt_tokens": 4691,
+        "completion_tokens": 421,
+        "total_tokens": 5112,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "code": "CSE356",
+      "name": "Design and Analysis of Algorithms",
+      "units": [
+        {
+          "chapterNo": 1,
+          "title": "Asymptotic Analysis and Algorithm Design Paradigms",
+          "topics": [
+            {
+              "name": "Asymptotic Notations",
+              "weightage": 10,
+              "importance": "high",
+              "pyqQuestionCount": 8,
+              "pyqPaperCount": 7,
+              "pyqSessions": [
+                "2021-22",
+                "2022-23",
+                "2023-24",
+                "2024-25"
+              ],
+              "pyqFrequency": 6
+            },
+            {
+              "name": "Master Theorem",
+              "weightage": 10,
+              "importance": "high",
+              "pyqQuestionCount": 4,
+              "pyqPaperCount": 3,
+              "pyqSessions": [
+                "2023-24",
+                "2024-25"
+              ],
+              "pyqFrequency": 3
+            },
+            {
+              "name": "Recurrence Relations",
+              "weightage": 5,
+              "importance": "medium",
+              "pyqQuestionCount": 1,
+              "pyqPaperCount": 1,
+              "pyqSessions": [
+                "2022-23"
+              ],
+              "pyqFrequency": 1
+            },
+            {
+              "name": "Greedy vs Dynamic Programming vs Divide and Conquer",
+              "weightage": 10,
+              "importance": "high",
+              "pyqQuestionCount": 10,
+              "pyqPaperCount": 7,
+              "pyqSessions": [
+                "2021-22",
+                "2022-23",
+                "2023-24",
+                "2024-25"
+              ],
+              "pyqFrequency": 6
+            }
+          ]
+        },
+        {
+          "chapterNo": 2,
+          "title": "Dynamic Programming",
+          "topics": [
+            {
+              "name": "Principle of Optimality",
+              "weightage": 5,
+              "importance": "medium",
+              "pyqQuestionCount": 8,
+              "pyqPaperCount": 5,
+              "pyqSessions": [
+                "2021-22",
+                "2022-23",
+                "2024-25"
+              ],
+              "pyqFrequency": 5
+            },
+            {
+              "name": "0/1 Knapsack Problem",
+              "weightage": 10,
+              "importance": "high",
+              "pyqQuestionCount": 8,
+              "pyqPaperCount": 7,
+              "pyqSessions": [
+                "2021-22",
+                "2022-23",
+                "2023-24",
+                "2024-25"
+              ],
+              "pyqFrequency": 6
+            },
+            {
+              "name": "Longest Common Subsequence",
+              "weightage": 10,
+              "importance": "high",
+              "pyqQuestionCount": 7,
+              "pyqPaperCount": 6,
+              "pyqSessions": [
+                "2021-22",
+                "2022-23",
+                "2023-24",
+                "2024-25"
+              ],
+              "pyqFrequency": 6
+            },
+            {
+              "name": "Matrix Chain Multiplication",
+              "weightage": 10,
+              "importance": "high",
+              "pyqQuestionCount": 2,
+              "pyqPaperCount": 2,
+              "pyqSessions": [
+                "2022-23",
+                "2024-25"
+              ],
+              "pyqFrequency": 2
+            }
+          ]
+        },
+        {
+          "chapterNo": 3,
+          "title": "Backtracking, Branch and Bound, and String Matching",
+          "topics": [
+            {
+              "name": "N-Queens Problem",
+              "weightage": 10,
+              "importance": "high",
+              "pyqQuestionCount": 3,
+              "pyqPaperCount": 3,
+              "pyqSessions": [
+                "2022-23",
+                "2024-25"
+              ],
+              "pyqFrequency": 3
+            },
+            {
+              "name": "Backtracking",
+              "weightage": 5,
+              "importance": "medium",
+              "pyqQuestionCount": 3,
+              "pyqPaperCount": 3,
+              "pyqSessions": [
+                "2022-23",
+                "2024-25"
+              ],
+              "pyqFrequency": 3
+            },
+            {
+              "name": "Travelling Salesman Problem using Branch and Bound",
+              "weightage": 10,
+              "importance": "high",
+              "pyqQuestionCount": 5,
+              "pyqPaperCount": 5,
+              "pyqSessions": [
+                "2021-22",
+                "2022-23",
+                "2023-24",
+                "2024-25"
+              ],
+              "pyqFrequency": 5
+            },
+            {
+              "name": "Rabin-Karp String Matching Algorithm",
+              "weightage": 10,
+              "importance": "high",
+              "pyqQuestionCount": 3,
+              "pyqPaperCount": 3,
+              "pyqSessions": [
+                "2022-23",
+                "2024-25"
+              ],
+              "pyqFrequency": 3
+            }
+          ]
+        },
+        {
+          "chapterNo": 4,
+          "title": "Advanced Data Structures",
+          "topics": [
+            {
+              "name": "Red-Black Tree",
+              "weightage": 10,
+              "importance": "high",
+              "pyqQuestionCount": 14,
+              "pyqPaperCount": 7,
+              "pyqSessions": [
+                "2021-22",
+                "2022-23",
+                "2023-24",
+                "2024-25"
+              ],
+              "pyqFrequency": 6
+            },
+            {
+              "name": "Disjoint Sets",
+              "weightage": 5,
+              "importance": "medium",
+              "pyqQuestionCount": 6,
+              "pyqPaperCount": 6,
+              "pyqSessions": [
+                "2021-22",
+                "2022-23",
+                "2023-24",
+                "2024-25"
+              ],
+              "pyqFrequency": 6
+            },
+            {
+              "name": "B-Tree",
+              "weightage": 10,
+              "importance": "high",
+              "pyqQuestionCount": 5,
+              "pyqPaperCount": 4,
+              "pyqSessions": [
+                "2021-22",
+                "2023-24",
+                "2024-25"
+              ],
+              "pyqFrequency": 4
+            },
+            {
+              "name": "Fibonacci Heap",
+              "weightage": 5,
+              "importance": "medium",
+              "pyqQuestionCount": 4,
+              "pyqPaperCount": 4,
+              "pyqSessions": [
+                "2021-22",
+                "2023-24",
+                "2024-25"
+              ],
+              "pyqFrequency": 4
+            }
+          ]
+        },
+        {
+          "chapterNo": 5,
+          "title": "NP-Complete Problems and Algorithm Design Techniques",
+          "topics": [
+            {
+              "name": "P, NP, NP-Complete and NP-Hard Problems",
+              "weightage": 10,
+              "importance": "high",
+              "pyqQuestionCount": 7,
+              "pyqPaperCount": 6,
+              "pyqSessions": [
+                "2021-22",
+                "2022-23",
+                "2023-24",
+                "2024-25"
+              ],
+              "pyqFrequency": 6
+            },
+            {
+              "name": "Polynomial Time Reducibility",
+              "weightage": 5,
+              "importance": "medium",
+              "pyqQuestionCount": 5,
+              "pyqPaperCount": 5,
+              "pyqSessions": [
+                "2021-22",
+                "2022-23",
+                "2023-24",
+                "2024-25"
+              ],
+              "pyqFrequency": 5
+            },
+            {
+              "name": "Vertex Cover Approximation Algorithm",
+              "weightage": 5,
+              "importance": "medium",
+              "pyqQuestionCount": 2,
+              "pyqPaperCount": 2,
+              "pyqSessions": [
+                "2024-25"
+              ],
+              "pyqFrequency": 2
+            },
+            {
+              "name": "CLIQUE Problem",
+              "weightage": 5,
+              "importance": "medium",
+              "pyqQuestionCount": 5,
+              "pyqPaperCount": 4,
+              "pyqSessions": [
+                "2021-22",
+                "2022-23",
+                "2024-25"
+              ],
+              "pyqFrequency": 4
+            }
+          ]
+        }
+      ],
+      "latency_s": 18.732,
+      "usage": {
+        "prompt_tokens": 5365,
+        "completion_tokens": 457,
+        "total_tokens": 5822,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "code": "CSE357",
+      "name": "Software Engineering and Testing Methodologies",
+      "units": [
+        {
+          "chapterNo": 1,
+          "title": "Introduction to Software Engineering and Process Models",
+          "topics": [
+            {
+              "name": "Software Crisis and Software Myths",
+              "weightage": 10,
+              "importance": "high",
+              "pyqQuestionCount": 5,
+              "pyqPaperCount": 5,
+              "pyqSessions": [
+                "2021-22",
+                "2022-23",
+                "2023-24",
+                "2024-25"
+              ],
+              "pyqFrequency": 5
+            },
+            {
+              "name": "Software Components and Software Characteristics",
+              "weightage": 5,
+              "importance": "medium",
+              "pyqQuestionCount": 3,
+              "pyqPaperCount": 3,
+              "pyqSessions": [
+                "2021-22",
+                "2022-23",
+                "2024-25"
+              ],
+              "pyqFrequency": 3
+            },
+            {
+              "name": "Waterfall Model, Incremental Model, and V Model",
+              "weightage": 15,
+              "importance": "high",
+              "pyqQuestionCount": 4,
+              "pyqPaperCount": 4,
+              "pyqSessions": [
+                "2021-22",
+                "2022-23",
+                "2024-25"
+              ],
+              "pyqFrequency": 4
+            },
+            {
+              "name": "Agile Process Models: Extreme Programming (XP), Adaptive Software Development (ASD), Scrum",
+              "weightage": 10,
+              "importance": "medium",
+              "pyqQuestionCount": 0,
+              "pyqPaperCount": 0,
+              "pyqSessions": [],
+              "pyqFrequency": 0
+            }
+          ]
+        },
+        {
+          "chapterNo": 2,
+          "title": "Software Requirement Engineering",
+          "topics": [
+            {
+              "name": "Requirement Elicitation: Interviews, Brainstorming Sessions, Quality Function Deployment",
+              "weightage": 10,
+              "importance": "high",
+              "pyqQuestionCount": 1,
+              "pyqPaperCount": 1,
+              "pyqSessions": [
+                "2021-22"
+              ],
+              "pyqFrequency": 1
+            },
+            {
+              "name": "Functional and Non-Functional Requirements",
+              "weightage": 10,
+              "importance": "high",
+              "pyqQuestionCount": 3,
+              "pyqPaperCount": 3,
+              "pyqSessions": [
+                "2021-22",
+                "2022-23",
+                "2023-24"
+              ],
+              "pyqFrequency": 3
+            },
+            {
+              "name": "Characteristics of SRS and IEEE Standards Documentation",
+              "weightage": 10,
+              "importance": "high",
+              "pyqQuestionCount": 2,
+              "pyqPaperCount": 2,
+              "pyqSessions": [
+                "2021-22",
+                "2022-23"
+              ],
+              "pyqFrequency": 2
+            },
+            {
+              "name": "Requirements Engineering Process Steps",
+              "weightage": 5,
+              "importance": "medium",
+              "pyqQuestionCount": 5,
+              "pyqPaperCount": 5,
+              "pyqSessions": [
+                "2021-22",
+                "2022-23",
+                "2023-24",
+                "2024-25"
+              ],
+              "pyqFrequency": 5
+            }
+          ]
+        },
+        {
+          "chapterNo": 3,
+          "title": "Software Design",
+          "topics": [
+            {
+              "name": "Function Oriented Design and Object Oriented Design",
+              "weightage": 15,
+              "importance": "high",
+              "pyqQuestionCount": 4,
+              "pyqPaperCount": 4,
+              "pyqSessions": [
+                "2021-22",
+                "2022-23",
+                "2024-25"
+              ],
+              "pyqFrequency": 4
+            },
+            {
+              "name": "Top-Down and Bottom-Up Design Strategies",
+              "weightage": 10,
+              "importance": "high",
+              "pyqQuestionCount": 4,
+              "pyqPaperCount": 4,
+              "pyqSessions": [
+                "2021-22",
+                "2024-25"
+              ],
+              "pyqFrequency": 4
+            },
+            {
+              "name": "Functional Independence, Cohesion, and Coupling",
+              "weightage": 15,
+              "importance": "high",
+              "pyqQuestionCount": 9,
+              "pyqPaperCount": 6,
+              "pyqSessions": [
+                "2021-22",
+                "2022-23",
+                "2023-24",
+                "2024-25"
+              ],
+              "pyqFrequency": 6
+            },
+            {
+              "name": "UML Diagrams: Use Case, Class, Sequence, and Collaboration Diagrams",
+              "weightage": 15,
+              "importance": "high",
+              "pyqQuestionCount": 11,
+              "pyqPaperCount": 5,
+              "pyqSessions": [
+                "2021-22",
+                "2022-23",
+                "2023-24",
+                "2024-25"
+              ],
+              "pyqFrequency": 5
+            }
+          ]
+        },
+        {
+          "chapterNo": 4,
+          "title": "Software Implementation and Testing",
+          "topics": [
+            {
+              "name": "Error, Mistake, Bug, Fault, and Failure",
+              "weightage": 10,
+              "importance": "high",
+              "pyqQuestionCount": 5,
+              "pyqPaperCount": 5,
+              "pyqSessions": [
+                "2021-22",
+                "2022-23",
+                "2023-24",
+                "2024-25"
+              ],
+              "pyqFrequency": 5
+            },
+            {
+              "name": "Levels of Testing: Unit Testing, Integration Testing, System Testing, Acceptance Testing",
+              "weightage": 15,
+              "importance": "high",
+              "pyqQuestionCount": 8,
+              "pyqPaperCount": 7,
+              "pyqSessions": [
+                "2021-22",
+                "2022-23",
+                "2023-24",
+                "2024-25"
+              ],
+              "pyqFrequency": 6
+            },
+            {
+              "name": "White Box Testing and Black Box Testing",
+              "weightage": 15,
+              "importance": "high",
+              "pyqQuestionCount": 6,
+              "pyqPaperCount": 6,
+              "pyqSessions": [
+                "2021-22",
+                "2022-23",
+                "2024-25"
+              ],
+              "pyqFrequency": 6
+            },
+            {
+              "name": "Verification and Validation, Test Case Designing, and Boundary Value Analysis",
+              "weightage": 10,
+              "importance": "high",
+              "pyqQuestionCount": 11,
+              "pyqPaperCount": 5,
+              "pyqSessions": [
+                "2021-22",
+                "2022-23",
+                "2023-24",
+                "2024-25"
+              ],
+              "pyqFrequency": 5
+            }
+          ]
+        },
+        {
+          "chapterNo": 5,
+          "title": "Maintenance and Quality Management",
+          "topics": [
+            {
+              "name": "Categories of Maintenance: Preventive, Corrective, and Perfective Maintenance",
+              "weightage": 10,
+              "importance": "high",
+              "pyqQuestionCount": 12,
+              "pyqPaperCount": 7,
+              "pyqSessions": [
+                "2021-22",
+                "2022-23",
+                "2023-24",
+                "2024-25"
+              ],
+              "pyqFrequency": 6
+            },
+            {
+              "name": "Software Quality Assurance and SQA Plan",
+              "weightage": 10,
+              "importance": "high",
+              "pyqQuestionCount": 10,
+              "pyqPaperCount": 6,
+              "pyqSessions": [
+                "2021-22",
+                "2022-23",
+                "2023-24",
+                "2024-25"
+              ],
+              "pyqFrequency": 6
+            },
+            {
+              "name": "ISO 9000 Quality Standards",
+              "weightage": 10,
+              "importance": "high",
+              "pyqQuestionCount": 1,
+              "pyqPaperCount": 1,
+              "pyqSessions": [
+                "2023-24"
+              ],
+              "pyqFrequency": 1
+            },
+            {
+              "name": "Capability Maturity Model and Six Sigma",
+              "weightage": 10,
+              "importance": "high",
+              "pyqQuestionCount": 6,
+              "pyqPaperCount": 5,
+              "pyqSessions": [
+                "2021-22",
+                "2022-23",
+                "2024-25"
+              ],
+              "pyqFrequency": 5
+            }
+          ]
+        }
+      ],
+      "latency_s": 11.532,
+      "usage": {
+        "prompt_tokens": 4296,
+        "completion_tokens": 542,
+        "total_tokens": 4838,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "code": "CSE012",
+      "name": "Introduction to Graph Theory and its Application",
+      "units": [
+        {
+          "chapterNo": 1,
+          "title": "Introduction to Graph Theory",
+          "topics": [
+            {
+              "name": "Basic Terminologies and Concepts of Graph Theory",
+              "weightage": 10,
+              "importance": "high",
+              "pyqQuestionCount": 2,
+              "pyqPaperCount": 1,
+              "pyqSessions": [
+                "2023-24"
+              ],
+              "pyqFrequency": 1
+            },
+            {
+              "name": "Fundamental Types of Graphs and Applications in Various Areas",
+              "weightage": 10,
+              "importance": "high",
+              "pyqQuestionCount": 1,
+              "pyqPaperCount": 1,
+              "pyqSessions": [
+                "2023-24"
+              ],
+              "pyqFrequency": 1
+            },
+            {
+              "name": "Special Types of Graphs (Hamiltonian, Euler)",
+              "weightage": 10,
+              "importance": "high",
+              "pyqQuestionCount": 1,
+              "pyqPaperCount": 1,
+              "pyqSessions": [
+                "2023-24"
+              ],
+              "pyqFrequency": 1
+            },
+            {
+              "name": "Travelling Salesman Problem",
+              "weightage": 10,
+              "importance": "medium",
+              "pyqQuestionCount": 1,
+              "pyqPaperCount": 1,
+              "pyqSessions": [
+                "2023-24"
+              ],
+              "pyqFrequency": 1
+            }
+          ]
+        },
+        {
+          "chapterNo": 2,
+          "title": "Trees",
+          "topics": [
+            {
+              "name": "Fundamentals of Trees and Binary Trees",
+              "weightage": 10,
+              "importance": "high",
+              "pyqQuestionCount": 3,
+              "pyqPaperCount": 1,
+              "pyqSessions": [
+                "2023-24"
+              ],
+              "pyqFrequency": 1
+            },
+            {
+              "name": "Spanning Trees and Algorithms (Kruskal and Prim)",
+              "weightage": 10,
+              "importance": "high",
+              "pyqQuestionCount": 2,
+              "pyqPaperCount": 1,
+              "pyqSessions": [
+                "2023-24"
+              ],
+              "pyqFrequency": 1
+            },
+            {
+              "name": "Representation of Algebraic Expressions as Ordered Binary Trees",
+              "weightage": 10,
+              "importance": "medium",
+              "pyqQuestionCount": 0,
+              "pyqPaperCount": 0,
+              "pyqSessions": [],
+              "pyqFrequency": 0
+            },
+            {
+              "name": "Huffman Procedure for Construction of an Optimal Tree",
+              "weightage": 10,
+              "importance": "medium",
+              "pyqQuestionCount": 0,
+              "pyqPaperCount": 0,
+              "pyqSessions": [],
+              "pyqFrequency": 0
+            }
+          ]
+        },
+        {
+          "chapterNo": 3,
+          "title": "Cut Sets and Planarity",
+          "topics": [
+            {
+              "name": "Cut-set of a Connected Graph and Fundamental Circuit",
+              "weightage": 10,
+              "importance": "high",
+              "pyqQuestionCount": 0,
+              "pyqPaperCount": 0,
+              "pyqSessions": [],
+              "pyqFrequency": 0
+            },
+            {
+              "name": "Concept of Planar Graphs and Kuratowski's Non-planar Graphs",
+              "weightage": 10,
+              "importance": "high",
+              "pyqQuestionCount": 0,
+              "pyqPaperCount": 0,
+              "pyqSessions": [],
+              "pyqFrequency": 0
+            },
+            {
+              "name": "Geometric Duals of Graph, Thickness and Crossings",
+              "weightage": 10,
+              "importance": "medium",
+              "pyqQuestionCount": 0,
+              "pyqPaperCount": 0,
+              "pyqSessions": [],
+              "pyqFrequency": 0
+            },
+            {
+              "name": "Network Flow",
+              "weightage": 10,
+              "importance": "medium",
+              "pyqQuestionCount": 0,
+              "pyqPaperCount": 0,
+              "pyqSessions": [],
+              "pyqFrequency": 0
+            }
+          ]
+        },
+        {
+          "chapterNo": 4,
+          "title": "Coloring and Covering",
+          "topics": [
+            {
+              "name": "Proper Coloring of Vertices and Chromatic Number",
+              "weightage": 10,
+              "importance": "high",
+              "pyqQuestionCount": 0,
+              "pyqPaperCount": 0,
+              "pyqSessions": [],
+              "pyqFrequency": 0
+            },
+            {
+              "name": "Chromatic Polynomial",
+              "weightage": 10,
+              "importance": "high",
+              "pyqQuestionCount": 0,
+              "pyqPaperCount": 0,
+              "pyqSessions": [],
+              "pyqFrequency": 0
+            },
+            {
+              "name": "Matching and Covering",
+              "weightage": 10,
+              "importance": "medium",
+              "pyqQuestionCount": 0,
+              "pyqPaperCount": 0,
+              "pyqSessions": [],
+              "pyqFrequency": 0
+            },
+            {
+              "name": "Five Color Problem and its Proof",
+              "weightage": 10,
+              "importance": "medium",
+              "pyqQuestionCount": 0,
+              "pyqPaperCount": 0,
+              "pyqSessions": [],
+              "pyqFrequency": 0
+            }
+          ]
+        },
+        {
+          "chapterNo": 5,
+          "title": "Matrix Representation of Graphs and Applications",
+          "topics": [
+            {
+              "name": "Incidence Matrix and Adjacency Matrix",
+              "weightage": 10,
+              "importance": "high",
+              "pyqQuestionCount": 0,
+              "pyqPaperCount": 0,
+              "pyqSessions": [],
+              "pyqFrequency": 0
+            },
+            {
+              "name": "Circuit Matrix and Fundamental Circuit Matrix",
+              "weightage": 10,
+              "importance": "high",
+              "pyqQuestionCount": 0,
+              "pyqPaperCount": 0,
+              "pyqSessions": [],
+              "pyqFrequency": 0
+            },
+            {
+              "name": "Cut Set Matrix and Fundamental Cut Set Matrix",
+              "weightage": 10,
+              "importance": "high",
+              "pyqQuestionCount": 0,
+              "pyqPaperCount": 0,
+              "pyqSessions": [],
+              "pyqFrequency": 0
+            },
+            {
+              "name": "Relationship among Af, Bf, and Cf",
+              "weightage": 10,
+              "importance": "medium",
+              "pyqQuestionCount": 0,
+              "pyqPaperCount": 0,
+              "pyqSessions": [],
+              "pyqFrequency": 0
+            }
+          ]
+        }
+      ],
+      "latency_s": 3.063,
+      "usage": {
+        "prompt_tokens": 2485,
+        "completion_tokens": 511,
+        "total_tokens": 2996,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    }
+  ],
+  "totalPyqPapers": 20,
+  "totalExtractedPyqs": 297,
+  "questions": [
+    {
+      "docId": "pyq-cse356-2021-22-2",
+      "courseCode": "CSE356",
+      "session": "2021-22",
+      "year": 2021,
+      "text": "Compare and contrast the time complexity (both worst and best case) of Insertion sort and Merge sort.",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "Asymptotic Notations",
+      "co": "CO1"
+    },
+    {
+      "docId": "pyq-cse356-2021-22-2",
+      "courseCode": "CSE356",
+      "session": "2021-22",
+      "year": 2021,
+      "text": "What are the steps involved in the greedy algorithm?",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "Greedy vs Dynamic Programming vs Divide and Conquer",
+      "co": "CO2"
+    },
+    {
+      "docId": "pyq-cse356-2021-22-2",
+      "courseCode": "CSE356",
+      "session": "2021-22",
+      "year": 2021,
+      "text": "Define B-tree. Discuss the significance of B-tree.",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "B-Tree",
+      "co": "CO4"
+    },
+    {
+      "docId": "pyq-cse356-2021-22-2",
+      "courseCode": "CSE356",
+      "session": "2021-22",
+      "year": 2021,
+      "text": "Define NP hard and NP-Complete problems.",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "P, NP, NP-Complete and NP-Hard Problems",
+      "co": "CO5"
+    },
+    {
+      "docId": "pyq-cse356-2021-22-2",
+      "courseCode": "CSE356",
+      "session": "2021-22",
+      "year": 2021,
+      "text": "Distinguish between dynamic programming and divide and conquer.",
+      "marks": 6,
+      "type": "SHORT_ANSWER",
+      "topic": "Greedy vs Dynamic Programming vs Divide and Conquer",
+      "co": "CO3"
+    },
+    {
+      "docId": "pyq-cse356-2021-22-2",
+      "courseCode": "CSE356",
+      "session": "2021-22",
+      "year": 2021,
+      "text": "List and explain the characteristic properties associated with a problem that can be solved using dynamic programming.",
+      "marks": 6,
+      "type": "SHORT_ANSWER",
+      "topic": "Principle of Optimality",
+      "co": "CO3"
+    },
+    {
+      "docId": "pyq-cse356-2021-22-2",
+      "courseCode": "CSE356",
+      "session": "2021-22",
+      "year": 2021,
+      "text": "Examine the UNION and FIND-SET operations in the linked-list representation of disjoint sets.",
+      "marks": 6,
+      "type": "SHORT_ANSWER",
+      "topic": "Disjoint Sets",
+      "co": "CO4"
+    },
+    {
+      "docId": "pyq-cse356-2021-22-2",
+      "courseCode": "CSE356",
+      "session": "2021-22",
+      "year": 2021,
+      "text": "Distinguish between AVL tree and Red Black Tree.",
+      "marks": 6,
+      "type": "SHORT_ANSWER",
+      "topic": "Red-Black Tree",
+      "co": "CO4"
+    },
+    {
+      "docId": "pyq-cse356-2021-22-2",
+      "courseCode": "CSE356",
+      "session": "2021-22",
+      "year": 2021,
+      "text": "Consider the following algorithm to determine whether or not an undirected graph has a clique of size k. First, generate all subsets of the vertices containing exactly k vertices. Next, check whether any of the subgraphs induced by these subsets is complete (i.e. forms a clique). Why is this not a polynomial-time algorithm for the clique problem?",
+      "marks": 6,
+      "type": "SHORT_ANSWER",
+      "topic": "CLIQUE Problem",
+      "co": "CO5"
+    },
+    {
+      "docId": "pyq-cse356-2021-22-2",
+      "courseCode": "CSE356",
+      "session": "2021-22",
+      "year": 2021,
+      "text": "Determine the longest common subsequence using dynamic programming. X=ABCB and Y=BDCAB.",
+      "marks": 10,
+      "type": "LONG_ANSWER",
+      "topic": "Longest Common Subsequence",
+      "co": "CO3"
+    },
+    {
+      "docId": "pyq-cse356-2021-22-2",
+      "courseCode": "CSE356",
+      "session": "2021-22",
+      "year": 2021,
+      "text": "Solve using 0/1 Knapsack.",
+      "marks": 10,
+      "type": "LONG_ANSWER",
+      "topic": "0/1 Knapsack Problem",
+      "co": "CO3"
+    },
+    {
+      "docId": "pyq-cse356-2021-22-2",
+      "courseCode": "CSE356",
+      "session": "2021-22",
+      "year": 2021,
+      "text": "List the steps in merging of following binomial heaps.",
+      "marks": 10,
+      "type": "LONG_ANSWER",
+      "topic": "Fibonacci Heap",
+      "co": "CO4"
+    },
+    {
+      "docId": "pyq-cse356-2021-22-2",
+      "courseCode": "CSE356",
+      "session": "2021-22",
+      "year": 2021,
+      "text": "Determine the steps involved in the insertion of following elements in a red black tree. 10, 18, 7, 15, 16, 30, 25",
+      "marks": 10,
+      "type": "LONG_ANSWER",
+      "topic": "Red-Black Tree",
+      "co": "CO4"
+    },
+    {
+      "docId": "pyq-cse356-2021-22-2",
+      "courseCode": "CSE356",
+      "session": "2021-22",
+      "year": 2021,
+      "text": "Explain Travelling Salesman Problem (TSP). Explain the basic steps that are to be followed to solve TSP using branch and bound with an example.",
+      "marks": 12,
+      "type": "LONG_ANSWER",
+      "topic": "Travelling Salesman Problem using Branch and Bound",
+      "co": "CO6"
+    },
+    {
+      "docId": "pyq-cse021-2021-22-3",
+      "courseCode": "CSE021",
+      "session": "2021-22",
+      "year": 2021,
+      "text": "Describe the working for Service-oriented architecture.",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "Service-Oriented Architecture",
+      "co": "CO1"
+    },
+    {
+      "docId": "pyq-cse021-2021-22-3",
+      "courseCode": "CSE021",
+      "session": "2021-22",
+      "year": 2021,
+      "text": "Demonstrate the working of CORBA.",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "CORBA",
+      "co": "CO1"
+    },
+    {
+      "docId": "pyq-cse021-2021-22-3",
+      "courseCode": "CSE021",
+      "session": "2021-22",
+      "year": 2021,
+      "text": "Categorize the different types of hypervisor.",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "Types of Hypervisor",
+      "co": "CO2"
+    },
+    {
+      "docId": "pyq-cse021-2021-22-3",
+      "courseCode": "CSE021",
+      "session": "2021-22",
+      "year": 2021,
+      "text": "Elaborate the concept of multitenancy.",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "Multitenancy",
+      "co": "CO2"
+    },
+    {
+      "docId": "pyq-cse021-2021-22-3",
+      "courseCode": "CSE021",
+      "session": "2021-22",
+      "year": 2021,
+      "text": "Discuss about key components of Service Level Agreement.",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "Service Level Agreement Life Cycle",
+      "co": "CO4"
+    },
+    {
+      "docId": "pyq-cse021-2021-22-3",
+      "courseCode": "CSE021",
+      "session": "2021-22",
+      "year": 2021,
+      "text": "Elaborate about application security issues in cloud.",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "Data Privacy and Security Issues",
+      "co": "CO4"
+    },
+    {
+      "docId": "pyq-cse021-2021-22-3",
+      "courseCode": "CSE021",
+      "session": "2021-22",
+      "year": 2021,
+      "text": "Differentiate between Amazon EC2 and Azure VMs.",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "Amazon EC2",
+      "co": "CO5"
+    },
+    {
+      "docId": "pyq-cse021-2021-22-3",
+      "courseCode": "CSE021",
+      "session": "2021-22",
+      "year": 2021,
+      "text": "Illustrate all the concepts of cloud mashup with example.",
+      "marks": 6,
+      "type": "SHORT_ANSWER",
+      "topic": "Cloud Mashups",
+      "co": "CO4"
+    },
+    {
+      "docId": "pyq-cse021-2021-22-3",
+      "courseCode": "CSE021",
+      "session": "2021-22",
+      "year": 2021,
+      "text": "Discuss about Mapping phase and Reduction phase in MapReduce Algorithm.",
+      "marks": 10,
+      "type": "LONG_ANSWER",
+      "topic": "MapReduce Programming Model",
+      "co": "CO3"
+    },
+    {
+      "docId": "pyq-cse021-2021-22-3",
+      "courseCode": "CSE021",
+      "session": "2021-22",
+      "year": 2021,
+      "text": "Elaborate on Execution, Foundation and Fabric Services of Aneka Cloud Platform.",
+      "marks": 10,
+      "type": "LONG_ANSWER",
+      "topic": "Aneka Architecture",
+      "co": "CO3"
+    },
+    {
+      "docId": "pyq-cse021-2021-22-3",
+      "courseCode": "CSE021",
+      "session": "2021-22",
+      "year": 2021,
+      "text": "Discuss AWS Services EC2, IAM and Lambda.",
+      "marks": 12,
+      "type": "LONG_ANSWER",
+      "topic": "Amazon EC2",
+      "co": "CO6"
+    },
+    {
+      "docId": "pyq-cse021-2021-22-3",
+      "courseCode": "CSE021",
+      "session": "2021-22",
+      "year": 2021,
+      "text": "Explain Azure Services: Active Directory, SQL Database and Azure Backup.",
+      "marks": 12,
+      "type": "LONG_ANSWER",
+      "topic": "Azure Active Directory",
+      "co": "CO6"
+    },
+    {
+      "docId": "pyq-cse356-2021-22-1",
+      "courseCode": "CSE356",
+      "session": "2021-22",
+      "year": 2021,
+      "text": "Explain the different asymptotic notations used to calculate the running time complexity of an algorithm.",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "Asymptotic Notations",
+      "co": "CO1"
+    },
+    {
+      "docId": "pyq-cse356-2021-22-1",
+      "courseCode": "CSE356",
+      "session": "2021-22",
+      "year": 2021,
+      "text": "When does greedy algorithm fail? Explain with an example.",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "Greedy vs Dynamic Programming vs Divide and Conquer",
+      "co": "CO2"
+    },
+    {
+      "docId": "pyq-cse356-2021-22-1",
+      "courseCode": "CSE356",
+      "session": "2021-22",
+      "year": 2021,
+      "text": "Highlight the 2 major components of dynamic programming.",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "Principle of Optimality",
+      "co": "CO3"
+    },
+    {
+      "docId": "pyq-cse356-2021-22-1",
+      "courseCode": "CSE356",
+      "session": "2021-22",
+      "year": 2021,
+      "text": "Discuss the significance of Red-Black tree.",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "Red-Black Tree",
+      "co": "CO4"
+    },
+    {
+      "docId": "pyq-cse356-2021-22-1",
+      "courseCode": "CSE356",
+      "session": "2021-22",
+      "year": 2021,
+      "text": "Explain polynomial time reducibility. Give examples.",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "Polynomial Time Reducibility",
+      "co": "CO5"
+    },
+    {
+      "docId": "pyq-cse356-2021-22-1",
+      "courseCode": "CSE356",
+      "session": "2021-22",
+      "year": 2021,
+      "text": "List and explain the characteristic properties associated with a problem that can be solved using dynamic programming.",
+      "marks": 6,
+      "type": "SHORT_ANSWER",
+      "topic": "Principle of Optimality",
+      "co": "CO3"
+    },
+    {
+      "docId": "pyq-cse356-2021-22-1",
+      "courseCode": "CSE356",
+      "session": "2021-22",
+      "year": 2021,
+      "text": "Examine the UNION and FIND-SET operations in the linked-list representation of disjoint sets.",
+      "marks": 6,
+      "type": "SHORT_ANSWER",
+      "topic": "Disjoint Sets",
+      "co": "CO4"
+    },
+    {
+      "docId": "pyq-cse356-2021-22-1",
+      "courseCode": "CSE356",
+      "session": "2021-22",
+      "year": 2021,
+      "text": "Infer the rules that all red black trees follow. Explain with the help of a suitable example.",
+      "marks": 6,
+      "type": "SHORT_ANSWER",
+      "topic": "Red-Black Tree",
+      "co": "CO4"
+    },
+    {
+      "docId": "pyq-cse356-2021-22-1",
+      "courseCode": "CSE356",
+      "session": "2021-22",
+      "year": 2021,
+      "text": "Consider the following algorithm to determine whether or not an undirected graph has a clique of size k. First, generate all subsets of the vertices containing exactly k vertices. Next, check whether any of the sub-graphs induced by these subsets is complete (i.e. forms a clique). Why is this not a polynomial-time algorithm for the clique problem?",
+      "marks": 6,
+      "type": "SHORT_ANSWER",
+      "topic": "CLIQUE Problem",
+      "co": "CO5"
+    },
+    {
+      "docId": "pyq-cse356-2021-22-1",
+      "courseCode": "CSE356",
+      "session": "2021-22",
+      "year": 2021,
+      "text": "Analyze the steps used to show a given problem is NP-Complete.",
+      "marks": 6,
+      "type": "SHORT_ANSWER",
+      "topic": "P, NP, NP-Complete and NP-Hard Problems",
+      "co": "CO5"
+    },
+    {
+      "docId": "pyq-cse356-2021-22-1",
+      "courseCode": "CSE356",
+      "session": "2021-22",
+      "year": 2021,
+      "text": "Determine the longest common subsequence using dynamic programming. X=ABCB, Y=BDCAB",
+      "marks": 10,
+      "type": "LONG_ANSWER",
+      "topic": "Longest Common Subsequence",
+      "co": "CO3"
+    },
+    {
+      "docId": "pyq-cse356-2021-22-1",
+      "courseCode": "CSE356",
+      "session": "2021-22",
+      "year": 2021,
+      "text": "Solve using 0/1 Knapsack. Given: Capacity=8; Number of items=4; Profit={1,2,5,6}; Weight={2,3,4,5}.",
+      "marks": 10,
+      "type": "LONG_ANSWER",
+      "topic": "0/1 Knapsack Problem",
+      "co": "CO3"
+    },
+    {
+      "docId": "pyq-cse356-2021-22-1",
+      "courseCode": "CSE356",
+      "session": "2021-22",
+      "year": 2021,
+      "text": "Determine the steps involved in the insertion of the following elements in a red black tree: 10, 11, 15, 22, 20, 13.",
+      "marks": 10,
+      "type": "LONG_ANSWER",
+      "topic": "Red-Black Tree",
+      "co": "CO4"
+    },
+    {
+      "docId": "pyq-cse356-2021-22-1",
+      "courseCode": "CSE356",
+      "session": "2021-22",
+      "year": 2021,
+      "text": "Explain Travelling Salesman Problem (TSP). Explain the basic steps that are to be followed to solve TSP using branch and bound with an example.",
+      "marks": 12,
+      "type": "LONG_ANSWER",
+      "topic": "Travelling Salesman Problem using Branch and Bound",
+      "co": "CO6"
+    },
+    {
+      "docId": "pyq-cse356-2021-22-1",
+      "courseCode": "CSE356",
+      "session": "2021-22",
+      "year": 2021,
+      "text": "Discuss the notion of NP Complete and NP Hard Problems with examples. Let S be an NP-complete problem and Q and R be two other problems not known to be in NP. Q is polynomial time reducible to S and S is polynomial-time reducible to R. Classify P, Q, and R as either NP-complete or NP-hard.",
+      "marks": 12,
+      "type": "LONG_ANSWER",
+      "topic": "P, NP, NP-Complete and NP-Hard Problems",
+      "co": "CO6"
+    },
+    {
+      "docId": "pyq-cse357-2021-22-4",
+      "courseCode": "CSE357",
+      "session": "2021-22",
+      "year": 2021,
+      "text": "State in brief the characteristic of good software.",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "Software Components and Software Characteristics",
+      "co": "CO1"
+    },
+    {
+      "docId": "pyq-cse357-2021-22-4",
+      "courseCode": "CSE357",
+      "session": "2021-22",
+      "year": 2021,
+      "text": "What do you understand by waterfall model? Explain its advantages & disadvantages.",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "Waterfall Model, Incremental Model, and V Model",
+      "co": "CO1"
+    },
+    {
+      "docId": "pyq-cse357-2021-22-4",
+      "courseCode": "CSE357",
+      "session": "2021-22",
+      "year": 2021,
+      "text": "Explain in brief the Requirement Engineering process.",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "Requirements Engineering Process Steps",
+      "co": "CO2"
+    },
+    {
+      "docId": "pyq-cse357-2021-22-4",
+      "courseCode": "CSE357",
+      "session": "2021-22",
+      "year": 2021,
+      "text": "Explain in brief Non Functional requirements of software.",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "Functional and Non-Functional Requirements",
+      "co": "CO2"
+    },
+    {
+      "docId": "pyq-cse357-2021-22-4",
+      "courseCode": "CSE357",
+      "session": "2021-22",
+      "year": 2021,
+      "text": "What are interaction diagrams? Briefly discuss sequence and collaboration diagrams.",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "UML Diagrams: Use Case, Class, Sequence, and Collaboration Diagrams",
+      "co": "CO3"
+    },
+    {
+      "docId": "pyq-cse357-2021-22-4",
+      "courseCode": "CSE357",
+      "session": "2021-22",
+      "year": 2021,
+      "text": "Differentiate between Software Testing and debugging by taking suitable example.",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "Error, Mistake, Bug, Fault, and Failure",
+      "co": "CO4"
+    },
+    {
+      "docId": "pyq-cse357-2021-22-4",
+      "courseCode": "CSE357",
+      "session": "2021-22",
+      "year": 2021,
+      "text": "Why the Testing group should be independent of the Development group?",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "Verification and Validation, Test Case Designing, and Boundary Value Analysis",
+      "co": "CO4"
+    },
+    {
+      "docId": "pyq-cse357-2021-22-4",
+      "courseCode": "CSE357",
+      "session": "2021-22",
+      "year": 2021,
+      "text": "Why Software Maintenance is Necessary? Name any two software maintenance models.",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "Categories of Maintenance: Preventive, Corrective, and Perfective Maintenance",
+      "co": "CO5"
+    },
+    {
+      "docId": "pyq-cse357-2021-22-4",
+      "courseCode": "CSE357",
+      "session": "2021-22",
+      "year": 2021,
+      "text": "What are case class and case objects? Explain with suitable example.",
+      "marks": 6,
+      "type": "SHORT_ANSWER",
+      "topic": "UML Diagrams: Use Case, Class, Sequence, and Collaboration Diagrams",
+      "co": "CO3"
+    },
+    {
+      "docId": "pyq-cse357-2021-22-4",
+      "courseCode": "CSE357",
+      "session": "2021-22",
+      "year": 2021,
+      "text": "Analyze the following techniques for Static White-Box Testing: (i) Code Inspections (ii) Walkthroughs",
+      "marks": 6,
+      "type": "SHORT_ANSWER",
+      "topic": "White Box Testing and Black Box Testing",
+      "co": "CO4"
+    },
+    {
+      "docId": "pyq-cse357-2021-22-4",
+      "courseCode": "CSE357",
+      "session": "2021-22",
+      "year": 2021,
+      "text": "Compare the following with the help of suitable examples: (i) Alpha and Beta Testing (ii) Development and Regression Testing",
+      "marks": 6,
+      "type": "SHORT_ANSWER",
+      "topic": "Levels of Testing: Unit Testing, Integration Testing, System Testing, Acceptance Testing",
+      "co": "CO4"
+    },
+    {
+      "docId": "pyq-cse357-2021-22-4",
+      "courseCode": "CSE357",
+      "session": "2021-22",
+      "year": 2021,
+      "text": "Which method is better top down or bottom-up? Justify your answer.",
+      "marks": 10,
+      "type": "LONG_ANSWER",
+      "topic": "Top-Down and Bottom-Up Design Strategies",
+      "co": "CO3"
+    },
+    {
+      "docId": "pyq-cse357-2021-22-4",
+      "courseCode": "CSE357",
+      "session": "2021-22",
+      "year": 2021,
+      "text": "Design the Boundary Value Analysis test cases for finding the roots of a quadratic equation (ax²+bx+c=0). Where, a, b and c lie in the interval [1,100] and the expected outputs are: a. Real roots b. Equal roots c. Imaginary roots d. Not a quadratic equation",
+      "marks": 10,
+      "type": "LONG_ANSWER",
+      "topic": "Verification and Validation, Test Case Designing, and Boundary Value Analysis",
+      "co": "CO4"
+    },
+    {
+      "docId": "pyq-cse357-2021-22-4",
+      "courseCode": "CSE357",
+      "session": "2021-22",
+      "year": 2021,
+      "text": "What Is Software Quality Assurance (SQA)? List all SQA activities. Differentiate between software Quality Assurance (QA) and Quality Control (QC).",
+      "marks": 10,
+      "type": "LONG_ANSWER",
+      "topic": "Software Quality Assurance and SQA Plan",
+      "co": "CO5"
+    },
+    {
+      "docId": "pyq-cse357-2021-22-5",
+      "courseCode": "CSE357",
+      "session": "2021-22",
+      "year": 2021,
+      "text": "Define the term Software Crisis.",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "Software Crisis and Software Myths",
+      "co": "CO1"
+    },
+    {
+      "docId": "pyq-cse357-2021-22-5",
+      "courseCode": "CSE357",
+      "session": "2021-22",
+      "year": 2021,
+      "text": "What do you understand by Spiral Model? Explain its advantages & disadvantages.",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "Waterfall Model, Incremental Model, and V Model",
+      "co": "CO1"
+    },
+    {
+      "docId": "pyq-cse357-2021-22-5",
+      "courseCode": "CSE357",
+      "session": "2021-22",
+      "year": 2021,
+      "text": "Explain the techniques for the Requirement Elicitation process.",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "Requirement Elicitation: Interviews, Brainstorming Sessions, Quality Function Deployment",
+      "co": "CO2"
+    },
+    {
+      "docId": "pyq-cse357-2021-22-5",
+      "courseCode": "CSE357",
+      "session": "2021-22",
+      "year": 2021,
+      "text": "What is SRS? Explain any five characteristics of SRS.",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "Characteristics of SRS and IEEE Standards Documentation",
+      "co": "CO2"
+    },
+    {
+      "docId": "pyq-cse357-2021-22-5",
+      "courseCode": "CSE357",
+      "session": "2021-22",
+      "year": 2021,
+      "text": "Give difference between top-down and bottom-up design.",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "Top-Down and Bottom-Up Design Strategies",
+      "co": "CO3"
+    },
+    {
+      "docId": "pyq-cse357-2021-22-5",
+      "courseCode": "CSE357",
+      "session": "2021-22",
+      "year": 2021,
+      "text": "Distinguish between error and failure? What are the various testing objectives and testing principles?",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "Error, Mistake, Bug, Fault, and Failure",
+      "co": "CO4"
+    },
+    {
+      "docId": "pyq-cse357-2021-22-5",
+      "courseCode": "CSE357",
+      "session": "2021-22",
+      "year": 2021,
+      "text": "Define Preventive, Corrective and Perfective Maintenance in software engineering.",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "Categories of Maintenance: Preventive, Corrective, and Perfective Maintenance",
+      "co": "CO5"
+    },
+    {
+      "docId": "pyq-cse357-2021-22-5",
+      "courseCode": "CSE357",
+      "session": "2021-22",
+      "year": 2021,
+      "text": "Examine the best way to use cohesion and coupling in software design.",
+      "marks": 6,
+      "type": "SHORT_ANSWER",
+      "topic": "Functional Independence, Cohesion, and Coupling",
+      "co": "CO3"
+    },
+    {
+      "docId": "pyq-cse357-2021-22-5",
+      "courseCode": "CSE357",
+      "session": "2021-22",
+      "year": 2021,
+      "text": "Explain the condition where the Function Oriented Design and Object Oriented Design are applied.",
+      "marks": 10,
+      "type": "LONG_ANSWER",
+      "topic": "Function Oriented Design and Object Oriented Design",
+      "co": "CO3"
+    },
+    {
+      "docId": "pyq-cse357-2021-22-5",
+      "courseCode": "CSE357",
+      "session": "2021-22",
+      "year": 2021,
+      "text": "Compare black box & structural testing and suggest how they can be used together in the testing process.",
+      "marks": 10,
+      "type": "LONG_ANSWER",
+      "topic": "White Box Testing and Black Box Testing",
+      "co": "CO4"
+    },
+    {
+      "docId": "pyq-cse357-2021-22-5",
+      "courseCode": "CSE357",
+      "session": "2021-22",
+      "year": 2021,
+      "text": "Explain the concept of Integration Testing. Differentiate between top down and bottom-up integration testing approach.",
+      "marks": 10,
+      "type": "LONG_ANSWER",
+      "topic": "Levels of Testing: Unit Testing, Integration Testing, System Testing, Acceptance Testing",
+      "co": "CO4"
+    },
+    {
+      "docId": "pyq-cse357-2021-22-5",
+      "courseCode": "CSE357",
+      "session": "2021-22",
+      "year": 2021,
+      "text": "Explain Software Quality Assurance (SQA)? List all SQA activities.",
+      "marks": 10,
+      "type": "LONG_ANSWER",
+      "topic": "Software Quality Assurance and SQA Plan",
+      "co": "CO5"
+    },
+    {
+      "docId": "pyq-cse357-2021-22-5",
+      "courseCode": "CSE357",
+      "session": "2021-22",
+      "year": 2021,
+      "text": "Discuss the importance of CMM? Describe the various levels of CMM and compare ISO 9000 with the SEI-CMM model.",
+      "marks": 12,
+      "type": "LONG_ANSWER",
+      "topic": "Capability Maturity Model and Six Sigma",
+      "co": "CO6"
+    },
+    {
+      "docId": "pyq-cse356-2022-23-6",
+      "courseCode": "CSE356",
+      "session": "2022-23",
+      "year": 2022,
+      "text": "What is the smallest value of n such that an algorithm whose running time is 100n² runs faster than an algorithm whose running time is 2ⁿ on the same machine?",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "Asymptotic Notations",
+      "co": "CO1"
+    },
+    {
+      "docId": "pyq-cse356-2022-23-6",
+      "courseCode": "CSE356",
+      "session": "2022-23",
+      "year": 2022,
+      "text": "Show the solution of the following recurrence relation using recursion tree method: T(n) = T(n/3) + T(2n/3) + cn",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "Recurrence Relations",
+      "co": "CO1"
+    },
+    {
+      "docId": "pyq-cse356-2022-23-6",
+      "courseCode": "CSE356",
+      "session": "2022-23",
+      "year": 2022,
+      "text": "There are 5 jobs whose penalties (p1, p2, p3, p4, p5) are (20, 15, 10, 5, 1) and deadlines (d1, d2, d3, d4, d5) are (2, 2, 1, 3, 3). Find the optimal solution that minimizes the penalty on scheduling these jobs.",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "Greedy vs Dynamic Programming vs Divide and Conquer",
+      "co": "CO2"
+    },
+    {
+      "docId": "pyq-cse356-2022-23-6",
+      "courseCode": "CSE356",
+      "session": "2022-23",
+      "year": 2022,
+      "text": "Prove the following: (a) 3ⁿ = o(3³ⁿ) (b) 10n² + 7 = Ω(n)",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "Asymptotic Notations",
+      "co": "CO2"
+    },
+    {
+      "docId": "pyq-cse356-2022-23-6",
+      "courseCode": "CSE356",
+      "session": "2022-23",
+      "year": 2022,
+      "text": "Demonstrate the N-Queens problem in purview of NP Complete problems.",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "N-Queens Problem",
+      "co": "CO3"
+    },
+    {
+      "docId": "pyq-cse356-2022-23-6",
+      "courseCode": "CSE356",
+      "session": "2022-23",
+      "year": 2022,
+      "text": "Identify the steps used in Dynamic programming approach while solving any problem. Discuss the 0/1 Knapsack problem with respect to Dynamic Programming. Is Greedy method equally applicable for the above problem?",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "0/1 Knapsack Problem",
+      "co": "CO3"
+    },
+    {
+      "docId": "pyq-cse356-2022-23-6",
+      "courseCode": "CSE356",
+      "session": "2022-23",
+      "year": 2022,
+      "text": "Fractional Knapsack problem is solvable by Greedy approach optimally while 0-1 Knapsack problem may not be solved optimally by greedy approach. Justify this statement and give reasons in favor of your answer.",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "Greedy vs Dynamic Programming vs Divide and Conquer",
+      "co": "CO4"
+    },
+    {
+      "docId": "pyq-cse356-2022-23-6",
+      "courseCode": "CSE356",
+      "session": "2022-23",
+      "year": 2022,
+      "text": "Develop your understanding on P, NP, NPC, and NP Hard problems with an example of each.",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "P, NP, NP-Complete and NP-Hard Problems",
+      "co": "CO5"
+    },
+    {
+      "docId": "pyq-cse356-2022-23-6",
+      "courseCode": "CSE356",
+      "session": "2022-23",
+      "year": 2022,
+      "text": "Examine the rules that all red black trees follow. Explain with the help of a suitable example.",
+      "marks": 6,
+      "type": "SHORT_ANSWER",
+      "topic": "Red-Black Tree",
+      "co": "CO3"
+    },
+    {
+      "docId": "pyq-cse356-2022-23-6",
+      "courseCode": "CSE356",
+      "session": "2022-23",
+      "year": 2022,
+      "text": "Discover the Longest Common Subsequence of <A, B, C, B, D, A, B> and <B, D, C, A, B, A>.",
+      "marks": 6,
+      "type": "SHORT_ANSWER",
+      "topic": "Longest Common Subsequence",
+      "co": "CO4"
+    },
+    {
+      "docId": "pyq-cse356-2022-23-6",
+      "courseCode": "CSE356",
+      "session": "2022-23",
+      "year": 2022,
+      "text": "Examine what is Backtracking? Explain it with the help of 4-queens problem.",
+      "marks": 6,
+      "type": "SHORT_ANSWER",
+      "topic": "Backtracking",
+      "co": "CO5"
+    },
+    {
+      "docId": "pyq-cse356-2022-23-6",
+      "courseCode": "CSE356",
+      "session": "2022-23",
+      "year": 2022,
+      "text": "Determine an optimal parenthesization of a matrix-chain product whose sequence of dimensions is <5, 10, 3, 12, 5, 50>.",
+      "marks": 10,
+      "type": "LONG_ANSWER",
+      "topic": "Matrix Chain Multiplication",
+      "co": "CO3"
+    },
+    {
+      "docId": "pyq-cse356-2022-23-6",
+      "courseCode": "CSE356",
+      "session": "2022-23",
+      "year": 2022,
+      "text": "Inspect the optimal solution of the following instance of 0/1 Knapsack: Item 1 (Weight 7, Value $42), Item 2 (Weight 3, Value $12), Item 3 (Weight 4, Value $40), Item 4 (Weight 5, Value $25). Knapsack Capacity W = 10.",
+      "marks": 10,
+      "type": "LONG_ANSWER",
+      "topic": "0/1 Knapsack Problem",
+      "co": "CO4"
+    },
+    {
+      "docId": "pyq-cse356-2022-23-6",
+      "courseCode": "CSE356",
+      "session": "2022-23",
+      "year": 2022,
+      "text": "Working modulo q = 13, evaluate how many spurious hits does the Rabin-Karp matcher encounter in the Text T = 2359023141526739921 when looking for the pattern P = 31415.",
+      "marks": 10,
+      "type": "LONG_ANSWER",
+      "topic": "Rabin-Karp String Matching Algorithm",
+      "co": "CO5"
+    },
+    {
+      "docId": "pyq-cse356-2022-23-6",
+      "courseCode": "CSE356",
+      "session": "2022-23",
+      "year": 2022,
+      "text": "Formulate the notion of NP Complete and NP Hard Problems with examples. Let S be an NP-complete problem and Q and R be two other problems not known to be in NP. Q is polynomial time reducible to S and S is polynomial-time reducible to R. Organize P, Q, and R as either NP-complete or NP-hard. Also give reasons in support of your answer.",
+      "marks": 12,
+      "type": "LONG_ANSWER",
+      "topic": "Polynomial Time Reducibility",
+      "co": "CO6"
+    },
+    {
+      "docId": "pyq-cse356-2022-23-7",
+      "courseCode": "CSE356",
+      "session": "2022-23",
+      "year": 2022,
+      "text": "Explain the different asymptotic notations used to calculate the running time complexity of an algorithm.",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "Asymptotic Notations",
+      "co": "CO1"
+    },
+    {
+      "docId": "pyq-cse356-2022-23-7",
+      "courseCode": "CSE356",
+      "session": "2022-23",
+      "year": 2022,
+      "text": "When does greedy algorithm fail? Explain with an example.",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "Greedy vs Dynamic Programming vs Divide and Conquer",
+      "co": "CO2"
+    },
+    {
+      "docId": "pyq-cse356-2022-23-7",
+      "courseCode": "CSE356",
+      "session": "2022-23",
+      "year": 2022,
+      "text": "Highlight the 2 major components of dynamic programming.",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "Principle of Optimality",
+      "co": "CO3"
+    },
+    {
+      "docId": "pyq-cse356-2022-23-7",
+      "courseCode": "CSE356",
+      "session": "2022-23",
+      "year": 2022,
+      "text": "Discuss the significance of Red-Black tree.",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "Red-Black Tree",
+      "co": "CO4"
+    },
+    {
+      "docId": "pyq-cse356-2022-23-7",
+      "courseCode": "CSE356",
+      "session": "2022-23",
+      "year": 2022,
+      "text": "Explain polynomial time reducibility. Give examples.",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "Polynomial Time Reducibility",
+      "co": "CO5"
+    },
+    {
+      "docId": "pyq-cse356-2022-23-7",
+      "courseCode": "CSE356",
+      "session": "2022-23",
+      "year": 2022,
+      "text": "List and explain the characteristic properties associated with a problem that can be solved using dynamic programming.",
+      "marks": 6,
+      "type": "SHORT_ANSWER",
+      "topic": "Principle of Optimality",
+      "co": "CO3"
+    },
+    {
+      "docId": "pyq-cse356-2022-23-7",
+      "courseCode": "CSE356",
+      "session": "2022-23",
+      "year": 2022,
+      "text": "Examine the UNION and FIND-SET operations in the linked-list representation of disjoint sets.",
+      "marks": 6,
+      "type": "SHORT_ANSWER",
+      "topic": "Disjoint Sets",
+      "co": "CO4"
+    },
+    {
+      "docId": "pyq-cse356-2022-23-7",
+      "courseCode": "CSE356",
+      "session": "2022-23",
+      "year": 2022,
+      "text": "Infer the rules that all red black trees follow. Explain with the help of a suitable example.",
+      "marks": 6,
+      "type": "SHORT_ANSWER",
+      "topic": "Red-Black Tree",
+      "co": "CO4"
+    },
+    {
+      "docId": "pyq-cse356-2022-23-7",
+      "courseCode": "CSE356",
+      "session": "2022-23",
+      "year": 2022,
+      "text": "Consider the following algorithm to determine whether or not an undirected graph has a clique of size k. First, generate all subsets of the vertices containing exactly k vertices. Next, check whether any of the sub-graphs induced by these subsets is complete (i.e. forms a clique). Why is this not a polynomial-time algorithm for the clique problem?",
+      "marks": 6,
+      "type": "SHORT_ANSWER",
+      "topic": "CLIQUE Problem",
+      "co": "CO5"
+    },
+    {
+      "docId": "pyq-cse356-2022-23-7",
+      "courseCode": "CSE356",
+      "session": "2022-23",
+      "year": 2022,
+      "text": "Determine the longest common subsequence using dynamic programming. X=ABCB, Y=BDCAB.",
+      "marks": 10,
+      "type": "LONG_ANSWER",
+      "topic": "Longest Common Subsequence",
+      "co": "CO3"
+    },
+    {
+      "docId": "pyq-cse356-2022-23-7",
+      "courseCode": "CSE356",
+      "session": "2022-23",
+      "year": 2022,
+      "text": "Solve using 0/1 Knapsack. Given: Capacity=8; Number of items=4; Profit={1,2,5,6}; Weight={2,3,4,5}.",
+      "marks": 10,
+      "type": "LONG_ANSWER",
+      "topic": "0/1 Knapsack Problem",
+      "co": "CO3"
+    },
+    {
+      "docId": "pyq-cse356-2022-23-7",
+      "courseCode": "CSE356",
+      "session": "2022-23",
+      "year": 2022,
+      "text": "Determine the steps involved in the insertion of the following elements in a red black tree: 10, 11, 15, 22, 20, 13.",
+      "marks": 10,
+      "type": "LONG_ANSWER",
+      "topic": "Red-Black Tree",
+      "co": "CO4"
+    },
+    {
+      "docId": "pyq-cse356-2022-23-7",
+      "courseCode": "CSE356",
+      "session": "2022-23",
+      "year": 2022,
+      "text": "Explain Travelling Salesman Problem (TSP). Explain the basic steps that are to be followed to solve TSP using branch and bound with an example.",
+      "marks": 12,
+      "type": "LONG_ANSWER",
+      "topic": "Travelling Salesman Problem using Branch and Bound",
+      "co": "CO6"
+    },
+    {
+      "docId": "pyq-cse356-2022-23-7",
+      "courseCode": "CSE356",
+      "session": "2022-23",
+      "year": 2022,
+      "text": "Prove that CLIQUE problem is NP-complete.",
+      "marks": 10,
+      "type": "LONG_ANSWER",
+      "topic": "CLIQUE Problem",
+      "co": "CO5"
+    },
+    {
+      "docId": "pyq-cse021-2022-23-8",
+      "courseCode": "CSE021",
+      "session": "2022-23",
+      "year": 2022,
+      "text": "Briefly explain RVWS framework and explain the elements of RVWS.",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "RVWS Design",
+      "co": "CO2"
+    },
+    {
+      "docId": "pyq-cse021-2022-23-8",
+      "courseCode": "CSE021",
+      "session": "2022-23",
+      "year": 2022,
+      "text": "Explain the automated policy-based management.",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "Automated Policy-Based Management",
+      "co": "CO4"
+    },
+    {
+      "docId": "pyq-cse021-2022-23-8",
+      "courseCode": "CSE021",
+      "session": "2022-23",
+      "year": 2022,
+      "text": "Show the need for cloud mashups.",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "Cloud Mashups",
+      "co": "CO4"
+    },
+    {
+      "docId": "pyq-cse021-2022-23-8",
+      "courseCode": "CSE021",
+      "session": "2022-23",
+      "year": 2022,
+      "text": "Show the basic requirements of a secure cloud software.",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "Data Privacy and Security Issues",
+      "co": "CO5"
+    },
+    {
+      "docId": "pyq-cse021-2022-23-8",
+      "courseCode": "CSE021",
+      "session": "2022-23",
+      "year": 2022,
+      "text": "Explain and describe the MapReduce programming model.",
+      "marks": 6,
+      "type": "SHORT_ANSWER",
+      "topic": "MapReduce Programming Model",
+      "co": "CO3"
+    },
+    {
+      "docId": "pyq-cse021-2022-23-8",
+      "courseCode": "CSE021",
+      "session": "2022-23",
+      "year": 2022,
+      "text": "Analyze the External threats and Internal threats of virtualization infrastructure.",
+      "marks": 6,
+      "type": "SHORT_ANSWER",
+      "topic": "Virtualization",
+      "co": "CO4"
+    },
+    {
+      "docId": "pyq-cse021-2022-23-8",
+      "courseCode": "CSE021",
+      "session": "2022-23",
+      "year": 2022,
+      "text": "Explain in detail about Aneka architecture.",
+      "marks": 10,
+      "type": "LONG_ANSWER",
+      "topic": "Aneka Architecture",
+      "co": "CO3"
+    },
+    {
+      "docId": "pyq-cse021-2022-23-8",
+      "courseCode": "CSE021",
+      "session": "2022-23",
+      "year": 2022,
+      "text": "Select and explain the SAGA based scientific applications that utilize clouds.",
+      "marks": 10,
+      "type": "LONG_ANSWER",
+      "topic": "SAGA Based Scientific Applications",
+      "co": "CO3"
+    },
+    {
+      "docId": "pyq-cse021-2022-23-8",
+      "courseCode": "CSE021",
+      "session": "2022-23",
+      "year": 2022,
+      "text": "Explain and discuss in brief about the cloud computing and data security risk.",
+      "marks": 10,
+      "type": "LONG_ANSWER",
+      "topic": "Data Privacy and Security Issues",
+      "co": "CO4"
+    },
+    {
+      "docId": "pyq-cse021-2022-23-8",
+      "courseCode": "CSE021",
+      "session": "2022-23",
+      "year": 2022,
+      "text": "Consider SLA management in cloud to explain with flow chart.",
+      "marks": 10,
+      "type": "LONG_ANSWER",
+      "topic": "Service Level Agreement Life Cycle",
+      "co": "CO4"
+    },
+    {
+      "docId": "pyq-cse021-2022-23-8",
+      "courseCode": "CSE021",
+      "session": "2022-23",
+      "year": 2022,
+      "text": "Explain AWS and describe the best practices that help in building an application in the cloud.",
+      "marks": 10,
+      "type": "LONG_ANSWER",
+      "topic": "Amazon EC2",
+      "co": "CO5"
+    },
+    {
+      "docId": "pyq-cse021-2022-23-8",
+      "courseCode": "CSE021",
+      "session": "2022-23",
+      "year": 2022,
+      "text": "What is Microsoft Azure and How Does It Work and Services?",
+      "marks": 10,
+      "type": "LONG_ANSWER",
+      "topic": "Azure Active Directory",
+      "co": "CO5"
+    },
+    {
+      "docId": "pyq-cse021-2022-23-8",
+      "courseCode": "CSE021",
+      "session": "2022-23",
+      "year": 2022,
+      "text": "Write a short note on CloudWatch.",
+      "marks": 12,
+      "type": "LONG_ANSWER",
+      "topic": "AWS CloudWatch",
+      "co": "CO6"
+    },
+    {
+      "docId": "pyq-cse021-2022-23-8",
+      "courseCode": "CSE021",
+      "session": "2022-23",
+      "year": 2022,
+      "text": "Write a short note on Azure SQL Database.",
+      "marks": 12,
+      "type": "LONG_ANSWER",
+      "topic": "Azure SQL Database",
+      "co": "CO6"
+    },
+    {
+      "docId": "pyq-cse021-2022-23-9",
+      "courseCode": "CSE021",
+      "session": "2022-23",
+      "year": 2022,
+      "text": "Describe the working for Service-oriented architecture.",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "Service-Oriented Architecture",
+      "co": "CO1"
+    },
+    {
+      "docId": "pyq-cse021-2022-23-9",
+      "courseCode": "CSE021",
+      "session": "2022-23",
+      "year": 2022,
+      "text": "Demonstrate the working of CORBA.",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "CORBA",
+      "co": "CO1"
+    },
+    {
+      "docId": "pyq-cse021-2022-23-9",
+      "courseCode": "CSE021",
+      "session": "2022-23",
+      "year": 2022,
+      "text": "Categorize the different types of hypervisor.",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "Types of Hypervisor",
+      "co": "CO2"
+    },
+    {
+      "docId": "pyq-cse021-2022-23-9",
+      "courseCode": "CSE021",
+      "session": "2022-23",
+      "year": 2022,
+      "text": "Elaborate the concept of multitenancy.",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "Multitenancy",
+      "co": "CO2"
+    },
+    {
+      "docId": "pyq-cse021-2022-23-9",
+      "courseCode": "CSE021",
+      "session": "2022-23",
+      "year": 2022,
+      "text": "Discuss about key components of Service Level Agreement.",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "Service Level Agreement Life Cycle",
+      "co": "CO4"
+    },
+    {
+      "docId": "pyq-cse021-2022-23-9",
+      "courseCode": "CSE021",
+      "session": "2022-23",
+      "year": 2022,
+      "text": "Elaborate about application security issues in cloud.",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "Data Privacy and Security Issues",
+      "co": "CO4"
+    },
+    {
+      "docId": "pyq-cse021-2022-23-9",
+      "courseCode": "CSE021",
+      "session": "2022-23",
+      "year": 2022,
+      "text": "Differentiate between Amazon EC2 and Azure VMs.",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "Amazon EC2",
+      "co": "CO5"
+    },
+    {
+      "docId": "pyq-cse021-2022-23-9",
+      "courseCode": "CSE021",
+      "session": "2022-23",
+      "year": 2022,
+      "text": "Illustrate the importance of quality and security in cloud computing.",
+      "marks": 6,
+      "type": "SHORT_ANSWER",
+      "topic": "Data Privacy and Security Issues",
+      "co": "CO3"
+    },
+    {
+      "docId": "pyq-cse021-2022-23-9",
+      "courseCode": "CSE021",
+      "session": "2022-23",
+      "year": 2022,
+      "text": "Illustrate all the concepts of cloud mashup with example.",
+      "marks": 6,
+      "type": "SHORT_ANSWER",
+      "topic": "Cloud Mashups",
+      "co": "CO4"
+    },
+    {
+      "docId": "pyq-cse021-2022-23-9",
+      "courseCode": "CSE021",
+      "session": "2022-23",
+      "year": 2022,
+      "text": "Discuss about Mapping phase and Reduction phase in MapReduce Algorithm.",
+      "marks": 10,
+      "type": "LONG_ANSWER",
+      "topic": "MapReduce Programming Model",
+      "co": "CO3"
+    },
+    {
+      "docId": "pyq-cse021-2022-23-9",
+      "courseCode": "CSE021",
+      "session": "2022-23",
+      "year": 2022,
+      "text": "Elaborate on Execution, Foundation and Fabric Services of Aneka Cloud Platform.",
+      "marks": 10,
+      "type": "LONG_ANSWER",
+      "topic": "Aneka Architecture",
+      "co": "CO3"
+    },
+    {
+      "docId": "pyq-cse021-2022-23-9",
+      "courseCode": "CSE021",
+      "session": "2022-23",
+      "year": 2022,
+      "text": "Elaborate different Microsoft services in terms of SaaS and PaaS.",
+      "marks": 10,
+      "type": "LONG_ANSWER",
+      "topic": "Azure Active Directory",
+      "co": "CO5"
+    },
+    {
+      "docId": "pyq-cse021-2022-23-9",
+      "courseCode": "CSE021",
+      "session": "2022-23",
+      "year": 2022,
+      "text": "Discuss AWS Services EC2, IAM and Lambda.",
+      "marks": 12,
+      "type": "LONG_ANSWER",
+      "topic": "Amazon EC2",
+      "co": "CO6"
+    },
+    {
+      "docId": "pyq-cse021-2022-23-9",
+      "courseCode": "CSE021",
+      "session": "2022-23",
+      "year": 2022,
+      "text": "Explain Azure Services: Active Directory, SQL Database and Azure Backup.",
+      "marks": 12,
+      "type": "LONG_ANSWER",
+      "topic": "Azure SQL Database",
+      "co": "CO6"
+    },
+    {
+      "docId": "pyq-cse357-2022-23-10",
+      "courseCode": "CSE357",
+      "session": "2022-23",
+      "year": 2022,
+      "text": "How software engineering is different from other traditional engineering processes?",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "Software Crisis and Software Myths",
+      "co": "CO1"
+    },
+    {
+      "docId": "pyq-cse357-2022-23-10",
+      "courseCode": "CSE357",
+      "session": "2022-23",
+      "year": 2022,
+      "text": "What do you mean by the feasibility study of software? What content should it contain in the feasibility report?",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "Software Components and Software Characteristics",
+      "co": "CO1"
+    },
+    {
+      "docId": "pyq-cse357-2022-23-10",
+      "courseCode": "CSE357",
+      "session": "2022-23",
+      "year": 2022,
+      "text": "What will be the impact on software development if we are gathering or formulating the wrong requirements?",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "Functional and Non-Functional Requirements",
+      "co": "CO2"
+    },
+    {
+      "docId": "pyq-cse357-2022-23-10",
+      "courseCode": "CSE357",
+      "session": "2022-23",
+      "year": 2022,
+      "text": "Differentiate between Validation and Verification.",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "Verification and Validation, Test Case Designing, and Boundary Value Analysis",
+      "co": "CO2"
+    },
+    {
+      "docId": "pyq-cse357-2022-23-10",
+      "courseCode": "CSE357",
+      "session": "2022-23",
+      "year": 2022,
+      "text": "Differentiate between sequence diagram and activity diagram.",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "UML Diagrams: Use Case, Class, Sequence, and Collaboration Diagrams",
+      "co": "CO3"
+    },
+    {
+      "docId": "pyq-cse357-2022-23-10",
+      "courseCode": "CSE357",
+      "session": "2022-23",
+      "year": 2022,
+      "text": "Process control component maintains current data about the state of operation. Gets data from multiple sources. Supplies data to multiple sinks. Each source process writes directly to the global data store. Each sink process reads directly from the global data store. What type of coupling exists in this system? How it can be overcome.",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "Functional Independence, Cohesion, and Coupling",
+      "co": "CO3"
+    },
+    {
+      "docId": "pyq-cse357-2022-23-10",
+      "courseCode": "CSE357",
+      "session": "2022-23",
+      "year": 2022,
+      "text": "Define fault, failure and errors. Compare them with one example.",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "Error, Mistake, Bug, Fault, and Failure",
+      "co": "CO4"
+    },
+    {
+      "docId": "pyq-cse357-2022-23-10",
+      "courseCode": "CSE357",
+      "session": "2022-23",
+      "year": 2022,
+      "text": "What is white-box testing? How is it performed? Explain each step in detail.",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "White Box Testing and Black Box Testing",
+      "co": "CO4"
+    },
+    {
+      "docId": "pyq-cse357-2022-23-10",
+      "courseCode": "CSE357",
+      "session": "2022-23",
+      "year": 2022,
+      "text": "Why Quality management is important?",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "Software Quality Assurance and SQA Plan",
+      "co": "CO5"
+    },
+    {
+      "docId": "pyq-cse357-2022-23-10",
+      "courseCode": "CSE357",
+      "session": "2022-23",
+      "year": 2022,
+      "text": "Differentiate between Software reengineering and reverse engineering.",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "Categories of Maintenance: Preventive, Corrective, and Perfective Maintenance",
+      "co": "CO5"
+    },
+    {
+      "docId": "pyq-cse357-2022-23-10",
+      "courseCode": "CSE357",
+      "session": "2022-23",
+      "year": 2022,
+      "text": "The following figure represents access graphs of two modules M1 and M2. The filled circles represent methods and the unfilled circles represent attributes. If method m is moved to module M2 keeping the attributes where they are, what can we say about the average cohesion and coupling between modules in the system of two modules?",
+      "marks": 6,
+      "type": "SHORT_ANSWER",
+      "topic": "Functional Independence, Cohesion, and Coupling",
+      "co": "CO3"
+    },
+    {
+      "docId": "pyq-cse357-2022-23-10",
+      "courseCode": "CSE357",
+      "session": "2022-23",
+      "year": 2022,
+      "text": "Draw Use case, component, state, class and activity diagram for Online Attendance Portal where student can view its attendance onto lecture basis as well as cumulative.",
+      "marks": 6,
+      "type": "SHORT_ANSWER",
+      "topic": "UML Diagrams: Use Case, Class, Sequence, and Collaboration Diagrams",
+      "co": "CO3"
+    },
+    {
+      "docId": "pyq-cse357-2022-23-10",
+      "courseCode": "CSE357",
+      "session": "2022-23",
+      "year": 2022,
+      "text": "Consider a software program that is artificially seeded with 100 faults. While testing this program, 159 faults are detected, out of which 75 faults are from those artificially seeded faults. Assuming that both real and seeded faults are of same nature and have same distribution, the estimated number of undetected real faults is.",
+      "marks": 6,
+      "type": "SHORT_ANSWER",
+      "topic": "Verification and Validation, Test Case Designing, and Boundary Value Analysis",
+      "co": "CO4"
+    },
+    {
+      "docId": "pyq-cse357-2022-23-10",
+      "courseCode": "CSE357",
+      "session": "2022-23",
+      "year": 2022,
+      "text": "Consider Mobile tracking system as an example and discuss its levels of testing.",
+      "marks": 6,
+      "type": "SHORT_ANSWER",
+      "topic": "Levels of Testing: Unit Testing, Integration Testing, System Testing, Acceptance Testing",
+      "co": "CO4"
+    },
+    {
+      "docId": "pyq-cse357-2022-23-10",
+      "courseCode": "CSE357",
+      "session": "2022-23",
+      "year": 2022,
+      "text": "The Annual change traffic for a software system is 15% per year. The development effort is 600 PMs. Compute an estimate for the Annual maintenance effort (AME). If the lifetime of the project is 10 years, what is the total effort of the project?",
+      "marks": 6,
+      "type": "SHORT_ANSWER",
+      "topic": "Categories of Maintenance: Preventive, Corrective, and Perfective Maintenance",
+      "co": "CO5"
+    },
+    {
+      "docId": "pyq-cse357-2022-23-10",
+      "courseCode": "CSE357",
+      "session": "2022-23",
+      "year": 2022,
+      "text": "Draft the test cases for the following scenario: A social networking application is required to upload the image of the user to display as a profile pic like Facebook. The image is necessary to be structured to suit the portfolio. Also, the image should contain the watermark of the profile name. Profile name should be unique for every user. It is necessary that the profile name should be a complete or partial combination of user name, date of birth, city, sex. The Profile name should be limited ",
+      "marks": 10,
+      "type": "LONG_ANSWER",
+      "topic": "Verification and Validation, Test Case Designing, and Boundary Value Analysis",
+      "co": "CO3"
+    },
+    {
+      "docId": "pyq-cse357-2022-23-10",
+      "courseCode": "CSE357",
+      "session": "2022-23",
+      "year": 2022,
+      "text": "Explain CMM with example.",
+      "marks": 10,
+      "type": "LONG_ANSWER",
+      "topic": "Capability Maturity Model and Six Sigma",
+      "co": "CO3"
+    },
+    {
+      "docId": "pyq-cse357-2022-23-10",
+      "courseCode": "CSE357",
+      "session": "2022-23",
+      "year": 2022,
+      "text": "Discuss various types of Debugging approaches. Differentiate between Debugging and testing.",
+      "marks": 10,
+      "type": "LONG_ANSWER",
+      "topic": "Verification and Validation, Test Case Designing, and Boundary Value Analysis",
+      "co": "CO4"
+    },
+    {
+      "docId": "pyq-cse357-2022-23-10",
+      "courseCode": "CSE357",
+      "session": "2022-23",
+      "year": 2022,
+      "text": "Discuss the limitations of Testing and how testing can be done using AWS third party tool.",
+      "marks": 10,
+      "type": "LONG_ANSWER",
+      "topic": "Levels of Testing: Unit Testing, Integration Testing, System Testing, Acceptance Testing",
+      "co": "CO4"
+    },
+    {
+      "docId": "pyq-cse357-2022-23-10",
+      "courseCode": "CSE357",
+      "session": "2022-23",
+      "year": 2022,
+      "text": "Discuss how Maintenance can be done? What are its various methods and cost associated with it?",
+      "marks": 10,
+      "type": "LONG_ANSWER",
+      "topic": "Categories of Maintenance: Preventive, Corrective, and Perfective Maintenance",
+      "co": "CO5"
+    },
+    {
+      "docId": "pyq-cse357-2022-23-10",
+      "courseCode": "CSE357",
+      "session": "2022-23",
+      "year": 2022,
+      "text": "Discuss various SQA activities.",
+      "marks": 10,
+      "type": "LONG_ANSWER",
+      "topic": "Software Quality Assurance and SQA Plan",
+      "co": "CO5"
+    },
+    {
+      "docId": "pyq-cse357-2022-23-10",
+      "courseCode": "CSE357",
+      "session": "2022-23",
+      "year": 2022,
+      "text": "The development effort for a software project is 500 person-months. The empirically determined constant (K) is 0.3. The complexity of the code is quite high and is equal to 8. Calculate the total effort expended (M) if (i) The maintenance team has good level of understanding of the project (d=0.9). (ii) The maintenance team has poor understanding of project (d=0.1).",
+      "marks": 12,
+      "type": "LONG_ANSWER",
+      "topic": "Categories of Maintenance: Preventive, Corrective, and Perfective Maintenance",
+      "co": "CO6"
+    },
+    {
+      "docId": "pyq-cse357-2022-23-11",
+      "courseCode": "CSE357",
+      "session": "2022-23",
+      "year": 2022,
+      "text": "Compare and contrast V shape model with Spiral Model.",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "Waterfall Model, Incremental Model, and V Model",
+      "co": "CO1"
+    },
+    {
+      "docId": "pyq-cse357-2022-23-11",
+      "courseCode": "CSE357",
+      "session": "2022-23",
+      "year": 2022,
+      "text": "Explain the Myth about Software Engineering.",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "Software Crisis and Software Myths",
+      "co": "CO1"
+    },
+    {
+      "docId": "pyq-cse357-2022-23-11",
+      "courseCode": "CSE357",
+      "session": "2022-23",
+      "year": 2022,
+      "text": "Explain the IEEE Standard of SRS.",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "Characteristics of SRS and IEEE Standards Documentation",
+      "co": "CO2"
+    },
+    {
+      "docId": "pyq-cse357-2022-23-11",
+      "courseCode": "CSE357",
+      "session": "2022-23",
+      "year": 2022,
+      "text": "What is Feasibility Study? Explain its types.",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "Requirements Engineering Process Steps",
+      "co": "CO2"
+    },
+    {
+      "docId": "pyq-cse357-2022-23-11",
+      "courseCode": "CSE357",
+      "session": "2022-23",
+      "year": 2022,
+      "text": "Explain Different approaches of Software Design.",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "Function Oriented Design and Object Oriented Design",
+      "co": "CO3"
+    },
+    {
+      "docId": "pyq-cse357-2022-23-11",
+      "courseCode": "CSE357",
+      "session": "2022-23",
+      "year": 2022,
+      "text": "Differentiate between White Box Testing and Black Box Testing.",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "White Box Testing and Black Box Testing",
+      "co": "CO4"
+    },
+    {
+      "docId": "pyq-cse357-2022-23-11",
+      "courseCode": "CSE357",
+      "session": "2022-23",
+      "year": 2022,
+      "text": "Explain Cost Of Maintenance and Perfective Maintenance.",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "Categories of Maintenance: Preventive, Corrective, and Perfective Maintenance",
+      "co": "CO5"
+    },
+    {
+      "docId": "pyq-cse357-2022-23-11",
+      "courseCode": "CSE357",
+      "session": "2022-23",
+      "year": 2022,
+      "text": "What are UML diagrams? How these help in software design.",
+      "marks": 6,
+      "type": "SHORT_ANSWER",
+      "topic": "UML Diagrams: Use Case, Class, Sequence, and Collaboration Diagrams",
+      "co": "CO3"
+    },
+    {
+      "docId": "pyq-cse357-2022-23-11",
+      "courseCode": "CSE357",
+      "session": "2022-23",
+      "year": 2022,
+      "text": "Define module coupling, cohesion and explain different types of coupling and cohesion.",
+      "marks": 10,
+      "type": "LONG_ANSWER",
+      "topic": "Functional Independence, Cohesion, and Coupling",
+      "co": "CO3"
+    },
+    {
+      "docId": "pyq-cse357-2022-23-11",
+      "courseCode": "CSE357",
+      "session": "2022-23",
+      "year": 2022,
+      "text": "Explain object, class and interaction diagram with suitable example.",
+      "marks": 10,
+      "type": "LONG_ANSWER",
+      "topic": "UML Diagrams: Use Case, Class, Sequence, and Collaboration Diagrams",
+      "co": "CO3"
+    },
+    {
+      "docId": "pyq-cse357-2022-23-11",
+      "courseCode": "CSE357",
+      "session": "2022-23",
+      "year": 2022,
+      "text": "Explain various levels of testing. Differentiate between Alpha and Beta testing.",
+      "marks": 10,
+      "type": "LONG_ANSWER",
+      "topic": "Levels of Testing: Unit Testing, Integration Testing, System Testing, Acceptance Testing",
+      "co": "CO4"
+    },
+    {
+      "docId": "pyq-cse357-2022-23-11",
+      "courseCode": "CSE357",
+      "session": "2022-23",
+      "year": 2022,
+      "text": "What is software maintenance? Describe various categories of maintenance. Which category consumes maximum effort and why?",
+      "marks": 10,
+      "type": "LONG_ANSWER",
+      "topic": "Categories of Maintenance: Preventive, Corrective, and Perfective Maintenance",
+      "co": "CO5"
+    },
+    {
+      "docId": "pyq-cse357-2022-23-11",
+      "courseCode": "CSE357",
+      "session": "2022-23",
+      "year": 2022,
+      "text": "Draw a UML Diagram and ER Diagram for Library Management System.",
+      "marks": 12,
+      "type": "LONG_ANSWER",
+      "topic": "UML Diagrams: Use Case, Class, Sequence, and Collaboration Diagrams",
+      "co": "CO6"
+    },
+    {
+      "docId": "pyq-cse357-2022-23-11",
+      "courseCode": "CSE357",
+      "session": "2022-23",
+      "year": 2022,
+      "text": "Compare and Contrast between CMM and CMMI. Explain all the five levels of CMM.",
+      "marks": 12,
+      "type": "LONG_ANSWER",
+      "topic": "Capability Maturity Model and Six Sigma",
+      "co": "CO6"
+    },
+    {
+      "docId": "pyq-cse021-2023-24-12",
+      "courseCode": "CSE021",
+      "session": "2023-24",
+      "year": 2023,
+      "text": "How does a Remote Procedure Call work?",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "Remote Procedure Call",
+      "co": "CO1"
+    },
+    {
+      "docId": "pyq-cse021-2023-24-12",
+      "courseCode": "CSE021",
+      "session": "2023-24",
+      "year": 2023,
+      "text": "Explain the use of Web Sockets.",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "Web Sockets",
+      "co": "CO1"
+    },
+    {
+      "docId": "pyq-cse021-2023-24-12",
+      "courseCode": "CSE021",
+      "session": "2023-24",
+      "year": 2023,
+      "text": "Why are VMs crucial in cloud infrastructures?",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "Virtualization",
+      "co": "CO2"
+    },
+    {
+      "docId": "pyq-cse021-2023-24-12",
+      "courseCode": "CSE021",
+      "session": "2023-24",
+      "year": 2023,
+      "text": "Relate the significance of VM Provisioning to the efficiency of cloud services.",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "Virtualization",
+      "co": "CO2"
+    },
+    {
+      "docId": "pyq-cse021-2023-24-12",
+      "courseCode": "CSE021",
+      "session": "2023-24",
+      "year": 2023,
+      "text": "Explain RVWS design.",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "RVWS Design",
+      "co": "CO3"
+    },
+    {
+      "docId": "pyq-cse021-2023-24-12",
+      "courseCode": "CSE021",
+      "session": "2023-24",
+      "year": 2023,
+      "text": "Identify different advantages of using Aneka in cloud computing.",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "Aneka Architecture",
+      "co": "CO3"
+    },
+    {
+      "docId": "pyq-cse021-2023-24-12",
+      "courseCode": "CSE021",
+      "session": "2023-24",
+      "year": 2023,
+      "text": "Explain the automated policy based management.",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "Automated Policy-Based Management",
+      "co": "CO4"
+    },
+    {
+      "docId": "pyq-cse021-2023-24-12",
+      "courseCode": "CSE021",
+      "session": "2023-24",
+      "year": 2023,
+      "text": "Construct the life cycle of SLA.",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "Service Level Agreement Life Cycle",
+      "co": "CO4"
+    },
+    {
+      "docId": "pyq-cse021-2023-24-12",
+      "courseCode": "CSE021",
+      "session": "2023-24",
+      "year": 2023,
+      "text": "Explain AWS services EC2 and Lambda.",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "Amazon EC2",
+      "co": "CO5"
+    },
+    {
+      "docId": "pyq-cse021-2023-24-12",
+      "courseCode": "CSE021",
+      "session": "2023-24",
+      "year": 2023,
+      "text": "Identify and explain the basic requirements of a secure cloud software.",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "Data Privacy and Security Issues",
+      "co": "CO5"
+    },
+    {
+      "docId": "pyq-cse021-2023-24-12",
+      "courseCode": "CSE021",
+      "session": "2023-24",
+      "year": 2023,
+      "text": "Analyse the key components of CometCloud's architecture.",
+      "marks": 6,
+      "type": "SHORT_ANSWER",
+      "topic": "RVWS Design",
+      "co": "CO3"
+    },
+    {
+      "docId": "pyq-cse021-2023-24-12",
+      "courseCode": "CSE021",
+      "session": "2023-24",
+      "year": 2023,
+      "text": "Categorise in detail about Aneka architecture.",
+      "marks": 10,
+      "type": "LONG_ANSWER",
+      "topic": "Aneka Architecture",
+      "co": "CO3"
+    },
+    {
+      "docId": "pyq-cse021-2023-24-12",
+      "courseCode": "CSE021",
+      "session": "2023-24",
+      "year": 2023,
+      "text": "Select and Explain the SAGA based scientific applications that utilize clouds.",
+      "marks": 10,
+      "type": "LONG_ANSWER",
+      "topic": "SAGA Based Scientific Applications",
+      "co": "CO3"
+    },
+    {
+      "docId": "pyq-cse021-2023-24-12",
+      "courseCode": "CSE021",
+      "session": "2023-24",
+      "year": 2023,
+      "text": "Discover the legal issues arising due to cloud computing, particularly related to data storage.",
+      "marks": 10,
+      "type": "LONG_ANSWER",
+      "topic": "Data Privacy and Security Issues",
+      "co": "CO4"
+    },
+    {
+      "docId": "pyq-cse021-2023-24-12",
+      "courseCode": "CSE021",
+      "session": "2023-24",
+      "year": 2023,
+      "text": "Evaluate the importance of identity management using services like AWS's IAM and Azure's Active Directory.",
+      "marks": 10,
+      "type": "LONG_ANSWER",
+      "topic": "Azure Active Directory",
+      "co": "CO5"
+    },
+    {
+      "docId": "pyq-cse356-2023-24-13",
+      "courseCode": "CSE356",
+      "session": "2023-24",
+      "year": 2023,
+      "text": "Define and visually describe the different asymptotic notations used to calculate the running time complexity of an algorithm.",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "Asymptotic Notations",
+      "co": "CO1"
+    },
+    {
+      "docId": "pyq-cse356-2023-24-13",
+      "courseCode": "CSE356",
+      "session": "2023-24",
+      "year": 2023,
+      "text": "Explain the Master's theorem.",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "Master Theorem",
+      "co": "CO1"
+    },
+    {
+      "docId": "pyq-cse356-2023-24-13",
+      "courseCode": "CSE356",
+      "session": "2023-24",
+      "year": 2023,
+      "text": "Compare Greedy programming with Dynamic Programming.",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "Greedy vs Dynamic Programming vs Divide and Conquer",
+      "co": "CO2"
+    },
+    {
+      "docId": "pyq-cse356-2023-24-13",
+      "courseCode": "CSE356",
+      "session": "2023-24",
+      "year": 2023,
+      "text": "Explain taking an example, 1x1=5, 1y1=6, how longest common subsequence works when string x is compared with y.",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "Longest Common Subsequence",
+      "co": "CO3"
+    },
+    {
+      "docId": "pyq-cse356-2023-24-13",
+      "courseCode": "CSE356",
+      "session": "2023-24",
+      "year": 2023,
+      "text": "Explain insertion in Red Black Tree.",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "Red-Black Tree",
+      "co": "CO4"
+    },
+    {
+      "docId": "pyq-cse356-2023-24-13",
+      "courseCode": "CSE356",
+      "session": "2023-24",
+      "year": 2023,
+      "text": "Apply Union on two disjoint sets. Explain taking an example.",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "Disjoint Sets",
+      "co": "CO4"
+    },
+    {
+      "docId": "pyq-cse356-2023-24-13",
+      "courseCode": "CSE356",
+      "session": "2023-24",
+      "year": 2023,
+      "text": "Explain polynomial time reducibility. Give examples.",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "Polynomial Time Reducibility",
+      "co": "CO5"
+    },
+    {
+      "docId": "pyq-cse356-2023-24-13",
+      "courseCode": "CSE356",
+      "session": "2023-24",
+      "year": 2023,
+      "text": "Classify and distinguish between 0/1 knapsack and fractional knapsack applying Dynamic and Greedy Programming respectively.",
+      "marks": 6,
+      "type": "SHORT_ANSWER",
+      "topic": "0/1 Knapsack Problem",
+      "co": "CO3"
+    },
+    {
+      "docId": "pyq-cse356-2023-24-13",
+      "courseCode": "CSE356",
+      "session": "2023-24",
+      "year": 2023,
+      "text": "Examine construction of Fibonacci Heaps with suitable example.",
+      "marks": 6,
+      "type": "SHORT_ANSWER",
+      "topic": "Fibonacci Heap",
+      "co": "CO4"
+    },
+    {
+      "docId": "pyq-cse356-2023-24-13",
+      "courseCode": "CSE356",
+      "session": "2023-24",
+      "year": 2023,
+      "text": "Examine and elaborate the principles of B-Trees construction and deletion of elements taking suitable values of order t.",
+      "marks": 6,
+      "type": "SHORT_ANSWER",
+      "topic": "B-Tree",
+      "co": "CO5"
+    },
+    {
+      "docId": "pyq-cse356-2023-24-13",
+      "courseCode": "CSE356",
+      "session": "2023-24",
+      "year": 2023,
+      "text": "Discover the longest common subsequence using dynamic programming. X=ABBCT Y=ABDCAB.",
+      "marks": 10,
+      "type": "LONG_ANSWER",
+      "topic": "Longest Common Subsequence",
+      "co": "CO3"
+    },
+    {
+      "docId": "pyq-cse356-2023-24-13",
+      "courseCode": "CSE356",
+      "session": "2023-24",
+      "year": 2023,
+      "text": "Inspect while inserting in R-B tree 7,9,10,11,8,12,18,3. Now delete in order: 8, 11, 18. Visually show all steps.",
+      "marks": 10,
+      "type": "LONG_ANSWER",
+      "topic": "Red-Black Tree",
+      "co": "CO4"
+    },
+    {
+      "docId": "pyq-cse356-2023-24-13",
+      "courseCode": "CSE356",
+      "session": "2023-24",
+      "year": 2023,
+      "text": "Discuss the notion of NP Complete and NP Hard Problems with examples. Let S be an NP-complete problem and Q and R be two other problems not known to be in NP. Q is polynomial time reducible to S and S is polynomial-time reducible to R. Classify P, Q, and R as either NP-complete or NP-hard.",
+      "marks": 10,
+      "type": "LONG_ANSWER",
+      "topic": "P, NP, NP-Complete and NP-Hard Problems",
+      "co": "CO5"
+    },
+    {
+      "docId": "pyq-cse356-2023-24-13",
+      "courseCode": "CSE356",
+      "session": "2023-24",
+      "year": 2023,
+      "text": "Explain Travelling Salesman Problem (TSP). Explain the basic steps that are to be followed to solve TSP using branch and bound with an example.",
+      "marks": 10,
+      "type": "LONG_ANSWER",
+      "topic": "Travelling Salesman Problem using Branch and Bound",
+      "co": "CO5"
+    },
+    {
+      "docId": "pyq-cse021-2024-25-15",
+      "courseCode": "CSE021",
+      "session": "2024-25",
+      "year": 2024,
+      "text": "Define Cloud Federation.",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "Cloud Federation",
+      "co": "CO2"
+    },
+    {
+      "docId": "pyq-cse021-2024-25-15",
+      "courseCode": "CSE021",
+      "session": "2024-25",
+      "year": 2024,
+      "text": "Explain Virtualization.",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "Virtualization",
+      "co": "CO2"
+    },
+    {
+      "docId": "pyq-cse021-2024-25-15",
+      "courseCode": "CSE021",
+      "session": "2024-25",
+      "year": 2024,
+      "text": "Explain RVWS design.",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "RVWS Design",
+      "co": "CO3"
+    },
+    {
+      "docId": "pyq-cse021-2024-25-15",
+      "courseCode": "CSE021",
+      "session": "2024-25",
+      "year": 2024,
+      "text": "Identify different types of service level agreements. Explain the steps in the service level agreement life cycle in cloud computing.",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "Service Level Agreement Life Cycle",
+      "co": "CO4"
+    },
+    {
+      "docId": "pyq-cse021-2024-25-15",
+      "courseCode": "CSE021",
+      "session": "2024-25",
+      "year": 2024,
+      "text": "Explain Amazon's elastic compute cloud (EC2) in detail.",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "Amazon EC2",
+      "co": "CO5"
+    },
+    {
+      "docId": "pyq-cse021-2024-25-15",
+      "courseCode": "CSE021",
+      "session": "2024-25",
+      "year": 2024,
+      "text": "Analyse EC2 in Amazon cloud computing.",
+      "marks": 6,
+      "type": "SHORT_ANSWER",
+      "topic": "Amazon EC2",
+      "co": "CO5"
+    },
+    {
+      "docId": "pyq-cse021-2024-25-15",
+      "courseCode": "CSE021",
+      "session": "2024-25",
+      "year": 2024,
+      "text": "Classify RVWS design in cloud computing with the help of diagram.",
+      "marks": 10,
+      "type": "LONG_ANSWER",
+      "topic": "RVWS Design",
+      "co": "CO3"
+    },
+    {
+      "docId": "pyq-cse021-2024-25-15",
+      "courseCode": "CSE021",
+      "session": "2024-25",
+      "year": 2024,
+      "text": "Distinguish data privacy and security issues.",
+      "marks": 10,
+      "type": "LONG_ANSWER",
+      "topic": "Data Privacy and Security Issues",
+      "co": "CO4"
+    },
+    {
+      "docId": "pyq-cse021-2024-25-15",
+      "courseCode": "CSE021",
+      "session": "2024-25",
+      "year": 2024,
+      "text": "Explain SLA management in cloud with flow chart.",
+      "marks": 10,
+      "type": "LONG_ANSWER",
+      "topic": "Service Level Agreement Life Cycle",
+      "co": "CO4"
+    },
+    {
+      "docId": "pyq-cse021-2024-25-15",
+      "courseCode": "CSE021",
+      "session": "2024-25",
+      "year": 2024,
+      "text": "Classify MS Azure SQL database, Azure Active Directory and Azure Backup.",
+      "marks": 10,
+      "type": "LONG_ANSWER",
+      "topic": "Azure SQL Database",
+      "co": "CO5"
+    },
+    {
+      "docId": "pyq-cse021-2024-25-15",
+      "courseCode": "CSE021",
+      "session": "2024-25",
+      "year": 2024,
+      "text": "Explain AWS CloudWatch in detail.",
+      "marks": 10,
+      "type": "LONG_ANSWER",
+      "topic": "AWS CloudWatch",
+      "co": "CO5"
+    },
+    {
+      "docId": "pyq-cse021-2024-25-15",
+      "courseCode": "CSE021",
+      "session": "2024-25",
+      "year": 2024,
+      "text": "Explain Cloud Architecture with the help of suitable diagram.",
+      "marks": 12,
+      "type": "LONG_ANSWER",
+      "topic": "Service-Oriented Architecture",
+      "co": "CO6"
+    },
+    {
+      "docId": "pyq-cse357-2023-24-14",
+      "courseCode": "CSE357",
+      "session": "2023-24",
+      "year": 2023,
+      "text": "What is software crisis and how did it lead to the emergence of software engineering?",
+      "marks": 5,
+      "type": "SHORT_ANSWER",
+      "topic": "Software Crisis and Software Myths",
+      "co": "CO1"
+    },
+    {
+      "docId": "pyq-cse357-2023-24-14",
+      "courseCode": "CSE357",
+      "session": "2023-24",
+      "year": 2023,
+      "text": "List and briefly explain the various steps involved in the Requirements Engineering Process.",
+      "marks": 5,
+      "type": "SHORT_ANSWER",
+      "topic": "Requirements Engineering Process Steps",
+      "co": "CO2"
+    },
+    {
+      "docId": "pyq-cse357-2023-24-14",
+      "courseCode": "CSE357",
+      "session": "2023-24",
+      "year": 2023,
+      "text": "Explain the characteristics of a good software design.",
+      "marks": 5,
+      "type": "SHORT_ANSWER",
+      "topic": "Functional and Non-Functional Requirements",
+      "co": "CO3"
+    },
+    {
+      "docId": "pyq-cse357-2023-24-14",
+      "courseCode": "CSE357",
+      "session": "2023-24",
+      "year": 2023,
+      "text": "Explain the following terms in brief: Error, Mistake, Bug, Fault, Failure.",
+      "marks": 5,
+      "type": "SHORT_ANSWER",
+      "topic": "Error, Mistake, Bug, Fault, and Failure",
+      "co": "CO4"
+    },
+    {
+      "docId": "pyq-cse357-2023-24-14",
+      "courseCode": "CSE357",
+      "session": "2023-24",
+      "year": 2023,
+      "text": "Identify what is software maintenance? Describe various categories of maintenance. Which category consumes maximum effort?",
+      "marks": 5,
+      "type": "SHORT_ANSWER",
+      "topic": "Categories of Maintenance: Preventive, Corrective, and Perfective Maintenance",
+      "co": "CO5"
+    },
+    {
+      "docId": "pyq-cse357-2023-24-14",
+      "courseCode": "CSE357",
+      "session": "2023-24",
+      "year": 2023,
+      "text": "Identify and explain in brief various software design metrics.",
+      "marks": 8,
+      "type": "LONG_ANSWER",
+      "topic": "Functional Independence, Cohesion, and Coupling",
+      "co": "CO3"
+    },
+    {
+      "docId": "pyq-cse357-2023-24-14",
+      "courseCode": "CSE357",
+      "session": "2023-24",
+      "year": 2023,
+      "text": "Inspect and write a scenario that could be used to help design tests for the wilderness weather station system.",
+      "marks": 8,
+      "type": "LONG_ANSWER",
+      "topic": "Verification and Validation, Test Case Designing, and Boundary Value Analysis",
+      "co": "CO4"
+    },
+    {
+      "docId": "pyq-cse357-2023-24-14",
+      "courseCode": "CSE357",
+      "session": "2023-24",
+      "year": 2023,
+      "text": "Inspect a program for the determination of the nature of roots of a quadratic equation. Its input is a triple of positive integers (say a, b, c) and values may be from interval [0,100]. The program output may have one of the following words: Not a quadratic equation; Real roots; Imaginary roots; Equal roots. Design the boundary value test cases.",
+      "marks": 8,
+      "type": "LONG_ANSWER",
+      "topic": "Verification and Validation, Test Case Designing, and Boundary Value Analysis",
+      "co": "CO4"
+    },
+    {
+      "docId": "pyq-cse357-2023-24-14",
+      "courseCode": "CSE357",
+      "session": "2023-24",
+      "year": 2023,
+      "text": "Examine what happens during the software quality review process and the software quality inspection process.",
+      "marks": 8,
+      "type": "LONG_ANSWER",
+      "topic": "Software Quality Assurance and SQA Plan",
+      "co": "CO5"
+    },
+    {
+      "docId": "pyq-cse357-2023-24-14",
+      "courseCode": "CSE357",
+      "session": "2023-24",
+      "year": 2023,
+      "text": "Compare and contrast different types of coupling and cohesion.",
+      "marks": 12,
+      "type": "LONG_ANSWER",
+      "topic": "Functional Independence, Cohesion, and Coupling",
+      "co": "CO3"
+    },
+    {
+      "docId": "pyq-cse357-2023-24-14",
+      "courseCode": "CSE357",
+      "session": "2023-24",
+      "year": 2023,
+      "text": "Differentiate between structural and behavioural UML diagrams.",
+      "marks": 12,
+      "type": "LONG_ANSWER",
+      "topic": "UML Diagrams: Use Case, Class, Sequence, and Collaboration Diagrams",
+      "co": "CO3"
+    },
+    {
+      "docId": "pyq-cse357-2023-24-14",
+      "courseCode": "CSE357",
+      "session": "2023-24",
+      "year": 2023,
+      "text": "Analyse and explain various levels of testing in details.",
+      "marks": 12,
+      "type": "LONG_ANSWER",
+      "topic": "Levels of Testing: Unit Testing, Integration Testing, System Testing, Acceptance Testing",
+      "co": "CO4"
+    },
+    {
+      "docId": "pyq-cse357-2023-24-14",
+      "courseCode": "CSE357",
+      "session": "2023-24",
+      "year": 2023,
+      "text": "Compare and contrast ISO 9000 Quality standard with Capability Maturity Model.",
+      "marks": 12,
+      "type": "LONG_ANSWER",
+      "topic": "ISO 9000 Quality Standards",
+      "co": "CO5"
+    },
+    {
+      "docId": "pyq-cse357-2023-24-14",
+      "courseCode": "CSE357",
+      "session": "2023-24",
+      "year": 2023,
+      "text": "Identify the purpose of an SQA plan and how does it ensure software quality?",
+      "marks": 12,
+      "type": "LONG_ANSWER",
+      "topic": "Software Quality Assurance and SQA Plan",
+      "co": "CO5"
+    },
+    {
+      "docId": "pyq-cse357-2023-24-14",
+      "courseCode": "CSE357",
+      "session": "2023-24",
+      "year": 2023,
+      "text": "Deduct a Use Case Diagram for the Airport Boarding System with three check-in options: Normal check-in with luggage, Express check-in without luggage, and Automated check-in without luggage. Include actors such as passenger, check-in representative, baggage transportation, customs authorities, and passenger services.",
+      "marks": 15,
+      "type": "LONG_ANSWER",
+      "topic": "UML Diagrams: Use Case, Class, Sequence, and Collaboration Diagrams",
+      "co": "CO5"
+    },
+    {
+      "docId": "pyq-cse357-2023-24-14",
+      "courseCode": "CSE357",
+      "session": "2023-24",
+      "year": 2023,
+      "text": "Discuss how equivalence partitioning and boundary value analysis help in designing effective test cases.",
+      "marks": 15,
+      "type": "LONG_ANSWER",
+      "topic": "Verification and Validation, Test Case Designing, and Boundary Value Analysis",
+      "co": "CO4"
+    },
+    {
+      "docId": "pyq-cse356-2024-25-16",
+      "courseCode": "CSE356",
+      "session": "2024-25",
+      "year": 2024,
+      "text": "Define the different asymptotic notations used to calculate the running time complexity of an algorithm.",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "Asymptotic Notations",
+      "co": "CO1"
+    },
+    {
+      "docId": "pyq-cse356-2024-25-16",
+      "courseCode": "CSE356",
+      "session": "2024-25",
+      "year": 2024,
+      "text": "What are different cases of master theorem? Apply on T(n) = 2T(n/2) + n, T(1) = 1.",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "Master Theorem",
+      "co": "CO1"
+    },
+    {
+      "docId": "pyq-cse356-2024-25-16",
+      "courseCode": "CSE356",
+      "session": "2024-25",
+      "year": 2024,
+      "text": "Define principle of optimality. When and how dynamic programming is applicable?",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "Principle of Optimality",
+      "co": "CO2"
+    },
+    {
+      "docId": "pyq-cse356-2024-25-16",
+      "courseCode": "CSE356",
+      "session": "2024-25",
+      "year": 2024,
+      "text": "Explain n-queens problem with entire tree structure.",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "N-Queens Problem",
+      "co": "CO2"
+    },
+    {
+      "docId": "pyq-cse356-2024-25-16",
+      "courseCode": "CSE356",
+      "session": "2024-25",
+      "year": 2024,
+      "text": "Explain the principles of Dynamic programming.",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "Principle of Optimality",
+      "co": "CO3"
+    },
+    {
+      "docId": "pyq-cse356-2024-25-16",
+      "courseCode": "CSE356",
+      "session": "2024-25",
+      "year": 2024,
+      "text": "Identify the major points between dynamic and greedy programming strategies.",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "Greedy vs Dynamic Programming vs Divide and Conquer",
+      "co": "CO3"
+    },
+    {
+      "docId": "pyq-cse356-2024-25-16",
+      "courseCode": "CSE356",
+      "session": "2024-25",
+      "year": 2024,
+      "text": "Demonstrate and elaborate Matrix Chain Multiplication problem with an example using dynamic programming approach.",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "Matrix Chain Multiplication",
+      "co": "CO4"
+    },
+    {
+      "docId": "pyq-cse356-2024-25-16",
+      "courseCode": "CSE356",
+      "session": "2024-25",
+      "year": 2024,
+      "text": "Construct Rabin-Karp method with examples.",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "Rabin-Karp String Matching Algorithm",
+      "co": "CO4"
+    },
+    {
+      "docId": "pyq-cse356-2024-25-16",
+      "courseCode": "CSE356",
+      "session": "2024-25",
+      "year": 2024,
+      "text": "What is P, NP problems? Also explain NP-Complete problems in the context.",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "P, NP, NP-Complete and NP-Hard Problems",
+      "co": "CO5"
+    },
+    {
+      "docId": "pyq-cse356-2024-25-16",
+      "courseCode": "CSE356",
+      "session": "2024-25",
+      "year": 2024,
+      "text": "Classify and distinguish between greedy programming, dynamic programming and divide and conquer.",
+      "marks": 6,
+      "type": "SHORT_ANSWER",
+      "topic": "Greedy vs Dynamic Programming vs Divide and Conquer",
+      "co": "CO3"
+    },
+    {
+      "docId": "pyq-cse356-2024-25-16",
+      "courseCode": "CSE356",
+      "session": "2024-25",
+      "year": 2024,
+      "text": "Examine and Explain Disjoint sets and its operations UNION and FIND.",
+      "marks": 6,
+      "type": "SHORT_ANSWER",
+      "topic": "Disjoint Sets",
+      "co": "CO4"
+    },
+    {
+      "docId": "pyq-cse356-2024-25-16",
+      "courseCode": "CSE356",
+      "session": "2024-25",
+      "year": 2024,
+      "text": "Analyse R-B Tree Deletion Cases.",
+      "marks": 6,
+      "type": "SHORT_ANSWER",
+      "topic": "Red-Black Tree",
+      "co": "CO4"
+    },
+    {
+      "docId": "pyq-cse356-2024-25-16",
+      "courseCode": "CSE356",
+      "session": "2024-25",
+      "year": 2024,
+      "text": "What is Fibonacci heap? Explain Consolidate operation of Fibonacci heap with suitable example.",
+      "marks": 6,
+      "type": "SHORT_ANSWER",
+      "topic": "Fibonacci Heap",
+      "co": "CO5"
+    },
+    {
+      "docId": "pyq-cse356-2024-25-16",
+      "courseCode": "CSE356",
+      "session": "2024-25",
+      "year": 2024,
+      "text": "Solve the 4 queens problem. Draw a state space tree for 4 queens problem using backtracking.",
+      "marks": 10,
+      "type": "LONG_ANSWER",
+      "topic": "Backtracking",
+      "co": "CO3"
+    },
+    {
+      "docId": "pyq-cse356-2024-25-16",
+      "courseCode": "CSE356",
+      "session": "2024-25",
+      "year": 2024,
+      "text": "Measure the maximum profit using 0/1 Knapsack. Given: Capacity=6, Number of items=3; Profit={10,15,40}; Weight={1,2,3}.",
+      "marks": 10,
+      "type": "LONG_ANSWER",
+      "topic": "0/1 Knapsack Problem",
+      "co": "CO3"
+    },
+    {
+      "docId": "pyq-cse356-2024-25-16",
+      "courseCode": "CSE356",
+      "session": "2024-25",
+      "year": 2024,
+      "text": "Explain the algorithm to solve vertex cover problem using approximation algorithm.",
+      "marks": 10,
+      "type": "LONG_ANSWER",
+      "topic": "Vertex Cover Approximation Algorithm",
+      "co": "CO4"
+    },
+    {
+      "docId": "pyq-cse356-2024-25-16",
+      "courseCode": "CSE356",
+      "session": "2024-25",
+      "year": 2024,
+      "text": "Inspect while inserting in R-B tree 7,9,10,11,8,12,18,3. Now delete in order: 8, 11, 18. Visually show all steps.",
+      "marks": 10,
+      "type": "LONG_ANSWER",
+      "topic": "Red-Black Tree",
+      "co": "CO4"
+    },
+    {
+      "docId": "pyq-cse356-2024-25-16",
+      "courseCode": "CSE356",
+      "session": "2024-25",
+      "year": 2024,
+      "text": "Discover if the CLIQUE problem is NP-complete or not. Give reasons to support your claim.",
+      "marks": 10,
+      "type": "LONG_ANSWER",
+      "topic": "CLIQUE Problem",
+      "co": "CO5"
+    },
+    {
+      "docId": "pyq-cse356-2024-25-16",
+      "courseCode": "CSE356",
+      "session": "2024-25",
+      "year": 2024,
+      "text": "Explain Travelling Salesman Problem (TSP). Explain the basic steps that are to be followed to solve TSP using branch and bound with an example.",
+      "marks": 10,
+      "type": "LONG_ANSWER",
+      "topic": "Travelling Salesman Problem using Branch and Bound",
+      "co": "CO5"
+    },
+    {
+      "docId": "pyq-cse356-2024-25-16",
+      "courseCode": "CSE356",
+      "session": "2024-25",
+      "year": 2024,
+      "text": "Construct the insertion operation using the keys F, S, Q, K, C, L, H, T, V, W, M, R, N, P, A, B in order into an empty B-tree. Use t=3, where t is the minimum degree of B-tree.",
+      "marks": 12,
+      "type": "LONG_ANSWER",
+      "topic": "B-Tree",
+      "co": "CO6"
+    },
+    {
+      "docId": "pyq-cse356-2024-25-16",
+      "courseCode": "CSE356",
+      "session": "2024-25",
+      "year": 2024,
+      "text": "Discuss the notion of NP Complete and NP Hard Problems with examples. Let S be an NP-complete problem and Q and R be two other problems not known to be in NP. Q is polynomial time reducible to S and S is polynomial-time reducible to R. Classify P, Q, and R as either NP-complete or NP-hard.",
+      "marks": 12,
+      "type": "LONG_ANSWER",
+      "topic": "Polynomial Time Reducibility",
+      "co": "CO6"
+    },
+    {
+      "docId": "pyq-cse356-2024-25-17",
+      "courseCode": "CSE356",
+      "session": "2024-25",
+      "year": 2024,
+      "text": "What are different Asymptotic notations? Elaborate visually as well.",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "Asymptotic Notations",
+      "co": "CO1"
+    },
+    {
+      "docId": "pyq-cse356-2024-25-17",
+      "courseCode": "CSE356",
+      "session": "2024-25",
+      "year": 2024,
+      "text": "Explain Master theorem in brief with an example.",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "Master Theorem",
+      "co": "CO1"
+    },
+    {
+      "docId": "pyq-cse356-2024-25-17",
+      "courseCode": "CSE356",
+      "session": "2024-25",
+      "year": 2024,
+      "text": "Define principle of optimality. When and how dynamic programming is applicable.",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "Principle of Optimality",
+      "co": "CO2"
+    },
+    {
+      "docId": "pyq-cse356-2024-25-17",
+      "courseCode": "CSE356",
+      "session": "2024-25",
+      "year": 2024,
+      "text": "Explain n-queens problem with entire tree structure.",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "N-Queens Problem",
+      "co": "CO2"
+    },
+    {
+      "docId": "pyq-cse356-2024-25-17",
+      "courseCode": "CSE356",
+      "session": "2024-25",
+      "year": 2024,
+      "text": "Explain properties of Red Black Tree.",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "Red-Black Tree",
+      "co": "CO4"
+    },
+    {
+      "docId": "pyq-cse356-2024-25-17",
+      "courseCode": "CSE356",
+      "session": "2024-25",
+      "year": 2024,
+      "text": "Apply Union(8,5) on the following disjoint sets: A1={1,2,3}, A6={6}, A7={7}, A8={4,5,8,9,10}, A12={11,12}.",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "Disjoint Sets",
+      "co": "CO4"
+    },
+    {
+      "docId": "pyq-cse356-2024-25-17",
+      "courseCode": "CSE356",
+      "session": "2024-25",
+      "year": 2024,
+      "text": "Explain properties of B tree with suitable example.",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "B-Tree",
+      "co": "CO5"
+    },
+    {
+      "docId": "pyq-cse356-2024-25-17",
+      "courseCode": "CSE356",
+      "session": "2024-25",
+      "year": 2024,
+      "text": "Classify and distinguish between greedy programming, dynamic programming and divide and conquer.",
+      "marks": 6,
+      "type": "SHORT_ANSWER",
+      "topic": "Greedy vs Dynamic Programming vs Divide and Conquer",
+      "co": "CO3"
+    },
+    {
+      "docId": "pyq-cse356-2024-25-17",
+      "courseCode": "CSE356",
+      "session": "2024-25",
+      "year": 2024,
+      "text": "Distinguish between Backtracking and Branch and Bound Techniques.",
+      "marks": 6,
+      "type": "SHORT_ANSWER",
+      "topic": "Backtracking",
+      "co": "CO4"
+    },
+    {
+      "docId": "pyq-cse356-2024-25-17",
+      "courseCode": "CSE356",
+      "session": "2024-25",
+      "year": 2024,
+      "text": "Examine the NP, NP Hard & NP complete with example.",
+      "marks": 6,
+      "type": "SHORT_ANSWER",
+      "topic": "P, NP, NP-Complete and NP-Hard Problems",
+      "co": "CO5"
+    },
+    {
+      "docId": "pyq-cse356-2024-25-17",
+      "courseCode": "CSE356",
+      "session": "2024-25",
+      "year": 2024,
+      "text": "What is Fibonacci heap? Explain Consolidate operation of Fibonacci heap with suitable example.",
+      "marks": 6,
+      "type": "SHORT_ANSWER",
+      "topic": "Fibonacci Heap",
+      "co": "CO5"
+    },
+    {
+      "docId": "pyq-cse356-2024-25-17",
+      "courseCode": "CSE356",
+      "session": "2024-25",
+      "year": 2024,
+      "text": "Discover the longest common subsequence using dynamic programming for X=ABBCT and Y=ABDCAB.",
+      "marks": 10,
+      "type": "LONG_ANSWER",
+      "topic": "Longest Common Subsequence",
+      "co": "CO3"
+    },
+    {
+      "docId": "pyq-cse356-2024-25-17",
+      "courseCode": "CSE356",
+      "session": "2024-25",
+      "year": 2024,
+      "text": "Measure the maximum profit using dynamic 0/1 Knapsack problem. Given: Capacity=10, Number of items=5; Profit={10,15,40,20,25}; Weight={2,4,5,3,5}.",
+      "marks": 10,
+      "type": "LONG_ANSWER",
+      "topic": "0/1 Knapsack Problem",
+      "co": "CO3"
+    },
+    {
+      "docId": "pyq-cse356-2024-25-17",
+      "courseCode": "CSE356",
+      "session": "2024-25",
+      "year": 2024,
+      "text": "Explain the algorithm to solve vertex cover problem using approximation algorithm.",
+      "marks": 10,
+      "type": "LONG_ANSWER",
+      "topic": "Vertex Cover Approximation Algorithm",
+      "co": "CO4"
+    },
+    {
+      "docId": "pyq-cse356-2024-25-17",
+      "courseCode": "CSE356",
+      "session": "2024-25",
+      "year": 2024,
+      "text": "Determine structure of B-Tree of degree 5 when inserted with keys 7,9,10,11,8,12,18,3. Now delete in order: 8, 11, 18. Visually show all steps.",
+      "marks": 10,
+      "type": "LONG_ANSWER",
+      "topic": "B-Tree",
+      "co": "CO5"
+    },
+    {
+      "docId": "pyq-cse356-2024-25-17",
+      "courseCode": "CSE356",
+      "session": "2024-25",
+      "year": 2024,
+      "text": "Explain Naïve String Matching & Rabin-Karp string matching Algorithm using a suitable example.",
+      "marks": 12,
+      "type": "LONG_ANSWER",
+      "topic": "Rabin-Karp String Matching Algorithm",
+      "co": "CO6"
+    },
+    {
+      "docId": "pyq-cse356-2024-25-17",
+      "courseCode": "CSE356",
+      "session": "2024-25",
+      "year": 2024,
+      "text": "Consider the following recurrence relations. Find the solution using Master Methods: T(n)=2T(n/8)+n, T(n)=4T(n/2)+n^2+logn, T(n)=3T(n/4)+n+nlogn.",
+      "marks": 12,
+      "type": "LONG_ANSWER",
+      "topic": "Master Theorem",
+      "co": "CO6"
+    },
+    {
+      "docId": "pyq-cse357-2024-25-18",
+      "courseCode": "CSE357",
+      "session": "2024-25",
+      "year": 2024,
+      "text": "What is software crisis and how did it lead to the emergence of software engineering?",
+      "marks": 5,
+      "type": "SHORT_ANSWER",
+      "topic": "Software Crisis and Software Myths",
+      "co": "CO1"
+    },
+    {
+      "docId": "pyq-cse357-2024-25-18",
+      "courseCode": "CSE357",
+      "session": "2024-25",
+      "year": 2024,
+      "text": "List and briefly explain the various steps involved in the Requirements Engineering Process.",
+      "marks": 5,
+      "type": "SHORT_ANSWER",
+      "topic": "Requirements Engineering Process Steps",
+      "co": "CO2"
+    },
+    {
+      "docId": "pyq-cse357-2024-25-18",
+      "courseCode": "CSE357",
+      "session": "2024-25",
+      "year": 2024,
+      "text": "Illustrate the concept of top-down and bottom-up strategies for software design using suitable diagrams.",
+      "marks": 5,
+      "type": "SHORT_ANSWER",
+      "topic": "Top-Down and Bottom-Up Design Strategies",
+      "co": "CO3"
+    },
+    {
+      "docId": "pyq-cse357-2024-25-18",
+      "courseCode": "CSE357",
+      "session": "2024-25",
+      "year": 2024,
+      "text": "Explain the following terms in brief: Error, Mistake, Bug, Fault, Failure.",
+      "marks": 5,
+      "type": "SHORT_ANSWER",
+      "topic": "Error, Mistake, Bug, Fault, and Failure",
+      "co": "CO4"
+    },
+    {
+      "docId": "pyq-cse357-2024-25-18",
+      "courseCode": "CSE357",
+      "session": "2024-25",
+      "year": 2024,
+      "text": "Identify what is software maintenance? Describe various categories of maintenance. Which category consumes maximum effort?",
+      "marks": 5,
+      "type": "SHORT_ANSWER",
+      "topic": "Categories of Maintenance: Preventive, Corrective, and Perfective Maintenance",
+      "co": "CO5"
+    },
+    {
+      "docId": "pyq-cse357-2024-25-18",
+      "courseCode": "CSE357",
+      "session": "2024-25",
+      "year": 2024,
+      "text": "Distinguish between coupling and cohesion. Define different levels of coupling between software modules. Also demonstrate loose and tight coupling.",
+      "marks": 8,
+      "type": "LONG_ANSWER",
+      "topic": "Functional Independence, Cohesion, and Coupling",
+      "co": "CO3"
+    },
+    {
+      "docId": "pyq-cse357-2024-25-18",
+      "courseCode": "CSE357",
+      "session": "2024-25",
+      "year": 2024,
+      "text": "Distinguish between white box testing and black box testing with suitable examples.",
+      "marks": 8,
+      "type": "LONG_ANSWER",
+      "topic": "White Box Testing and Black Box Testing",
+      "co": "CO4"
+    },
+    {
+      "docId": "pyq-cse357-2024-25-18",
+      "courseCode": "CSE357",
+      "session": "2024-25",
+      "year": 2024,
+      "text": "Inspect a program for the determination of the nature of roots of a quadratic equation. Its input is a triple of positive integers (say a, b, c) and values may be from interval [0,100]. The program output may have one of the following words: Not a quadratic equation; Real roots; Imaginary roots; Equal roots. Design the boundary value test cases.",
+      "marks": 8,
+      "type": "LONG_ANSWER",
+      "topic": "Verification and Validation, Test Case Designing, and Boundary Value Analysis",
+      "co": "CO4"
+    },
+    {
+      "docId": "pyq-cse357-2024-25-18",
+      "courseCode": "CSE357",
+      "session": "2024-25",
+      "year": 2024,
+      "text": "Critically examine different quality assurance mechanisms for software development.",
+      "marks": 8,
+      "type": "LONG_ANSWER",
+      "topic": "Software Quality Assurance and SQA Plan",
+      "co": "CO5"
+    },
+    {
+      "docId": "pyq-cse357-2024-25-18",
+      "courseCode": "CSE357",
+      "session": "2024-25",
+      "year": 2024,
+      "text": "Explain the significance of use case diagram in software design. Draw the use case diagram for an online e-commerce site such as Amazon. Explain the terminologies used in use case diagrams. Illustrate the need for sequence diagram in software design.",
+      "marks": 12,
+      "type": "LONG_ANSWER",
+      "topic": "UML Diagrams: Use Case, Class, Sequence, and Collaboration Diagrams",
+      "co": "CO3"
+    },
+    {
+      "docId": "pyq-cse357-2024-25-18",
+      "courseCode": "CSE357",
+      "session": "2024-25",
+      "year": 2024,
+      "text": "Analyse and explain various levels of testing in details.",
+      "marks": 12,
+      "type": "LONG_ANSWER",
+      "topic": "Levels of Testing: Unit Testing, Integration Testing, System Testing, Acceptance Testing",
+      "co": "CO4"
+    },
+    {
+      "docId": "pyq-cse357-2024-25-18",
+      "courseCode": "CSE357",
+      "session": "2024-25",
+      "year": 2024,
+      "text": "Compare and contrast ISO 9000 Quality standard with Capability Maturity Model.",
+      "marks": 12,
+      "type": "LONG_ANSWER",
+      "topic": "Capability Maturity Model and Six Sigma",
+      "co": "CO5"
+    },
+    {
+      "docId": "pyq-cse357-2024-25-18",
+      "courseCode": "CSE357",
+      "session": "2024-25",
+      "year": 2024,
+      "text": "Discuss important characteristics of object-oriented software design. Using case studies, discuss the features of object-oriented programming languages to support object-oriented software system design. Compare and contrast object-oriented design with function-oriented design.",
+      "marks": 15,
+      "type": "LONG_ANSWER",
+      "topic": "Function Oriented Design and Object Oriented Design",
+      "co": "CO3"
+    },
+    {
+      "docId": "pyq-cse357-2024-25-18",
+      "courseCode": "CSE357",
+      "session": "2024-25",
+      "year": 2024,
+      "text": "Discuss the importance of UML diagrams in software design. Illustrate the effectiveness of class diagrams in structural design. Using suitable case study, demonstrate the preparation of class diagram.",
+      "marks": 15,
+      "type": "LONG_ANSWER",
+      "topic": "UML Diagrams: Use Case, Class, Sequence, and Collaboration Diagrams",
+      "co": "CO5"
+    },
+    {
+      "docId": "pyq-cse357-2024-25-19",
+      "courseCode": "CSE357",
+      "session": "2024-25",
+      "year": 2024,
+      "text": "Compare the Waterfall model and Spiral Model with respect to the risk management and change flexibility.",
+      "marks": 5,
+      "type": "SHORT_ANSWER",
+      "topic": "Waterfall Model, Incremental Model, and V Model",
+      "co": "CO1"
+    },
+    {
+      "docId": "pyq-cse357-2024-25-19",
+      "courseCode": "CSE357",
+      "session": "2024-25",
+      "year": 2024,
+      "text": "List and briefly explain the various steps involved in the Requirement Engineering Process.",
+      "marks": 5,
+      "type": "SHORT_ANSWER",
+      "topic": "Requirements Engineering Process Steps",
+      "co": "CO2"
+    },
+    {
+      "docId": "pyq-cse357-2024-25-19",
+      "courseCode": "CSE357",
+      "session": "2024-25",
+      "year": 2024,
+      "text": "Explain the characteristics of a good software design.",
+      "marks": 5,
+      "type": "SHORT_ANSWER",
+      "topic": "Software Components and Software Characteristics",
+      "co": "CO3"
+    },
+    {
+      "docId": "pyq-cse357-2024-25-19",
+      "courseCode": "CSE357",
+      "session": "2024-25",
+      "year": 2024,
+      "text": "What is acceptance testing? Explain Alpha and Beta testing with examples.",
+      "marks": 5,
+      "type": "SHORT_ANSWER",
+      "topic": "Levels of Testing: Unit Testing, Integration Testing, System Testing, Acceptance Testing",
+      "co": "CO4"
+    },
+    {
+      "docId": "pyq-cse357-2024-25-19",
+      "courseCode": "CSE357",
+      "session": "2024-25",
+      "year": 2024,
+      "text": "What is software maintenance? Describe various categories of maintenance. Which category consumes maximum effort?",
+      "marks": 5,
+      "type": "SHORT_ANSWER",
+      "topic": "Categories of Maintenance: Preventive, Corrective, and Perfective Maintenance",
+      "co": "CO5"
+    },
+    {
+      "docId": "pyq-cse357-2024-25-19",
+      "courseCode": "CSE357",
+      "session": "2024-25",
+      "year": 2024,
+      "text": "Differentiate between function-oriented design and object-oriented design with an example.",
+      "marks": 8,
+      "type": "LONG_ANSWER",
+      "topic": "Function Oriented Design and Object Oriented Design",
+      "co": "CO3"
+    },
+    {
+      "docId": "pyq-cse357-2024-25-19",
+      "courseCode": "CSE357",
+      "session": "2024-25",
+      "year": 2024,
+      "text": "Differentiate between Top-Down and Bottom-up design approaches.",
+      "marks": 8,
+      "type": "LONG_ANSWER",
+      "topic": "Top-Down and Bottom-Up Design Strategies",
+      "co": "CO3"
+    },
+    {
+      "docId": "pyq-cse357-2024-25-19",
+      "courseCode": "CSE357",
+      "session": "2024-25",
+      "year": 2024,
+      "text": "Compare and Contrast White box testing and Black box testing.",
+      "marks": 8,
+      "type": "LONG_ANSWER",
+      "topic": "White Box Testing and Black Box Testing",
+      "co": "CO4"
+    },
+    {
+      "docId": "pyq-cse357-2024-25-19",
+      "courseCode": "CSE357",
+      "session": "2024-25",
+      "year": 2024,
+      "text": "What is the difference between Verification and Validation? Give examples where one is more crucial than the other.",
+      "marks": 8,
+      "type": "LONG_ANSWER",
+      "topic": "Verification and Validation, Test Case Designing, and Boundary Value Analysis",
+      "co": "CO4"
+    },
+    {
+      "docId": "pyq-cse357-2024-25-19",
+      "courseCode": "CSE357",
+      "session": "2024-25",
+      "year": 2024,
+      "text": "Examine what happens during the software quality review process and the software quality inspection process.",
+      "marks": 8,
+      "type": "LONG_ANSWER",
+      "topic": "Software Quality Assurance and SQA Plan",
+      "co": "CO5"
+    },
+    {
+      "docId": "pyq-cse357-2024-25-19",
+      "courseCode": "CSE357",
+      "session": "2024-25",
+      "year": 2024,
+      "text": "Discuss how Corrective, Adaptive and Perfective maintenance are managed in modern systems.",
+      "marks": 8,
+      "type": "LONG_ANSWER",
+      "topic": "Categories of Maintenance: Preventive, Corrective, and Perfective Maintenance",
+      "co": "CO5"
+    },
+    {
+      "docId": "pyq-cse357-2024-25-19",
+      "courseCode": "CSE357",
+      "session": "2024-25",
+      "year": 2024,
+      "text": "Compare and Contrast between different types of coupling and cohesion techniques.",
+      "marks": 12,
+      "type": "LONG_ANSWER",
+      "topic": "Functional Independence, Cohesion, and Coupling",
+      "co": "CO3"
+    },
+    {
+      "docId": "pyq-cse357-2024-25-19",
+      "courseCode": "CSE357",
+      "session": "2024-25",
+      "year": 2024,
+      "text": "Explain Modularity and discuss how cohesion and coupling influence the effectiveness of modular design.",
+      "marks": 12,
+      "type": "LONG_ANSWER",
+      "topic": "Functional Independence, Cohesion, and Coupling",
+      "co": "CO3"
+    },
+    {
+      "docId": "pyq-cse357-2024-25-19",
+      "courseCode": "CSE357",
+      "session": "2024-25",
+      "year": 2024,
+      "text": "Compare and contrast ISO 9000 Quality standard with Capability Maturity Model (CMM).",
+      "marks": 12,
+      "type": "LONG_ANSWER",
+      "topic": "Capability Maturity Model and Six Sigma",
+      "co": "CO5"
+    },
+    {
+      "docId": "pyq-cse357-2024-25-19",
+      "courseCode": "CSE357",
+      "session": "2024-25",
+      "year": 2024,
+      "text": "What is a Software Quality Assurance (SQA) plan? List its essential components.",
+      "marks": 12,
+      "type": "LONG_ANSWER",
+      "topic": "Software Quality Assurance and SQA Plan",
+      "co": "CO5"
+    },
+    {
+      "docId": "pyq-cse357-2024-25-19",
+      "courseCode": "CSE357",
+      "session": "2024-25",
+      "year": 2024,
+      "text": "What is the role of Six Sigma in software Quality?",
+      "marks": 15,
+      "type": "LONG_ANSWER",
+      "topic": "Capability Maturity Model and Six Sigma",
+      "co": "CO6"
+    },
+    {
+      "docId": "pyq-cse357-2024-25-19",
+      "courseCode": "CSE357",
+      "session": "2024-25",
+      "year": 2024,
+      "text": "Differentiate between cost of conformance and cost of non-conformance in software quality.",
+      "marks": 15,
+      "type": "LONG_ANSWER",
+      "topic": "Software Quality Assurance and SQA Plan",
+      "co": "CO6"
+    },
+    {
+      "docId": "pyq-cse012-2023-24",
+      "courseCode": "CSE012",
+      "session": "2023-24",
+      "year": 2023,
+      "text": "Show that maximum number of edges in a simple graph is n(n-1)/2.",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "Basic Terminologies and Concepts of Graph Theory",
+      "co": "CO1"
+    },
+    {
+      "docId": "pyq-cse012-2023-24",
+      "courseCode": "CSE012",
+      "session": "2023-24",
+      "year": 2023,
+      "text": "Show that a tree with n vertices has exactly n-1 edges.",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "Fundamentals of Trees and Binary Trees",
+      "co": "CO2"
+    },
+    {
+      "docId": "pyq-cse012-2023-24",
+      "courseCode": "CSE012",
+      "session": "2023-24",
+      "year": 2023,
+      "text": "Explain Eulerian and Hamiltonian graphs. Summarize the properties of these graphs.",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "Special Types of Graphs (Hamiltonian, Euler)",
+      "co": "CO1"
+    },
+    {
+      "docId": "pyq-cse012-2023-24",
+      "courseCode": "CSE012",
+      "session": "2023-24",
+      "year": 2023,
+      "text": "Explain travelling salesman problem with example.",
+      "marks": 7,
+      "type": "LONG_ANSWER",
+      "topic": "Travelling Salesman Problem",
+      "co": "CO2"
+    },
+    {
+      "docId": "pyq-cse012-2023-24",
+      "courseCode": "CSE012",
+      "session": "2023-24",
+      "year": 2023,
+      "text": "Solve for minimum spanning tree for the given graph.",
+      "marks": 10,
+      "type": "LONG_ANSWER",
+      "topic": "Spanning Trees and Algorithms (Kruskal and Prim)",
+      "co": "CO2"
+    },
+    {
+      "docId": "pyq-cse012-2023-24",
+      "courseCode": "CSE012",
+      "session": "2023-24",
+      "year": 2023,
+      "text": "Given a complete binary tree with 23 nodes. Find its pendant and internal nodes.",
+      "marks": 4,
+      "type": "SHORT_ANSWER",
+      "topic": "Fundamentals of Trees and Binary Trees",
+      "co": "CO2"
+    },
+    {
+      "docId": "pyq-cse012-2023-24",
+      "courseCode": "CSE012",
+      "session": "2023-24",
+      "year": 2023,
+      "text": "Inspect the basic concepts of graph theory. Examine the various real-world applications of graphs.",
+      "marks": 10,
+      "type": "LONG_ANSWER",
+      "topic": "Fundamental Types of Graphs and Applications in Various Areas",
+      "co": "CO1"
+    },
+    {
+      "docId": "pyq-cse012-2023-24",
+      "courseCode": "CSE012",
+      "session": "2023-24",
+      "year": 2023,
+      "text": "Explain the following terms: Isolated vertex, pendant vertex, path, open walk, closed walk, circuit, regular graph Kn, connected graph and disconnected graph.",
+      "marks": 10,
+      "type": "LONG_ANSWER",
+      "topic": "Basic Terminologies and Concepts of Graph Theory",
+      "co": "CO1"
+    },
+    {
+      "docId": "pyq-cse012-2023-24",
+      "courseCode": "CSE012",
+      "session": "2023-24",
+      "year": 2023,
+      "text": "Distinguish between trees and linked lists. How can you balance a tree data structure to ensure its height remains logarithmic in the number of elements in the tree?",
+      "marks": 10,
+      "type": "LONG_ANSWER",
+      "topic": "Fundamentals of Trees and Binary Trees",
+      "co": "CO2"
+    },
+    {
+      "docId": "pyq-cse012-2023-24",
+      "courseCode": "CSE012",
+      "session": "2023-24",
+      "year": 2023,
+      "text": "Examine MST with Prim's algorithm and write algorithm while solving graph in question 6.",
+      "marks": 10,
+      "type": "LONG_ANSWER",
+      "topic": "Spanning Trees and Algorithms (Kruskal and Prim)",
+      "co": "CO2"
+    }
+  ],
+  "extractionStats": [
+    {
+      "docId": "pyq-cse356-2021-22-2",
+      "count": 14,
+      "latency_s": 36.694,
+      "usage": {
+        "prompt_tokens": 1438,
+        "completion_tokens": 673,
+        "total_tokens": 2111,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "docId": "pyq-cse021-2021-22-3",
+      "count": 12,
+      "latency_s": 44.398,
+      "usage": {
+        "prompt_tokens": 1280,
+        "completion_tokens": 424,
+        "total_tokens": 1704,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "docId": "pyq-cse356-2021-22-1",
+      "count": 15,
+      "latency_s": 61.745,
+      "usage": {
+        "prompt_tokens": 1525,
+        "completion_tokens": 815,
+        "total_tokens": 2340,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "docId": "pyq-cse357-2021-22-4",
+      "count": 14,
+      "latency_s": 65.164,
+      "usage": {
+        "prompt_tokens": 1452,
+        "completion_tokens": 705,
+        "total_tokens": 2157,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "docId": "pyq-cse357-2021-22-5",
+      "count": 13,
+      "latency_s": 46.641,
+      "usage": {
+        "prompt_tokens": 1354,
+        "completion_tokens": 602,
+        "total_tokens": 1956,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "docId": "pyq-cse356-2022-23-6",
+      "count": 15,
+      "latency_s": 46.701,
+      "usage": {
+        "prompt_tokens": 1871,
+        "completion_tokens": 1062,
+        "total_tokens": 2933,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "docId": "pyq-cse356-2022-23-7",
+      "count": 14,
+      "latency_s": 38.027,
+      "usage": {
+        "prompt_tokens": 1517,
+        "completion_tokens": 700,
+        "total_tokens": 2217,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "docId": "pyq-cse021-2022-23-8",
+      "count": 14,
+      "latency_s": 42.287,
+      "usage": {
+        "prompt_tokens": 1277,
+        "completion_tokens": 507,
+        "total_tokens": 1784,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "docId": "pyq-cse021-2022-23-9",
+      "count": 14,
+      "latency_s": 36.623,
+      "usage": {
+        "prompt_tokens": 1265,
+        "completion_tokens": 500,
+        "total_tokens": 1765,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "docId": "pyq-cse357-2022-23-10",
+      "count": 22,
+      "latency_s": 33.452,
+      "usage": {
+        "prompt_tokens": 1804,
+        "completion_tokens": 1376,
+        "total_tokens": 3180,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "docId": "pyq-cse357-2022-23-11",
+      "count": 14,
+      "latency_s": 29.448,
+      "usage": {
+        "prompt_tokens": 1332,
+        "completion_tokens": 619,
+        "total_tokens": 1951,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "docId": "pyq-cse021-2023-24-12",
+      "count": 15,
+      "latency_s": 24.214,
+      "usage": {
+        "prompt_tokens": 1286,
+        "completion_tokens": 534,
+        "total_tokens": 1820,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "docId": "pyq-cse356-2023-24-13",
+      "count": 14,
+      "latency_s": 35.376,
+      "usage": {
+        "prompt_tokens": 1465,
+        "completion_tokens": 700,
+        "total_tokens": 2165,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "docId": "pyq-cse021-2024-25-15",
+      "count": 12,
+      "latency_s": 29.454,
+      "usage": {
+        "prompt_tokens": 1297,
+        "completion_tokens": 420,
+        "total_tokens": 1717,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "docId": "pyq-cse357-2023-24-14",
+      "count": 16,
+      "latency_s": 34.116,
+      "usage": {
+        "prompt_tokens": 1779,
+        "completion_tokens": 845,
+        "total_tokens": 2624,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "docId": "pyq-cse356-2024-25-16",
+      "count": 21,
+      "latency_s": 31.899,
+      "usage": {
+        "prompt_tokens": 1487,
+        "completion_tokens": 1056,
+        "total_tokens": 2543,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "docId": "pyq-cse356-2024-25-17",
+      "count": 17,
+      "latency_s": 15.542,
+      "usage": {
+        "prompt_tokens": 1484,
+        "completion_tokens": 844,
+        "total_tokens": 2328,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "docId": "pyq-cse357-2024-25-18",
+      "count": 14,
+      "latency_s": 14.845,
+      "usage": {
+        "prompt_tokens": 1486,
+        "completion_tokens": 797,
+        "total_tokens": 2283,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "docId": "pyq-cse357-2024-25-19",
+      "count": 17,
+      "latency_s": 23.391,
+      "usage": {
+        "prompt_tokens": 1288,
+        "completion_tokens": 764,
+        "total_tokens": 2052,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "docId": "pyq-cse012-2023-24",
+      "count": 10,
+      "latency_s": 20.938,
+      "usage": {
+        "prompt_tokens": 943,
+        "completion_tokens": 485,
+        "total_tokens": 1428,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    }
+  ]
+}

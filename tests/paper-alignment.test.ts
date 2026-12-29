@@ -33,6 +33,9 @@ import {
 } from '@/lib/rag'
 
 import {
+  BHARATCODE_BASE_URL,
+  BHARATCODE_MODEL,
+  ZAI_FALLBACK_MODEL,
   LLM_MAX_ATTEMPTS,
   LLM_RETRY_BACKOFF_MS,
   STRUCTURE_MAX_CHARS,
@@ -77,6 +80,9 @@ test('Paper-aligned ingestion, parser, and retrieval constants match APIET 2027 
   assert.equal(DEDUP_PREFIX_LENGTH, 64)
   assert.equal(DEFAULT_CONTEXT_BUDGET, 9000)
 
+  assert.equal(BHARATCODE_BASE_URL, 'https://bharatcode.ai/api/model/v1')
+  assert.equal(BHARATCODE_MODEL, 'qwen4-35b-a3b')
+  assert.equal(ZAI_FALLBACK_MODEL, 'GLM-4.7-Flash')
   assert.equal(LLM_MAX_ATTEMPTS, 3)
   assert.deepEqual(LLM_RETRY_BACKOFF_MS, [2000, 5000])
   assert.equal(STRUCTURE_MAX_CHARS, 20_000)
